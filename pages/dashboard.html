@@ -1,0 +1,290 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | Emprestaê Jovem</title>
+
+    <link rel="icon" href="../assets/icons/favicon.png">
+    <link rel="stylesheet" href="../css/dashboard.css">
+
+    <script src="../js/theme.js" defer></script>
+    <script src="../js/dashboard.js" defer></script>
+</head>
+
+<body data-page="dashboard">
+
+    <div class="dashboard-container">
+
+        <!-- MENU LATERAL -->
+        <aside class="sidebar">
+
+            <a href="dashboard.html" class="brand">
+                <span class="brand-logo">EJ</span>
+
+                <span class="brand-name">
+                    Emprestaê
+                    <strong>Jovem</strong>
+                </span>
+            </a>
+
+            <div class="menu-group">
+                <span class="menu-title">MENU PRINCIPAL</span>
+
+                <nav class="sidebar-nav">
+
+                    <a href="dashboard.html" class="nav-link active">
+                        <span class="nav-icon">▦</span>
+                        Dashboard
+                    </a>
+
+                    <a href="equipamentos.html" class="nav-link">
+                        <span class="nav-icon">▣</span>
+                        Equipamentos
+                    </a>
+
+                    <a href="emprestimos.html" class="nav-link">
+                        <span class="nav-icon">⇄</span>
+                        Empréstimos
+                    </a>
+
+                    <a href="defeitos.html" class="nav-link">
+                        <span class="nav-icon">⚙</span>
+                        Defeitos
+                    </a>
+
+                </nav>
+            </div>
+
+            <div class="menu-group">
+                <span class="menu-title">ADMINISTRAÇÃO</span>
+
+                <nav class="sidebar-nav">
+
+                    <a href="usuarios.html" class="nav-link">
+                        <span class="nav-icon">♙</span>
+                        Usuários
+                    </a>
+
+                    <a href="auditoria.html" class="nav-link">
+                        <span class="nav-icon">▤</span>
+                        Auditoria
+                    </a>
+
+                </nav>
+            </div>
+
+            <div class="sidebar-bottom">
+
+                <div class="sidebar-user">
+                    <div class="avatar">G</div>
+
+                    <div class="user-info">
+                        <strong id="userName">Gestão Escolar</strong>
+                        <span id="userRole">Gestão</span>
+                    </div>
+                </div>
+
+                <button class="logout-button" id="logoutButton">
+                    ↪ Sair da conta
+                </button>
+
+            </div>
+
+        </aside>
+
+        <!-- ÁREA PRINCIPAL -->
+        <main class="main-content">
+
+            <!-- CABEÇALHO -->
+            <header class="topbar">
+
+                <div>
+                    <span class="eyebrow">VISÃO GERAL</span>
+                    <h1>Dashboard</h1>
+                </div>
+
+                <div class="topbar-actions">
+
+                    <button
+                        class="theme-toggle"
+                        id="themeToggle"
+                        aria-label="Ativar tema escuro"
+                        title="Alterar tema"
+                    >
+                        <span id="themeIcon">☾</span>
+                    </button>
+
+                    <div class="header-user">
+                        <div class="avatar">G</div>
+
+                        <div class="user-info">
+                            <strong id="headerUserName">Gestão Escolar</strong>
+                            <span id="headerUserRole">Gestão</span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </header>
+
+            <!-- CONTEÚDO -->
+            <div class="dashboard-content">
+
+                <!-- BOAS-VINDAS -->
+                <section class="welcome-card">
+
+                    <div>
+                        <span class="welcome-label">PAINEL ADMINISTRATIVO</span>
+
+                        <h2>
+                            Olá, <span id="welcomeName">Gestão</span>!
+                        </h2>
+
+                        <p>
+                            Acompanhe os equipamentos e as movimentações
+                            da sua escola em um só lugar.
+                        </p>
+                    </div>
+
+                    <div class="welcome-decoration">EJ</div>
+
+                </section>
+
+                <!-- INDICADORES -->
+                <section class="section">
+
+                    <div class="section-heading">
+                        <div>
+                            <h3>Resumo dos equipamentos</h3>
+                            <p>Visão geral do inventário escolar.</p>
+                        </div>
+                    </div>
+
+                    <div class="stats-grid">
+
+                        <article class="stat-card">
+                            <div class="stat-header">
+                                <span class="stat-icon blue">▣</span>
+                                <span class="stat-label">TOTAL</span>
+                            </div>
+
+                            <strong id="totalEquipamentos">--</strong>
+                            <p>Equipamentos cadastrados</p>
+                        </article>
+
+                        <article class="stat-card">
+                            <div class="stat-header">
+                                <span class="stat-icon green">✓</span>
+                                <span class="stat-label">DISPONÍVEIS</span>
+                            </div>
+
+                            <strong id="equipamentosDisponiveis">--</strong>
+                            <p>Prontos para empréstimo</p>
+                        </article>
+
+                        <article class="stat-card">
+                            <div class="stat-header">
+                                <span class="stat-icon orange">⇄</span>
+                                <span class="stat-label">EM USO</span>
+                            </div>
+
+                            <strong id="equipamentosEmUso">--</strong>
+                            <p>Atualmente emprestados</p>
+                        </article>
+
+                        <article class="stat-card">
+                            <div class="stat-header">
+                                <span class="stat-icon red">⚙</span>
+                                <span class="stat-label">MANUTENÇÃO</span>
+                            </div>
+
+                            <strong id="equipamentosManutencao">--</strong>
+                            <p>Precisam de atenção técnica</p>
+                        </article>
+
+                    </div>
+
+                </section>
+
+                <!-- PAINÉIS -->
+                <section class="panels-grid">
+
+                    <article class="panel">
+
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Empréstimos recentes</h3>
+                                <p>Últimos registros do sistema.</p>
+                            </div>
+
+                            <a href="emprestimos.html">Ver todos →</a>
+                        </div>
+
+                        <div class="table-wrapper">
+
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>PROFESSOR</th>
+                                        <th>EQUIPAMENTO</th>
+                                        <th>STATUS</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="recentLoans">
+                                    <tr>
+                                        <td colspan="3" class="empty-cell">
+                                            Os empréstimos aparecerão aqui
+                                            após a integração com o banco.
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                        </div>
+
+                    </article>
+
+                    <article class="panel">
+
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Atividades recentes</h3>
+                                <p>Movimentações do sistema.</p>
+                            </div>
+
+                            <a href="auditoria.html">Ver auditoria →</a>
+                        </div>
+
+                        <div class="activity-empty" id="recentActivities">
+                            <span>▤</span>
+
+                            <strong>Nenhuma atividade carregada</strong>
+
+                            <p>
+                                Os registros aparecerão aqui após a
+                                integração com o banco.
+                            </p>
+                        </div>
+
+                    </article>
+
+                </section>
+
+                <!-- RODAPÉ -->
+                <footer class="dashboard-footer">
+                    © 2026 Emprestaê Jovem. Todos os direitos reservados.
+                </footer>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</body>
+</html>
