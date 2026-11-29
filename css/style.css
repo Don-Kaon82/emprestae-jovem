@@ -1,0 +1,90 @@
+/* =========================================
+   EMPRESTAÊ JOVEM
+   Estilos globais e identidade visual
+========================================= */
+
+/* Configurações do tema claro */
+:root {
+    color-scheme: light;
+
+    --color-primary: #0875D1;
+    --color-primary-hover: #0563B5;
+
+    --color-background: #F2F7FC;
+    --color-surface: #FFFFFF;
+
+    --color-text: #173653;
+    --color-text-secondary: #71849A;
+
+    --color-border: #DCE7F1;
+
+    --color-brand-dark: #063D78;
+    --color-brand-light: #E5F2FF;
+
+    --color-input: #FFFFFF;
+
+    --shadow-card: 0 12px 40px rgba(20, 65, 110, 0.08);
+
+    --transition: 0.25s ease;
+}
+
+/* Configurações do tema escuro */
+[data-theme="dark"] {
+    color-scheme: dark;
+
+    --color-primary: #55A9F5;
+    --color-primary-hover: #78BAFA;
+
+    --color-background: #0C1728;
+    --color-surface: #14243A;
+
+    --color-text: #EDF5FF;
+    --color-text-secondary: #A0B3CA;
+
+    --color-border: #293D56;
+
+    --color-brand-dark: #0C1D33;
+    --color-brand-light: #1B3552;
+
+    --color-input: #102036;
+
+    --shadow-card: 0 12px 40px rgba(0, 0, 0, 0.18);
+}
+
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Configurações gerais da página */
+body {
+    min-height: 100vh;
+
+    font-family: "Segoe UI", Arial, sans-serif;
+
+    background: var(--color-background);
+    color: var(--color-text);
+
+    transition:
+        background var(--transition),
+        color var(--transition);
+}
+
+/* Configuração padrão dos botões */
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+/* Remove a decoração padrão dos links */
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Configuração dos campos */
+input {
+    font: inherit;
+}

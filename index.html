@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Emprestaê Jovem - Sistema de gerenciamento de equipamentos escolares."
+    >
+
+    <title>Entrar | Emprestaê Jovem</title>
+
+    <!-- Ícone da página -->
+    <link rel="icon" href="assets/icons/favicon.png">
+
+    <!-- Folhas de estilo -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/login.css">
+
+    <!-- Scripts da página -->
+    <script src="js/theme.js" defer></script>
+</head>
+
+<body data-page="login">
+
+    <main class="login-container">
+
+        <!-- Painel de apresentação -->
+        <section class="login-brand">
+
+            <div class="brand-content">
+
+                <div class="brand-logo">
+                    <span class="logo-icon">EJ</span>
+
+                    <span class="logo-name">
+                        Emprestaê <strong>Jovem</strong>
+                    </span>
+                </div>
+
+                <div class="brand-message">
+
+                    <span class="brand-tag">
+                        GESTÃO INTELIGENTE
+                    </span>
+
+                    <h1>
+                        Tecnologia que
+                        <span>conecta</span>
+                        pessoas e equipamentos.
+                    </h1>
+
+                    <p>
+                        Uma plataforma para facilitar o controle,
+                        a organização e o gerenciamento dos
+                        equipamentos escolares.
+                    </p>
+
+                </div>
+
+                <div class="brand-footer">
+                    <span>Emprestaê Jovem</span>
+                    <span>Gestão de equipamentos escolares</span>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Área de autenticação -->
+        <section class="login-area">
+
+            <div class="login-content">
+
+                <div class="welcome-text">
+
+                    <span class="welcome-label">
+                        BEM-VINDO DE VOLTA
+                    </span>
+
+                    <h2>Acesse sua conta</h2>
+
+                    <p>
+                        Informe seus dados para continuar no sistema.
+                    </p>
+
+                </div>
+
+                <!-- Formulário de login -->
+                <form class="login-form" id="loginForm">
+
+                    <div class="form-group">
+
+                        <label for="email">
+                            E-mail institucional
+                        </label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="seuemail@escola.com"
+                            autocomplete="username"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="password">
+                            Senha
+                        </label>
+
+                        <div class="password-wrapper">
+
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Digite sua senha"
+                                autocomplete="current-password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                id="passwordToggle"
+                                aria-label="Mostrar senha"
+                            >
+                                Mostrar
+                            </button>
+
+                        </div>
+
+                        <!-- Recuperação de senha -->
+                        <div class="forgot-password">
+                            <a href="pages/recuperar-senha.html">
+                                Esqueceu sua senha?
+                            </a>
+                        </div>
+
+                    </div>
+
+                    <button class="login-button" type="submit">
+                        Entrar no sistema
+                        <span>→</span>
+                    </button>
+
+                    <p
+                        class="login-feedback"
+                        id="loginFeedback"
+                        aria-live="polite"
+                    ></p>
+
+                </form>
+
+            </div>
+
+            <footer class="login-footer">
+                © 2026 Emprestaê Jovem. Todos os direitos reservados.
+            </footer>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>
