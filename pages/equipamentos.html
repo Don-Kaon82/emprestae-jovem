@@ -1,0 +1,293 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Equipamentos | Emprestaê Jovem</title>
+
+    <link rel="icon" href="../assets/icons/favicon.png">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/equipamentos.css">
+</head>
+
+<body data-page="equipamentos">
+
+    <div class="dashboard-layout">
+
+        <!-- MENU LATERAL -->
+        <aside class="sidebar">
+
+            <a href="dashboard.html" class="brand">
+                <div class="brand-logo">EJ</div>
+
+                <div class="brand-name">
+                    <strong>Emprestaê</strong>
+                    <span>Jovem</span>
+                </div>
+            </a>
+
+            <nav class="sidebar-nav">
+
+                <div class="menu-group">
+                    <span class="menu-title">PRINCIPAL</span>
+
+                    <a href="dashboard.html" class="nav-link">
+                        <span class="nav-icon">⌂</span>
+                        <span>Dashboard</span>
+                    </a>
+                </div>
+
+                <div class="menu-group">
+                    <span class="menu-title">GERENCIAMENTO</span>
+
+                    <a href="equipamentos.html" class="nav-link active">
+                        <span class="nav-icon">▣</span>
+                        <span>Equipamentos</span>
+                    </a>
+
+                    <a href="emprestimos.html" class="nav-link">
+                        <span class="nav-icon">⇄</span>
+                        <span>Empréstimos</span>
+                    </a>
+
+                    <a href="defeitos.html" class="nav-link">
+                        <span class="nav-icon">⚙</span>
+                        <span>Defeitos</span>
+                    </a>
+                </div>
+
+                <div class="menu-group">
+                    <span class="menu-title">ADMINISTRAÇÃO</span>
+
+                    <a href="usuarios.html" class="nav-link">
+                        <span class="nav-icon">♙</span>
+                        <span>Usuários</span>
+                    </a>
+
+                    <a href="auditoria.html" class="nav-link">
+                        <span class="nav-icon">▤</span>
+                        <span>Auditoria</span>
+                    </a>
+                </div>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <div class="sidebar-user">
+                    <div class="avatar">GE</div>
+
+                    <div class="user-info">
+                        <strong id="userName">Gestão Escolar</strong>
+                        <span id="userRole">Gestão</span>
+                    </div>
+                </div>
+
+                <button class="logout-button" type="button">
+                    Sair da conta
+                </button>
+
+            </div>
+
+        </aside>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <div>
+                    <span class="eyebrow">GERENCIAMENTO</span>
+                    <h1>Equipamentos</h1>
+                </div>
+
+                <div class="topbar-actions">
+
+                    <button
+                        class="theme-toggle"
+                        id="themeToggle"
+                        type="button"
+                        aria-label="Alternar tema"
+                    >
+                        <span id="themeIcon">☾</span>
+                    </button>
+
+                    <div class="header-user">
+                        <div class="avatar">GE</div>
+
+                        <div class="user-info">
+                            <strong id="headerUserName">Gestão Escolar</strong>
+                            <span id="headerUserRole">Gestão</span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </header>
+
+            <section class="equipamentos-content">
+
+                <!-- TÍTULO E AÇÃO -->
+                <div class="page-heading">
+
+                    <div>
+                        <span class="welcome-label">CONTROLE DE PATRIMÔNIO</span>
+                        <h2>Gerenciar equipamentos</h2>
+
+                        <p>
+                            Consulte e acompanhe os equipamentos cadastrados
+                            no sistema.
+                        </p>
+                    </div>
+
+                    <button class="primary-button" id="addEquipmentButton">
+                        <span>＋</span>
+                        Adicionar equipamento
+                    </button>
+
+                </div>
+
+                <!-- INDICADORES -->
+                <section class="equipment-stats">
+
+                    <article class="equipment-stat-card">
+                        <div class="equipment-stat-icon blue">▣</div>
+
+                        <div>
+                            <span>Total de equipamentos</span>
+                            <strong id="totalEquipment">0</strong>
+                        </div>
+                    </article>
+
+                    <article class="equipment-stat-card">
+                        <div class="equipment-stat-icon green">✓</div>
+
+                        <div>
+                            <span>Disponíveis</span>
+                            <strong id="availableEquipment">0</strong>
+                        </div>
+                    </article>
+
+                    <article class="equipment-stat-card">
+                        <div class="equipment-stat-icon orange">⇄</div>
+
+                        <div>
+                            <span>Em uso</span>
+                            <strong id="inUseEquipment">0</strong>
+                        </div>
+                    </article>
+
+                    <article class="equipment-stat-card">
+                        <div class="equipment-stat-icon red">⚙</div>
+
+                        <div>
+                            <span>Em manutenção</span>
+                            <strong id="maintenanceEquipment">0</strong>
+                        </div>
+                    </article>
+
+                </section>
+
+                <!-- LISTAGEM -->
+                <section class="equipment-panel">
+
+                    <div class="equipment-panel-heading">
+
+                        <div>
+                            <h3>Lista de equipamentos</h3>
+
+                            <p>
+                                Visualize e localize os equipamentos cadastrados.
+                            </p>
+                        </div>
+
+                        <span class="equipment-count" id="equipmentCount">
+                            0 registros
+                        </span>
+
+                    </div>
+
+                    <!-- PESQUISA E FILTROS -->
+                    <div class="equipment-filters">
+
+                        <div class="search-box">
+                            <span>⌕</span>
+
+                            <input
+                                type="search"
+                                id="equipmentSearch"
+                                placeholder="Buscar por etiqueta, marca ou modelo..."
+                            >
+                        </div>
+
+                        <select id="typeFilter" aria-label="Filtrar por tipo">
+                            <option value="">Todos os tipos</option>
+                            <option value="Notebook">Notebook</option>
+                            <option value="Tablet">Tablet</option>
+                        </select>
+
+                        <select id="statusFilter" aria-label="Filtrar por status">
+                            <option value="">Todos os status</option>
+                            <option value="Disponível">Disponível</option>
+                            <option value="Em uso">Em uso</option>
+                            <option value="Manutenção">Manutenção</option>
+                        </select>
+
+                    </div>
+
+                    <!-- TABELA -->
+                    <div class="equipment-table-wrapper">
+
+                        <table class="equipment-table">
+
+                            <thead>
+                                <tr>
+                                    <th>ETIQUETA</th>
+                                    <th>EQUIPAMENTO</th>
+                                    <th>MARCA</th>
+                                    <th>MODELO</th>
+                                    <th>TIPO</th>
+                                    <th>STATUS</th>
+                                    <th>AÇÕES</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="equipmentTableBody">
+
+                                <tr>
+                                    <td colspan="7" class="table-empty">
+                                        Nenhum equipamento cadastrado para exibir.
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <div class="equipment-table-footer">
+                        <span id="tableFooterText">
+                            Exibindo 0 equipamentos
+                        </span>
+                    </div>
+
+                </section>
+
+                <footer class="dashboard-footer">
+                    © 2026 Emprestaê Jovem. Todos os direitos reservados.
+                </footer>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="../js/theme.js"></script>
+    <script src="../js/equipamentos.js"></script>
+
+</body>
+</html>
