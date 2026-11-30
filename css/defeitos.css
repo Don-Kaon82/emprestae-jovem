@@ -1,0 +1,400 @@
+
+/* =========================================
+   EMPRESTAÊ JOVEM
+   Página de gerenciamento de defeitos
+========================================= */
+
+.defects-content {
+    padding: 28px 32px 36px;
+}
+
+.page-intro {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 30px;
+}
+
+.page-intro h2 {
+    color: var(--color-text);
+    font-size: 25px;
+    margin-bottom: 7px;
+}
+
+.page-intro p,
+.section-heading p,
+.panel-heading p {
+    color: var(--color-text-secondary);
+    font-size: 13px;
+}
+
+/* INDICADORES */
+
+.defects-content .stats-grid {
+    margin-top: 20px;
+}
+
+.defects-content .stat-card {
+    min-height: 145px;
+}
+
+.defects-content .stat-value {
+    display: block;
+    margin-top: 10px;
+    color: var(--color-text);
+    font-size: 29px;
+    font-weight: 750;
+}
+
+/* PAINEL */
+
+.defects-panel {
+    overflow: hidden;
+}
+
+.defects-heading {
+    padding-bottom: 20px;
+}
+
+/* FILTROS */
+
+.defect-filters {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 22px 20px;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    min-width: 180px;
+    height: 43px;
+    padding: 0 13px;
+    border: 1px solid var(--color-border);
+    border-radius: 9px;
+    background: var(--color-surface);
+}
+
+.search-box span {
+    color: var(--color-primary);
+    font-size: 23px;
+}
+
+.search-box input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--color-text);
+    font-size: 13px;
+}
+
+.search-box input::placeholder {
+    color: var(--color-text-secondary);
+}
+
+.defect-filters select {
+    min-width: 160px;
+    height: 43px;
+    padding: 0 12px;
+    border: 1px solid var(--color-border);
+    border-radius: 9px;
+    outline: none;
+    background: var(--color-surface);
+    color: var(--color-text);
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.search-box:focus-within,
+.defect-filters select:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(8, 117, 209, 0.10);
+}
+
+/* TABELA */
+
+.defects-panel .table-wrapper {
+    position: relative;
+    min-height: 210px;
+}
+
+.defects-panel table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+}
+
+.defects-panel thead {
+    background: var(--color-brand-light);
+}
+
+.defects-panel th {
+    padding: 15px 17px;
+    color: var(--color-brand-dark);
+    font-size: 11px;
+    font-weight: 700;
+    text-align: left;
+}
+
+.defects-panel td {
+    padding: 16px 17px;
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-text);
+    font-size: 12px;
+}
+
+.defects-panel tbody tr:hover {
+    background: rgba(8, 117, 209, 0.035);
+}
+
+.defect-type {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 10px;
+    border-radius: 7px;
+    background: var(--color-brand-light);
+    color: var(--color-brand-dark);
+    font-size: 11px;
+    font-weight: 650;
+}
+
+.defect-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 650;
+}
+
+.defect-status.pending {
+    background: #FFF1DC;
+    color: #A65D00;
+}
+
+.defect-status.resolved {
+    background: #DCF7E8;
+    color: #16834A;
+}
+
+.view-defect-button {
+    padding: 7px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: 7px;
+    background: var(--color-surface);
+    color: var(--color-primary);
+    font-size: 11px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.view-defect-button:hover {
+    border-color: var(--color-primary);
+    background: var(--color-brand-light);
+}
+
+/* ESTADO VAZIO */
+
+.defects-empty {
+    display: none;
+    min-height: 210px;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 9px;
+    padding: 30px 15px;
+    text-align: center;
+}
+
+.defects-empty.visible {
+    display: flex;
+}
+
+.empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #DCF7E8;
+    color: #16834A;
+    font-size: 21px;
+}
+
+.defects-empty strong {
+    color: var(--color-text);
+    font-size: 14px;
+}
+
+.defects-empty p {
+    color: var(--color-text-secondary);
+    font-size: 12px;
+}
+
+/* RODAPÉ DA TABELA */
+
+.defects-panel .table-footer {
+    padding: 15px 22px;
+    border-top: 1px solid var(--color-border);
+    color: var(--color-text-secondary);
+    font-size: 11px;
+}
+
+/* MODAL */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(8, 25, 45, 0.55);
+    backdrop-filter: blur(3px);
+}
+
+.modal-overlay.open {
+    display: flex;
+}
+
+.defect-modal {
+    width: 100%;
+    max-width: 520px;
+    max-height: 85vh;
+    overflow-y: auto;
+    border: 1px solid var(--color-border);
+    border-radius: 15px;
+    background: var(--color-surface);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+}
+
+.modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 24px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.modal-header h2 {
+    margin-top: 8px;
+    color: var(--color-text);
+    font-size: 19px;
+}
+
+.modal-close {
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 8px;
+    background: var(--color-brand-light);
+    color: var(--color-primary);
+    font-size: 23px;
+    cursor: pointer;
+}
+
+.modal-body {
+    display: grid;
+    gap: 17px;
+    padding: 24px;
+}
+
+.detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.detail-item span {
+    color: var(--color-text-secondary);
+    font-size: 11px;
+}
+
+.detail-item strong,
+.detail-item p {
+    color: var(--color-text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* TEMA ESCURO */
+
+[data-theme="dark"] .defects-panel thead {
+    background: #193B5B;
+}
+
+[data-theme="dark"] .defects-panel th {
+    color: #D8EAFC;
+}
+
+[data-theme="dark"] .defect-type {
+    background: #193B5B;
+    color: #B9DBFF;
+}
+
+[data-theme="dark"] .defect-status.pending {
+    background: #49351D;
+    color: #FFD18B;
+}
+
+[data-theme="dark"] .defect-status.resolved {
+    background: #173D2B;
+    color: #91E6B4;
+}
+
+[data-theme="dark"] .empty-icon {
+    background: #173D2B;
+    color: #91E6B4;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 1000px) {
+    .defect-filters {
+        flex-wrap: wrap;
+    }
+
+    .search-box {
+        flex-basis: 100%;
+    }
+
+    .defect-filters select {
+        flex: 1;
+    }
+}
+
+@media (max-width: 650px) {
+    .defects-content {
+        padding: 20px 16px 28px;
+    }
+
+    .page-intro h2 {
+        font-size: 21px;
+    }
+
+    .defect-filters {
+        padding: 0 14px 16px;
+    }
+
+    .defect-filters select {
+        min-width: 100%;
+    }
+
+    .defects-panel th,
+    .defects-panel td {
+        padding: 13px 12px;
+    }
+
+    .modal-header,
+    .modal-body {
+        padding: 18px;
+    }
+}
