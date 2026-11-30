@@ -2,255 +2,359 @@
 /* =========================================
    EMPRESTAÊ JOVEM
    Página de Auditoria
+   Integração com Supabase
+   Acesso exclusivo da Gestão
 ========================================= */
 
-// Os registros serão carregados do Supabase
-// durante a etapa de integração.
-const auditoria = [];
+const Auditoria = {
 
-// Usuário temporário para a demonstração visual.
-const usuarioLogado = {
-    nome: "Gestão Escolar",
-    perfil: "Gestão"
-};
+    registros: [],
+    usuario: null,
+    elementos: {},
 
-document.addEventListener("DOMContentLoaded", () => {
+    /* =====================================
+       INICIALIZAÇÃO
+    ===================================== */
 
-    // Elementos da página.
-    const elementos = {
-        userName: document.getElementById("userName"),
-        userRole: document.getElementById("userRole"),
-        headerUserName: document.getElementById("headerUserName"),
-        headerUserRole: document.getElementById("headerUserRole"),
+    async iniciar() {
 
-        totalEvents: document.getElementById("totalEvents"),
-        insertEvents: document.getElementById("insertEvents"),
-        updateEvents: document.getElementById("updateEvents"),
-        deleteEvents: document.getElementById("deleteEvents"),
+        this.mapearElementos();
+        this.configurarEventos();
 
-        auditSearch: document.getElementById("auditSearch"),
-        operationFilter: document.getElementById("operationFilter"),
-        startDate: document.getElementById("startDate"),
-        endDate: document.getElementById("endDate"),
-        clearFilters: document.getElementById("clearFilters"),
+        try {
 
-        auditTableBody: document.getElementById("auditTableBody"),
-        auditEmpty: document.getElementById("auditEmpty"),
-        auditCount: document.getElementById("auditCount"),
+            const sessao = await Auth.verificarSessao();
 
-        auditModal: document.getElementById("auditModal"),
-        auditDetails: document.getElementById("auditDetails"),
-        closeAuditModal: document.getElementById("closeAuditModal")
-    };
+            if (!sessao) {
+                window.location.href = "../index.html";
+                return;
+            }
 
-    // Exibe os dados temporários do usuário.
-    function carregarUsuario() {
-        const primeiroNome = usuarioLogado.nome.split(" ")[0];
+            const usuarioAuth = sessao.usuario;
+            const perfil = sessao.perfil;
 
-        elementos.userName.textContent = usuarioLogado.nome;
-        elementos.userRole.textContent = usuarioLogado.perfil;
+            if (!usuarioAuth || !perfil || !perfil.ativo) {
+                window.location.href = "../index.html";
+                return;
+            }
 
-        elementos.headerUserName.textContent = primeiroNome;
-        elementos.headerUserRole.textContent = usuarioLogado.perfil;
-    }
+            const perfis = Array.isArray(perfil.perfis)
+                ? perfil.perfis.map(p =>
+                    typeof p === "string"
+                        ? p
+                        : p.nome_perfil
+                )
+                : [];
 
-    // Retorna as iniciais de um nome.
-    function obterIniciais(nome) {
-        return nome
-            .split(" ")
-            .filter(Boolean)
-            .slice(0, 2)
-            .map(parte => parte.charAt(0).toUpperCase())
-            .join("");
-    }
+            if (!perfis.includes("Gestão")) {
+                window.location.href = "dashboard.html";
+                return;
+            }
 
-    // Formata a data e o horário.
-    function formatarData(data) {
-        if (!data) return "Não informado";
+            this.usuario = perfil;
 
-        const dataValida = new Date(data);
+            this.atualizarUsuarioLogado();
 
-        if (Number.isNaN(dataValida.getTime())) {
-            return "Não informado";
+            await this.carregarRegistros();
+
+        } catch (erro) {
+
+            console.error("Erro ao inicializar Auditoria:", erro);
+
+            this.exibirErro(
+                "Não foi possível inicializar a página de auditoria."
+            );
+        }
+    },
+
+
+    /* =====================================
+       MAPEAMENTO DOS ELEMENTOS
+    ===================================== */
+
+    mapearElementos() {
+
+        this.elementos = {
+
+            totalEvents: document.getElementById("totalEvents"),
+            insertEvents: document.getElementById("insertEvents"),
+            updateEvents: document.getElementById("updateEvents"),
+            deleteEvents: document.getElementById("deleteEvents"),
+
+            auditSearch: document.getElementById("auditSearch"),
+            operationFilter: document.getElementById("operationFilter"),
+            startDate: document.getElementById("startDate"),
+            endDate: document.getElementById("endDate"),
+            clearFilters: document.getElementById("clearFilters"),
+
+            auditTableBody: document.getElementById("auditTableBody"),
+            auditEmpty: document.getElementById("auditEmpty"),
+            auditCount: document.getElementById("auditCount"),
+
+            auditModal: document.getElementById("auditModal"),
+            auditDetails: document.getElementById("auditDetails"),
+            closeAuditModal: document.getElementById("closeAuditModal"),
+            auditModalContent: document.getElementById("auditModalContent"),
+
+            userName: document.getElementById("userName"),
+            userRole: document.getElementById("userRole"),
+            headerUserName: document.getElementById("headerUserName"),
+            headerUserRole: document.getElementById("headerUserRole")
+        };
+    },
+
+
+    /* =====================================
+       EVENTOS
+    ===================================== */
+
+    configurarEventos() {
+
+        this.elementos.auditSearch?.addEventListener("input", () => {
+            this.aplicarFiltros();
+        });
+
+        this.elementos.operationFilter?.addEventListener("change", () => {
+            this.aplicarFiltros();
+        });
+
+        this.elementos.startDate?.addEventListener("change", () => {
+            this.aplicarFiltros();
+        });
+
+        this.elementos.endDate?.addEventListener("change", () => {
+            this.aplicarFiltros();
+        });
+
+        this.elementos.clearFilters?.addEventListener("click", () => {
+            this.limparFiltros();
+        });
+
+        this.elementos.closeAuditModal?.addEventListener("click", () => {
+            this.fecharModal();
+        });
+
+        this.elementos.auditModal?.addEventListener("click", evento => {
+
+            if (evento.target === this.elementos.auditModal) {
+                this.fecharModal();
+            }
+        });
+
+        document.addEventListener("keydown", evento => {
+
+            if (evento.key === "Escape") {
+                this.fecharModal();
+            }
+        });
+    },
+
+
+    /* =====================================
+       USUÁRIO LOGADO
+    ===================================== */
+
+    atualizarUsuarioLogado() {
+
+        const nome = this.usuario?.nome_completo || "Gestão Escolar";
+        const perfil = "Gestão";
+
+        if (this.elementos.userName) {
+            this.elementos.userName.textContent = nome;
         }
 
-        return dataValida.toLocaleString("pt-BR", {
-            day: "2-digit",
-            month: "2-digit",
-            year: "numeric",
-            hour: "2-digit",
-            minute: "2-digit"
-        });
-    }
+        if (this.elementos.userRole) {
+            this.elementos.userRole.textContent = perfil;
+        }
 
-    // Traduz as operações para exibição.
-    function traduzirOperacao(operacao) {
-        const traducoes = {
-            INSERT: "Inserção",
-            UPDATE: "Atualização",
-            DELETE: "Exclusão"
-        };
+        if (this.elementos.headerUserName) {
+            this.elementos.headerUserName.textContent = nome;
+        }
 
-        return traducoes[operacao] || operacao || "Não informado";
-    }
+        if (this.elementos.headerUserRole) {
+            this.elementos.headerUserRole.textContent = perfil;
+        }
+    },
 
-    // Atualiza os indicadores.
-    function atualizarIndicadores(registros) {
-        elementos.totalEvents.textContent = registros.length;
 
-        elementos.insertEvents.textContent =
-            registros.filter(item => item.operacao === "INSERT").length;
+    /* =====================================
+       CARREGAR AUDITORIA
+    ===================================== */
 
-        elementos.updateEvents.textContent =
-            registros.filter(item => item.operacao === "UPDATE").length;
+    async carregarRegistros() {
 
-        elementos.deleteEvents.textContent =
-            registros.filter(item => item.operacao === "DELETE").length;
-    }
+        this.exibirCarregamento();
 
-    // Abre o modal com os detalhes do evento.
-    function abrirDetalhes(registro) {
-        elementos.auditDetails.innerHTML = "";
+        try {
 
-        const detalhes = [
-            ["Usuário", registro.usuario],
-            ["Operação", traduzirOperacao(registro.operacao)],
-            ["Tabela afetada", registro.tabela],
-            ["Data e horário", formatarData(registro.data)],
-            ["Descrição", registro.descricao]
-        ];
+            const { data, error } = await supabaseClient
+                .from("vw_gestao_auditoria")
+                .select("*")
+                .order("data_acao", {
+                    ascending: false
+                });
 
-        detalhes.forEach(([titulo, valor]) => {
-            const item = document.createElement("div");
-            item.className = "audit-detail-item";
+            if (error) {
+                throw error;
+            }
 
-            const label = document.createElement("span");
-            label.textContent = titulo;
+            this.registros = data || [];
 
-            const conteudo = document.createElement("p");
-            conteudo.textContent = valor || "Não informado";
+            this.atualizarIndicadores(this.registros);
+            this.aplicarFiltros();
 
-            item.append(label, conteudo);
-            elementos.auditDetails.appendChild(item);
-        });
+        } catch (erro) {
 
-        elementos.auditModal.classList.add("active");
-    }
+            console.error("Erro ao carregar registros:", erro);
 
-    // Fecha o modal.
-    function fecharDetalhes() {
-        elementos.auditModal.classList.remove("active");
-    }
-
-    // Renderiza os registros na tabela.
-    function renderizarTabela(registros) {
-        elementos.auditTableBody.innerHTML = "";
-
-        elementos.auditEmpty.style.display =
-            registros.length === 0 ? "flex" : "none";
-
-        elementos.auditTableBody.style.display =
-            registros.length === 0 ? "none" : "table-row-group";
-
-        elementos.auditCount.textContent =
-            `${registros.length} ${registros.length === 1 ? "registro encontrado" : "registros encontrados"}`;
-
-        registros.forEach(registro => {
-            const linha = document.createElement("tr");
-
-            const usuario = document.createElement("td");
-
-            const usuarioContainer = document.createElement("div");
-            usuarioContainer.className = "audit-user";
-
-            const avatar = document.createElement("div");
-            avatar.className = "audit-avatar";
-            avatar.textContent = obterIniciais(registro.usuario || "Sistema");
-
-            const nome = document.createElement("strong");
-            nome.textContent = registro.usuario || "Sistema";
-
-            usuarioContainer.append(avatar, nome);
-            usuario.appendChild(usuarioContainer);
-
-            const operacao = document.createElement("td");
-
-            const etiqueta = document.createElement("span");
-            etiqueta.className = "operation-tag";
-
-            const classes = {
-                INSERT: "operation-insert",
-                UPDATE: "operation-update",
-                DELETE: "operation-delete"
-            };
-
-            etiqueta.classList.add(
-                classes[registro.operacao] || "operation-update"
+            this.exibirErro(
+                "Não foi possível carregar os registros de auditoria. Verifique sua conexão e as permissões do banco."
             );
+        }
+    },
 
-            etiqueta.textContent = traduzirOperacao(registro.operacao);
-            operacao.appendChild(etiqueta);
 
-            const tabela = document.createElement("td");
-            tabela.textContent = registro.tabela || "Não informado";
+    /* =====================================
+       INDICADORES
+    ===================================== */
 
-            const data = document.createElement("td");
-            data.textContent = formatarData(registro.data);
+    atualizarIndicadores(registros) {
 
-            const detalhes = document.createElement("td");
+        const total = registros.length;
 
-            const botao = document.createElement("button");
-            botao.type = "button";
-            botao.className = "details-button";
-            botao.textContent = "Visualizar";
+        const insercoes = registros.filter(
+            registro => this.identificarOperacao(registro.acao) === "INSERT"
+        ).length;
 
-            botao.addEventListener("click", () => {
-                abrirDetalhes(registro);
-            });
+        const atualizacoes = registros.filter(
+            registro => this.identificarOperacao(registro.acao) === "UPDATE"
+        ).length;
 
-            detalhes.appendChild(botao);
+        const exclusoes = registros.filter(
+            registro => this.identificarOperacao(registro.acao) === "DELETE"
+        ).length;
 
-            linha.append(usuario, operacao, tabela, data, detalhes);
-            elementos.auditTableBody.appendChild(linha);
-        });
-    }
+        if (this.elementos.totalEvents) {
+            this.elementos.totalEvents.textContent = total;
+        }
 
-    // Aplica os filtros selecionados.
-    function aplicarFiltros() {
-        const pesquisa = elementos.auditSearch.value
-            .trim()
-            .toLowerCase();
+        if (this.elementos.insertEvents) {
+            this.elementos.insertEvents.textContent = insercoes;
+        }
 
-        const operacao = elementos.operationFilter.value;
-        const dataInicial = elementos.startDate.value;
-        const dataFinal = elementos.endDate.value;
+        if (this.elementos.updateEvents) {
+            this.elementos.updateEvents.textContent = atualizacoes;
+        }
 
-        const filtrados = auditoria.filter(registro => {
+        if (this.elementos.deleteEvents) {
+            this.elementos.deleteEvents.textContent = exclusoes;
+        }
+    },
+
+
+    /* =====================================
+       IDENTIFICAR OPERAÇÃO
+    ===================================== */
+
+    identificarOperacao(acao) {
+
+        const texto = String(acao || "").trim().toUpperCase();
+
+        if (
+            texto.includes("INSERT") ||
+            texto.includes("INSER") ||
+            texto.includes("CRI")
+        ) {
+            return "INSERT";
+        }
+
+        if (
+            texto.includes("UPDATE") ||
+            texto.includes("ATUALIZ")
+        ) {
+            return "UPDATE";
+        }
+
+        if (
+            texto.includes("DELETE") ||
+            texto.includes("EXCLU") ||
+            texto.includes("REMOV")
+        ) {
+            return "DELETE";
+        }
+
+        return texto || "OUTRO";
+    },
+
+
+    /* =====================================
+       FILTROS
+    ===================================== */
+
+    aplicarFiltros() {
+
+        const pesquisa = (
+            this.elementos.auditSearch?.value || ""
+        ).trim().toLowerCase();
+
+        const operacao =
+            this.elementos.operationFilter?.value || "";
+
+        const dataInicial =
+            this.elementos.startDate?.value || "";
+
+        const dataFinal =
+            this.elementos.endDate?.value || "";
+
+        const filtrados = this.registros.filter(registro => {
+
+            const nome = registro.nome_completo || "";
+            const tabela = registro.tabela_afetada || "";
+            const acao = registro.acao || "";
+            const id = registro.registro_id ?? "";
+
+            const detalhes = this.formatarDetalhes(registro.detalhes);
+
+            const idAuditoria = registro.id_auditoria ?? "";
 
             const textoPesquisa = [
-                registro.usuario,
-                registro.operacao,
-                registro.tabela,
-                registro.descricao
+                nome,
+                tabela,
+                acao,
+                id,
+                idAuditoria,
+                detalhes
             ].join(" ").toLowerCase();
 
             const correspondePesquisa =
-                textoPesquisa.includes(pesquisa);
+                !pesquisa || textoPesquisa.includes(pesquisa);
+
+            const operacaoRegistro =
+                this.identificarOperacao(registro.acao);
 
             const correspondeOperacao =
-                !operacao || registro.operacao === operacao;
+                !operacao || operacaoRegistro === operacao;
 
-            const dataRegistro = registro.data
-                ? new Date(registro.data)
+            const dataRegistro = registro.data_acao
+                ? new Date(registro.data_acao)
                 : null;
 
-            const correspondeDataInicial =
-                !dataInicial ||
-                (dataRegistro && dataRegistro >= new Date(`${dataInicial}T00:00:00`));
+            let correspondeDataInicial = true;
+            let correspondeDataFinal = true;
 
-            const correspondeDataFinal =
-                !dataFinal ||
-                (dataRegistro && dataRegistro <= new Date(`${dataFinal}T23:59:59`));
+            if (dataInicial && dataRegistro) {
+
+                const inicio = new Date(`${dataInicial}T00:00:00`);
+
+                correspondeDataInicial = dataRegistro >= inicio;
+            }
+
+            if (dataFinal && dataRegistro) {
+
+                const fim = new Date(`${dataFinal}T23:59:59.999`);
+
+                correspondeDataFinal = dataRegistro <= fim;
+            }
 
             return (
                 correspondePesquisa &&
@@ -260,46 +364,467 @@ document.addEventListener("DOMContentLoaded", () => {
             );
         });
 
-        atualizarIndicadores(filtrados);
-        renderizarTabela(filtrados);
+        this.renderizarTabela(filtrados);
+    },
+
+
+    /* =====================================
+       RENDERIZAR TABELA
+       Agora são exatamente 5 células,
+       correspondentes aos 5 cabeçalhos.
+       O ID fica junto ao usuário.
+    ===================================== */
+
+    renderizarTabela(registros) {
+
+        const tbody = this.elementos.auditTableBody;
+
+        if (!tbody) return;
+
+        tbody.innerHTML = "";
+
+        if (this.elementos.auditEmpty) {
+            this.elementos.auditEmpty.style.display =
+                registros.length === 0 ? "flex" : "none";
+        }
+
+        if (registros.length === 0) {
+
+            if (this.elementos.auditCount) {
+                this.elementos.auditCount.textContent = "0 registros";
+            }
+
+            return;
+        }
+
+        registros.forEach(registro => {
+
+            const tr = document.createElement("tr");
+
+            const operacao =
+                this.identificarOperacao(registro.acao);
+
+            const classeOperacao = operacao.toLowerCase();
+
+            const nome =
+                registro.nome_completo || "Usuário não identificado";
+
+            const data =
+                this.formatarData(registro.data_acao);
+
+            const tabela =
+                registro.tabela_afetada || "Não informada";
+
+            const idRegistro =
+                registro.registro_id ?? "—";
+
+            tr.innerHTML = `
+                <!-- 1. Usuário e ID do registro -->
+                <td>
+                    <div class="audit-user">
+
+                        <div class="audit-avatar">
+                            ${this.escapeHTML(this.inicial(nome))}
+                        </div>
+
+                        <span>
+                            ${this.escapeHTML(nome)}
+                            <small> · ID: ${this.escapeHTML(String(idRegistro))}</small>
+                        </span>
+
+                    </div>
+                </td>
+
+                <!-- 2. Operação -->
+                <td>
+                    <span class="operation-tag operation-${this.escapeHTML(classeOperacao)}">
+                        ${this.escapeHTML(operacao)}
+                    </span>
+                </td>
+
+                <!-- 3. Tabela -->
+                <td>
+                    ${this.escapeHTML(tabela)}
+                </td>
+
+                <!-- 4. Data e horário -->
+                <td>
+                    ${this.escapeHTML(data)}
+                </td>
+
+                <!-- 5. Detalhes -->
+                <td>
+                    <button
+                        class="view-details-btn"
+                        type="button"
+                    >
+                        Detalhes
+                    </button>
+                </td>
+            `;
+
+            const botao = tr.querySelector(".view-details-btn");
+
+            botao?.addEventListener("click", () => {
+                this.abrirDetalhes(registro);
+            });
+
+            tbody.appendChild(tr);
+        });
+
+        if (this.elementos.auditCount) {
+
+            this.elementos.auditCount.textContent =
+                registros.length === 1
+                    ? "1 registro"
+                    : `${registros.length} registros`;
+        }
+    },
+
+
+    /* =====================================
+       MODAL DE DETALHES
+    ===================================== */
+
+    abrirDetalhes(registro) {
+
+        const modal = this.elementos.auditModal;
+        const detalhes = this.elementos.auditDetails;
+
+        if (!modal || !detalhes) return;
+
+        const nome =
+            registro.nome_completo || "Usuário não identificado";
+
+        const operacao =
+            this.identificarOperacao(registro.acao);
+
+        const data =
+            this.formatarDataCompleta(registro.data_acao);
+
+        const tabela =
+            registro.tabela_afetada || "Não informada";
+
+        const idRegistro =
+            registro.registro_id ?? "Não informado";
+
+        const idAuditoria =
+            registro.id_auditoria ?? "Não informado";
+
+        const idUsuario =
+            registro.id_usuario || "Não informado";
+
+        detalhes.innerHTML = `
+
+            <div class="audit-detail-item">
+                <span>Usuário responsável</span>
+                <strong>${this.escapeHTML(nome)}</strong>
+            </div>
+
+            <div class="audit-detail-item">
+                <span>Operação</span>
+                <strong>${this.escapeHTML(operacao)}</strong>
+            </div>
+
+            <div class="audit-detail-item">
+                <span>Tabela afetada</span>
+                <strong>${this.escapeHTML(tabela)}</strong>
+            </div>
+
+            <div class="audit-detail-item">
+                <span>ID do registro</span>
+                <strong>${this.escapeHTML(String(idRegistro))}</strong>
+            </div>
+
+            <div class="audit-detail-item">
+                <span>ID da auditoria</span>
+                <strong>${this.escapeHTML(String(idAuditoria))}</strong>
+            </div>
+
+            <div class="audit-detail-item">
+                <span>ID do usuário</span>
+                <strong>${this.escapeHTML(String(idUsuario))}</strong>
+            </div>
+
+            <div class="audit-detail-item">
+                <span>Data e horário</span>
+                <strong>${this.escapeHTML(data)}</strong>
+            </div>
+
+            <div class="audit-detail-item">
+                <span>Detalhes da alteração</span>
+
+                <div class="audit-detail-description">
+                    ${this.renderizarDetalhes(registro.detalhes)}
+                </div>
+            </div>
+        `;
+
+        modal.classList.add("active");
+
+        modal.setAttribute("aria-hidden", "false");
+    },
+
+
+    /* =====================================
+       FORMATAR DETALHES JSON
+    ===================================== */
+
+    renderizarDetalhes(valor) {
+
+        if (valor === null || valor === undefined) {
+            return "<p>Nenhum detalhe adicional registrado.</p>";
+        }
+
+        if (typeof valor === "string") {
+            return `<p>${this.escapeHTML(valor)}</p>`;
+        }
+
+        if (typeof valor !== "object") {
+            return `<p>${this.escapeHTML(String(valor))}</p>`;
+        }
+
+        const entradas = Object.entries(valor);
+
+        if (entradas.length === 0) {
+            return "<p>Nenhum detalhe adicional registrado.</p>";
+        }
+
+        return `
+            <div class="audit-json-details">
+
+                ${entradas.map(([chave, conteudo]) => {
+
+                    let valorFormatado;
+
+                    if (conteudo && typeof conteudo === "object") {
+
+                        valorFormatado = JSON.stringify(
+                            conteudo,
+                            null,
+                            2
+                        );
+
+                    } else {
+
+                        valorFormatado = String(
+                            conteudo ?? "Não informado"
+                        );
+                    }
+
+                    return `
+                        <div class="audit-json-item">
+
+                            <span>
+                                ${this.escapeHTML(chave)}
+                            </span>
+
+                            <pre>${this.escapeHTML(valorFormatado)}</pre>
+
+                        </div>
+                    `;
+                }).join("")}
+
+            </div>
+        `;
+    },
+
+
+    /* =====================================
+       CONVERTER DETALHES PARA PESQUISA
+    ===================================== */
+
+    formatarDetalhes(valor) {
+
+        if (valor === null || valor === undefined) {
+            return "";
+        }
+
+        if (typeof valor === "string") {
+            return valor;
+        }
+
+        try {
+
+            return JSON.stringify(valor, null, 2);
+
+        } catch {
+
+            return String(valor);
+        }
+    },
+
+
+    /* =====================================
+       FECHAR MODAL
+    ===================================== */
+
+    fecharModal() {
+
+        const modal = this.elementos.auditModal;
+
+        if (!modal) return;
+
+        modal.classList.remove("active");
+
+        modal.setAttribute("aria-hidden", "true");
+    },
+
+
+    /* =====================================
+       LIMPAR FILTROS
+    ===================================== */
+
+    limparFiltros() {
+
+        if (this.elementos.auditSearch) {
+            this.elementos.auditSearch.value = "";
+        }
+
+        if (this.elementos.operationFilter) {
+            this.elementos.operationFilter.value = "";
+        }
+
+        if (this.elementos.startDate) {
+            this.elementos.startDate.value = "";
+        }
+
+        if (this.elementos.endDate) {
+            this.elementos.endDate.value = "";
+        }
+
+        this.aplicarFiltros();
+    },
+
+
+    /* =====================================
+       DATA E HORÁRIO
+    ===================================== */
+
+    formatarData(valor) {
+
+        if (!valor) return "Não informada";
+
+        const data = new Date(valor);
+
+        if (isNaN(data.getTime())) {
+            return "Data inválida";
+        }
+
+        return data.toLocaleString("pt-BR", {
+            day: "2-digit",
+            month: "2-digit",
+            year: "numeric",
+            hour: "2-digit",
+            minute: "2-digit"
+        });
+    },
+
+
+    formatarDataCompleta(valor) {
+
+        if (!valor) return "Não informada";
+
+        const data = new Date(valor);
+
+        if (isNaN(data.getTime())) {
+            return "Data inválida";
+        }
+
+        return data.toLocaleString("pt-BR", {
+            day: "2-digit",
+            month: "2-digit",
+            year: "numeric",
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit"
+        });
+    },
+
+
+    /* =====================================
+       INICIAL DO NOME
+    ===================================== */
+
+    inicial(nome) {
+
+        return String(nome || "?")
+            .trim()
+            .charAt(0)
+            .toUpperCase();
+    },
+
+
+    /* =====================================
+       ESCAPAR HTML
+    ===================================== */
+
+    escapeHTML(valor) {
+
+        return String(valor ?? "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#039;");
+    },
+
+
+    /* =====================================
+       ESTADOS DA PÁGINA
+    ===================================== */
+
+    exibirCarregamento() {
+
+        const tbody = this.elementos.auditTableBody;
+
+        if (!tbody) return;
+
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="5">
+                    <div class="audit-loading">
+                        Carregando registros de auditoria...
+                    </div>
+                </td>
+            </tr>
+        `;
+
+        if (this.elementos.auditEmpty) {
+            this.elementos.auditEmpty.style.display = "none";
+        }
+    },
+
+
+    exibirErro(mensagem) {
+
+        const tbody = this.elementos.auditTableBody;
+
+        if (tbody) {
+
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="5">
+                        <div class="audit-loading">
+                            ${this.escapeHTML(mensagem)}
+                        </div>
+                    </td>
+                </tr>
+            `;
+        }
+
+        if (this.elementos.auditCount) {
+            this.elementos.auditCount.textContent = "Erro ao carregar";
+        }
     }
 
-    // Limpa os filtros.
-    function limparFiltros() {
-        elementos.auditSearch.value = "";
-        elementos.operationFilter.value = "";
-        elementos.startDate.value = "";
-        elementos.endDate.value = "";
+};
 
-        aplicarFiltros();
-    }
 
-    // Eventos dos filtros.
-    elementos.auditSearch.addEventListener("input", aplicarFiltros);
-    elementos.operationFilter.addEventListener("change", aplicarFiltros);
-    elementos.startDate.addEventListener("change", aplicarFiltros);
-    elementos.endDate.addEventListener("change", aplicarFiltros);
+/* =========================================
+   INICIAR PÁGINA
+========================================= */
 
-    elementos.clearFilters.addEventListener("click", limparFiltros);
-
-    // Eventos do modal.
-    elementos.closeAuditModal.addEventListener("click", fecharDetalhes);
-
-    elementos.auditModal.addEventListener("click", evento => {
-        if (evento.target === elementos.auditModal) {
-            fecharDetalhes();
-        }
-    });
-
-    document.addEventListener("keydown", evento => {
-        if (evento.key === "Escape") {
-            fecharDetalhes();
-        }
-    });
-
-    // Inicialização.
-    carregarUsuario();
-    atualizarIndicadores(auditoria);
-    renderizarTabela(auditoria);
-
+document.addEventListener("DOMContentLoaded", () => {
+    Auditoria.iniciar();
 });
