@@ -51,13 +51,22 @@
     transition: background 0.2s ease, transform 0.2s ease;
 }
 
-.primary-button:hover {
+.users-content .primary-button:hover,
+.new-user-form .primary-button:hover {
     background: #0563B5;
     transform: translateY(-1px);
 }
 
 .primary-button span {
     font-size: 20px;
+}
+
+.primary-button:disabled,
+.secondary-button:disabled,
+.view-user-button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
 }
 
 /* INDICADORES */
@@ -302,18 +311,24 @@
     font-size: 11px;
 }
 
-/* MODAIS */
+/* =========================================
+   MODAIS
+========================================= */
 
 .modal-overlay {
     position: fixed;
     inset: 0;
-    z-index: 1000;
+    z-index: 9999;
+
     display: none;
     align-items: center;
     justify-content: center;
+
     padding: 20px;
-    background: rgba(8, 25, 45, 0.55);
-    backdrop-filter: blur(3px);
+
+    background: rgba(8, 25, 45, 0.68);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
 }
 
 .modal-overlay.open {
@@ -321,37 +336,53 @@
 }
 
 .user-modal {
+    position: relative;
+    z-index: 10000;
+
     width: 100%;
     max-width: 520px;
     max-height: 85vh;
+
     overflow-y: auto;
-    border: 1px solid var(--color-border);
+
+    border: 1px solid #D8E1EA;
     border-radius: 15px;
-    background: var(--color-surface);
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+
+    /* Fundo opaco no tema claro */
+    background-color: #FFFFFF;
+
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.30);
+
+    opacity: 1;
 }
 
 .modal-header {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
+
     padding: 24px;
-    border-bottom: 1px solid var(--color-border);
+
+    border-bottom: 1px solid #E5EAF0;
+    background-color: #FFFFFF;
 }
 
 .modal-header h2 {
     margin-top: 8px;
-    color: var(--color-text);
+    color: #172B43;
     font-size: 19px;
 }
 
 .modal-close {
     width: 34px;
     height: 34px;
+
     border: none;
     border-radius: 8px;
-    background: var(--color-brand-light);
-    color: var(--color-primary);
+
+    background: #EAF3FC;
+    color: #0875D1;
+
     font-size: 23px;
     cursor: pointer;
 }
@@ -359,7 +390,10 @@
 .modal-body {
     display: grid;
     gap: 17px;
+
     padding: 24px;
+
+    background-color: #FFFFFF;
 }
 
 .detail-item {
@@ -369,23 +403,28 @@
 }
 
 .detail-item span {
-    color: var(--color-text-secondary);
+    color: #68798C;
     font-size: 11px;
 }
 
 .detail-item strong,
 .detail-item p {
-    color: var(--color-text);
+    color: #172B43;
     font-size: 13px;
     font-weight: 600;
 }
 
-/* FORMULÁRIO */
+/* =========================================
+   FORMULÁRIO
+========================================= */
 
 .new-user-form {
     display: grid;
     gap: 18px;
+
     padding: 24px;
+
+    background-color: #FFFFFF;
 }
 
 .form-field {
@@ -395,7 +434,7 @@
 }
 
 .form-field label {
-    color: var(--color-text);
+    color: #172B43;
     font-size: 12px;
     font-weight: 650;
 }
@@ -403,23 +442,28 @@
 .form-field input,
 .form-field select {
     width: 100%;
+    background-color: #FFFFFF;
+    color: #172B43;
+    border-color: #D5DEE8;
 }
 
 .form-notice {
     padding: 13px;
-    border: 1px solid var(--color-border);
+
+    border: 1px solid #D5E4F3;
     border-radius: 9px;
-    background: var(--color-background);
+
+    background-color: #F1F7FD;
 }
 
 .form-notice strong {
-    color: var(--color-primary);
+    color: #0875D1;
     font-size: 12px;
 }
 
 .form-notice p {
     margin-top: 5px;
-    color: var(--color-text-secondary);
+    color: #526579;
     font-size: 11px;
     line-height: 1.6;
 }
@@ -433,26 +477,32 @@
 .secondary-button {
     min-height: 43px;
     padding: 0 17px;
-    border: 1px solid var(--color-border);
+
+    border: 1px solid #D5DEE8;
     border-radius: 9px;
-    background: var(--color-surface);
-    color: var(--color-text);
+
+    background: #FFFFFF;
+    color: #263B52;
+
     font-size: 13px;
     font-weight: 600;
     cursor: pointer;
 }
 
 .secondary-button:hover {
-    background: var(--color-background);
+    background: #F1F5F9;
 }
 
 .form-feedback {
-    color: var(--color-text-secondary);
+    min-height: 18px;
+    color: #526579;
     font-size: 12px;
     line-height: 1.5;
 }
 
-/* TEMA ESCURO */
+/* =========================================
+   TEMA ESCURO
+========================================= */
 
 [data-theme="dark"] .users-panel thead {
     background: #193B5B;
@@ -477,11 +527,72 @@
     color: #FFAAAA;
 }
 
-[data-theme="dark"] .form-notice {
-    background: #14283C;
+/* Modal escuro com fundo igualmente opaco */
+[data-theme="dark"] .user-modal,
+[data-theme="dark"] .modal-header,
+[data-theme="dark"] .modal-body,
+[data-theme="dark"] .new-user-form {
+    background-color: #10243A;
 }
 
-/* RESPONSIVIDADE */
+[data-theme="dark"] .user-modal {
+    border-color: #29445F;
+}
+
+[data-theme="dark"] .modal-header {
+    border-bottom-color: #29445F;
+}
+
+[data-theme="dark"] .modal-header h2,
+[data-theme="dark"] .detail-item strong,
+[data-theme="dark"] .detail-item p,
+[data-theme="dark"] .form-field label {
+    color: #F0F6FC;
+}
+
+[data-theme="dark"] .detail-item span {
+    color: #A9BDD1;
+}
+
+[data-theme="dark"] .modal-close {
+    background: #193B5B;
+    color: #B9DBFF;
+}
+
+[data-theme="dark"] .form-field input,
+[data-theme="dark"] .form-field select {
+    background-color: #172F49;
+    border-color: #36536F;
+    color: #F0F6FC;
+}
+
+[data-theme="dark"] .form-notice {
+    background-color: #193B5B;
+    border-color: #36536F;
+}
+
+[data-theme="dark"] .form-notice strong {
+    color: #9CCBFF;
+}
+
+[data-theme="dark"] .form-notice p,
+[data-theme="dark"] .form-feedback {
+    color: #C0D0DF;
+}
+
+[data-theme="dark"] .secondary-button {
+    background: #193B5B;
+    border-color: #36536F;
+    color: #F0F6FC;
+}
+
+[data-theme="dark"] .secondary-button:hover {
+    background: #244969;
+}
+
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
 
 @media (max-width: 1000px) {
     .user-filters {
@@ -522,6 +633,14 @@
     .users-panel th,
     .users-panel td {
         padding: 13px 12px;
+    }
+
+    .modal-overlay {
+        padding: 12px;
+    }
+
+    .user-modal {
+        max-height: 90vh;
     }
 
     .modal-header,

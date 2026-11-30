@@ -2,98 +2,324 @@
 /* =========================================
    EMPRESTAÊ JOVEM
    Gerenciamento de usuários
+   Integração com Supabase e Edge Function
 ========================================= */
 
-// Lista temporária.
-// Posteriormente será substituída pelos dados do Supabase.
-const usuarios = [];
+const Usuarios = {
 
-const usuarioLogado = {
-    nome: "Gestão Escolar",
-    perfil: "Gestão"
-};
+    dados: [],
+    usuarioLogado: null,
+    carregando: false,
 
-document.addEventListener("DOMContentLoaded", () => {
+    elementos: {},
 
-    const elementos = {
-        total: document.getElementById("totalUsers"),
-        ativos: document.getElementById("activeUsers"),
-        inativos: document.getElementById("inactiveUsers"),
-        perfis: document.getElementById("registeredProfiles"),
+    perfisDisponiveis: [
+        "Gestão",
+        "Professor FGB",
+        "Professor Técnico",
+        "PAEET",
+        "Suporte Técnico"
+    ],
 
-        tabela: document.getElementById("userTableBody"),
-        busca: document.getElementById("userSearch"),
-        filtroPerfil: document.getElementById("profileFilter"),
-        filtroSituacao: document.getElementById("userStatusFilter"),
+    // =====================================
+    // INICIALIZAÇÃO
+    // =====================================
 
-        contador: document.getElementById("userCount"),
-        rodape: document.getElementById("tableFooterText"),
-        vazio: document.getElementById("usersEmpty"),
+    async iniciar() {
 
-        modal: document.getElementById("userModal"),
-        modalConteudo: document.getElementById("userModalContent"),
-        fecharModal: document.getElementById("closeUserModal"),
+        this.mapearElementos();
+        this.configurarEventos();
+        this.adicionarPerfisHTML();
 
-        novoModal: document.getElementById("newUserModal"),
-        abrirNovo: document.getElementById("newUserButton"),
-        fecharNovo: document.getElementById("closeNewUserModal"),
-        cancelarNovo: document.getElementById("cancelNewUser"),
-        formulario: document.getElementById("newUserForm"),
-        feedback: document.getElementById("userFormFeedback")
-    };
+        try {
+            await this.carregarUsuarioLogado();
+            await this.carregarUsuarios();
+        } catch (erro) {
+            console.error("Erro ao iniciar usuários:", erro);
+            this.mostrarErro(erro.message);
+        }
+    },
 
-    // Identificação do usuário logado.
-    const identificacoes = {
-        userName: usuarioLogado.nome,
-        userRole: usuarioLogado.perfil,
-        headerUserName: usuarioLogado.nome,
-        headerUserRole: usuarioLogado.perfil
-    };
+    mapearElementos() {
 
-    Object.entries(identificacoes).forEach(([id, valor]) => {
+        this.elementos = {
+            total: document.getElementById("totalUsers"),
+            ativos: document.getElementById("activeUsers"),
+            inativos: document.getElementById("inactiveUsers"),
+            perfis: document.getElementById("registeredProfiles"),
 
-        const elemento = document.getElementById(id);
+            tabela: document.getElementById("userTableBody"),
+            busca: document.getElementById("userSearch"),
+            filtroPerfil: document.getElementById("profileFilter"),
+            filtroSituacao: document.getElementById("userStatusFilter"),
 
-        if (elemento) {
-            elemento.textContent = valor;
+            contador: document.getElementById("userCount"),
+            rodape: document.getElementById("tableFooterText"),
+            vazio: document.getElementById("usersEmpty"),
+
+            modal: document.getElementById("userModal"),
+            modalConteudo: document.getElementById("userModalContent"),
+            fecharModal: document.getElementById("closeUserModal"),
+
+            novoModal: document.getElementById("newUserModal"),
+            abrirNovo: document.getElementById("newUserButton"),
+            fecharNovo: document.getElementById("closeNewUserModal"),
+            cancelarNovo: document.getElementById("cancelNewUser"),
+
+            formulario: document.getElementById("newUserForm"),
+            nome: document.getElementById("newUserName"),
+            email: document.getElementById("newUserEmail"),
+            perfil: document.getElementById("newUserProfile"),
+            feedback: document.getElementById("userFormFeedback")
+        };
+    },
+
+    // =====================================
+    // PERFIL DO USUÁRIO LOGADO
+    // =====================================
+
+    async carregarUsuarioLogado() {
+
+        const { data, error } = await supabaseClient.auth.getUser();
+
+        if (error || !data.user) {
+            throw new Error("Não foi possível identificar sua sessão.");
         }
 
-    });
+        const perfil = await Auth.buscarPerfil(data.user.id);
 
-    // Gera iniciais para o avatar.
-    function gerarIniciais(nome) {
+        if (!perfil) {
+            throw new Error("Não foi possível carregar seu perfil.");
+        }
 
-        return nome
-            .trim()
-            .split(/\s+/)
-            .slice(0, 2)
-            .map(parte => parte[0].toUpperCase())
-            .join("");
-    }
+        const perfis = Array.isArray(perfil.perfis)
+            ? perfil.perfis
+            : [];
 
-    // Atualiza os indicadores.
-    function atualizarIndicadores() {
+        if (!perfis.includes("Gestão")) {
+            throw new Error(
+                "Você não possui permissão para acessar o gerenciamento de usuários."
+            );
+        }
 
-        const ativos = usuarios.filter(
+        this.usuarioLogado = {
+            id: data.user.id,
+            nome: perfil.nome_completo || "Usuário",
+            perfil: perfis.join(", ")
+        };
+
+        this.atualizarIdentificacao();
+    },
+
+    atualizarIdentificacao() {
+
+        const identificacoes = {
+            userName: this.usuarioLogado.nome,
+            userRole: this.usuarioLogado.perfil,
+            headerUserName: this.usuarioLogado.nome,
+            headerUserRole: this.usuarioLogado.perfil
+        };
+
+        Object.entries(identificacoes).forEach(([id, valor]) => {
+
+            const elemento = document.getElementById(id);
+
+            if (elemento) {
+                elemento.textContent = valor;
+            }
+        });
+    },
+
+    // =====================================
+    // CONFIGURAÇÃO DOS PERFIS
+    // =====================================
+
+    adicionarPerfisHTML() {
+
+        const selects = [
+            this.elementos.filtroPerfil,
+            this.elementos.perfil
+        ];
+
+        selects.forEach(select => {
+
+            if (!select) return;
+
+            this.perfisDisponiveis.forEach(nome => {
+
+                const existe = Array.from(select.options).some(
+                    opcao => opcao.value === nome
+                );
+
+                if (!existe) {
+                    const opcao = document.createElement("option");
+                    opcao.value = nome;
+                    opcao.textContent = nome;
+                    select.appendChild(opcao);
+                }
+            });
+        });
+    },
+
+    // =====================================
+    // COMUNICAÇÃO COM A EDGE FUNCTION
+    // =====================================
+
+    async chamarFuncao(dados) {
+
+        const { data, error } = await supabaseClient.functions.invoke(
+            "criar-usuario",
+            {
+                body: dados
+            }
+        );
+
+        if (error) {
+            console.error("Erro na Edge Function:", error);
+
+            let mensagem = error.message ||
+                "Falha na comunicação com o servidor.";
+
+            if (error.context && typeof error.context.json === "function") {
+                try {
+                    const resposta = await error.context.json();
+
+                    if (resposta.erro) {
+                        mensagem = resposta.erro;
+                    }
+                } catch {
+                    // Mantém a mensagem original.
+                }
+            }
+
+            throw new Error(mensagem);
+        }
+
+        if (data?.erro) {
+            throw new Error(data.erro);
+        }
+
+        if (!data?.sucesso) {
+            throw new Error("O servidor não confirmou a operação.");
+        }
+
+        return data;
+    },
+
+    // =====================================
+    // CARREGAMENTO DOS USUÁRIOS
+    // =====================================
+
+    async carregarUsuarios() {
+
+        if (this.carregando) return;
+
+        this.carregando = true;
+
+        this.elementos.contador.textContent = "Carregando usuários...";
+        this.elementos.tabela.replaceChildren();
+
+        try {
+
+            const resposta = await this.chamarFuncao({
+                acao: "listar"
+            });
+
+            this.dados = (resposta.usuarios || []).map(usuario => {
+
+                const perfis = String(usuario.perfil || "Sem perfil")
+                    .split(",")
+                    .map(perfil => perfil.trim())
+                    .filter(Boolean);
+
+                return {
+                    ...usuario,
+                    nome: usuario.nome || "Nome não informado",
+                    email: usuario.email || "E-mail não disponível",
+                    perfis,
+                    perfil: perfis.join(", ") || "Sem perfil",
+                    situacao: usuario.situacao === "Ativo"
+                        ? "Ativo"
+                        : "Inativo"
+                };
+            });
+
+            this.renderizarTabela();
+            this.atualizarIndicadores();
+
+        } finally {
+            this.carregando = false;
+        }
+    },
+
+    // =====================================
+    // INDICADORES
+    // =====================================
+
+    atualizarIndicadores() {
+
+        const ativos = this.dados.filter(
             usuario => usuario.situacao === "Ativo"
         );
 
-        const inativos = usuarios.filter(
+        const inativos = this.dados.filter(
             usuario => usuario.situacao === "Inativo"
         );
 
-        const perfis = new Set(
-            usuarios.map(usuario => usuario.perfil)
-        );
+        const perfisUnicos = new Set();
 
-        elementos.total.textContent = usuarios.length;
-        elementos.ativos.textContent = ativos.length;
-        elementos.inativos.textContent = inativos.length;
-        elementos.perfis.textContent = perfis.size;
-    }
+        this.dados.forEach(usuario => {
+            usuario.perfis.forEach(perfil => {
+                perfisUnicos.add(perfil);
+            });
+        });
 
-    // Cria uma linha da tabela.
-    function criarLinha(usuario) {
+        this.elementos.total.textContent = this.dados.length;
+        this.elementos.ativos.textContent = ativos.length;
+        this.elementos.inativos.textContent = inativos.length;
+        this.elementos.perfis.textContent = perfisUnicos.size;
+    },
+
+    // =====================================
+    // INICIAIS DO AVATAR
+    // =====================================
+
+    gerarIniciais(nome) {
+
+        return String(nome || "U")
+            .trim()
+            .split(/\s+/)
+            .slice(0, 2)
+            .map(parte => parte.charAt(0).toUpperCase())
+            .join("");
+    },
+
+    // =====================================
+    // FORMATAÇÃO DE DATA
+    // =====================================
+
+    formatarData(data) {
+
+        if (!data) return "Não informada";
+
+        const dataConvertida = new Date(data);
+
+        if (Number.isNaN(dataConvertida.getTime())) {
+            return "Não informada";
+        }
+
+        return dataConvertida.toLocaleDateString("pt-BR", {
+            day: "2-digit",
+            month: "2-digit",
+            year: "numeric"
+        });
+    },
+
+    // =====================================
+    // CRIAÇÃO DAS LINHAS DA TABELA
+    // =====================================
+
+    criarLinha(usuario) {
 
         const linha = document.createElement("tr");
 
@@ -105,7 +331,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const avatar = document.createElement("div");
         avatar.className = "user-avatar";
-        avatar.textContent = gerarIniciais(usuario.nome);
+        avatar.textContent = this.gerarIniciais(usuario.nome);
 
         const nome = document.createElement("strong");
         nome.textContent = usuario.nome;
@@ -128,7 +354,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         // Data de cadastro.
         const colunaData = document.createElement("td");
-        colunaData.textContent = usuario.dataCadastro;
+        colunaData.textContent = this.formatarData(usuario.dataCadastro);
 
         // Situação.
         const colunaSituacao = document.createElement("td");
@@ -151,7 +377,7 @@ document.addEventListener("DOMContentLoaded", () => {
         botao.textContent = "Detalhes";
 
         botao.addEventListener("click", () => {
-            abrirDetalhes(usuario);
+            this.abrirDetalhes(usuario);
         });
 
         colunaAcao.appendChild(botao);
@@ -166,20 +392,87 @@ document.addEventListener("DOMContentLoaded", () => {
         );
 
         return linha;
-    }
+    },
 
-    // Abre os detalhes de um usuário.
-    function abrirDetalhes(usuario) {
+    // =====================================
+    // FILTROS
+    // =====================================
+
+    filtrarUsuarios() {
+
+        const termo = this.elementos.busca.value
+            .trim()
+            .toLowerCase();
+
+        const perfilSelecionado = this.elementos.filtroPerfil.value;
+        const situacaoSelecionada = this.elementos.filtroSituacao.value;
+
+        const filtrados = this.dados.filter(usuario => {
+
+            const correspondeBusca =
+                usuario.nome.toLowerCase().includes(termo) ||
+                usuario.email.toLowerCase().includes(termo);
+
+            const correspondePerfil =
+                !perfilSelecionado ||
+                usuario.perfis.includes(perfilSelecionado);
+
+            const correspondeSituacao =
+                !situacaoSelecionada ||
+                usuario.situacao === situacaoSelecionada;
+
+            return correspondeBusca &&
+                correspondePerfil &&
+                correspondeSituacao;
+        });
+
+        this.renderizarTabela(filtrados);
+    },
+
+    // =====================================
+    // RENDERIZAÇÃO DA TABELA
+    // =====================================
+
+    renderizarTabela(lista = this.dados) {
+
+        this.elementos.tabela.replaceChildren();
+
+        lista.forEach(usuario => {
+            this.elementos.tabela.appendChild(
+                this.criarLinha(usuario)
+            );
+        });
+
+        const possuiUsuarios = lista.length > 0;
+
+        this.elementos.vazio.classList.toggle(
+            "visible",
+            !possuiUsuarios
+        );
+
+        this.elementos.contador.textContent = possuiUsuarios
+            ? `${lista.length} usuário(s) encontrado(s)`
+            : "Nenhum usuário encontrado";
+
+        this.elementos.rodape.textContent =
+            `${lista.length} usuário(s) exibido(s)`;
+    },
+
+    // =====================================
+    // DETALHES DO USUÁRIO
+    // =====================================
+
+    abrirDetalhes(usuario, mensagem = "", erro = false) {
 
         const campos = [
             ["Nome completo", usuario.nome],
             ["E-mail", usuario.email],
             ["Perfil de acesso", usuario.perfil],
-            ["Data de cadastro", usuario.dataCadastro],
+            ["Data de cadastro", this.formatarData(usuario.dataCadastro)],
             ["Situação", usuario.situacao]
         ];
 
-        elementos.modalConteudo.replaceChildren();
+        this.elementos.modalConteudo.replaceChildren();
 
         campos.forEach(([titulo, valor]) => {
 
@@ -193,157 +486,355 @@ document.addEventListener("DOMContentLoaded", () => {
             conteudo.textContent = valor;
 
             item.append(rotulo, conteudo);
-            elementos.modalConteudo.appendChild(item);
 
+            this.elementos.modalConteudo.appendChild(item);
         });
 
-        abrirModal(elementos.modal);
-    }
+        // Mensagem de retorno da operação.
+        if (mensagem) {
 
-    // Controla abertura dos modais.
-    function abrirModal(modal) {
+            const feedback = document.createElement("p");
 
-        modal.classList.add("open");
-        modal.setAttribute("aria-hidden", "false");
-    }
+            feedback.className = "form-feedback";
+            feedback.textContent = mensagem;
 
-    function fecharModal(modal) {
+            feedback.style.color = erro
+                ? "#D92D20"
+                : "#16834A";
 
-        modal.classList.remove("open");
-        modal.setAttribute("aria-hidden", "true");
-    }
+            this.elementos.modalConteudo.appendChild(feedback);
+        }
 
-    // Aplica os filtros.
-    function filtrarUsuarios() {
+        // Ação para ativar ou desativar a conta.
+        const areaAcao = document.createElement("div");
+        areaAcao.className = "detail-item";
 
-        const termo = elementos.busca.value
-            .trim()
-            .toLowerCase();
+        const rotuloAcao = document.createElement("span");
+        rotuloAcao.textContent = "Gerenciamento da conta";
 
-        const perfilSelecionado = elementos.filtroPerfil.value;
-        const situacaoSelecionada = elementos.filtroSituacao.value;
+        const botaoStatus = document.createElement("button");
 
-        const filtrados = usuarios.filter(usuario => {
+        botaoStatus.type = "button";
+        botaoStatus.className = "view-user-button";
 
-            const correspondeBusca =
-                usuario.nome.toLowerCase().includes(termo) ||
-                usuario.email.toLowerCase().includes(termo);
+        botaoStatus.textContent = usuario.situacao === "Ativo"
+            ? "Desativar usuário"
+            : "Ativar usuário";
 
-            const correspondePerfil =
-                !perfilSelecionado ||
-                usuario.perfil === perfilSelecionado;
+        const ehProprioUsuario =
+            usuario.id_usuario === this.usuarioLogado.id;
 
-            const correspondeSituacao =
-                !situacaoSelecionada ||
-                usuario.situacao === situacaoSelecionada;
+        if (ehProprioUsuario && usuario.situacao === "Ativo") {
 
-            return correspondeBusca &&
-                correspondePerfil &&
-                correspondeSituacao;
+            botaoStatus.disabled = true;
+            botaoStatus.title =
+                "Você não pode desativar sua própria conta.";
 
+        } else {
+
+            botaoStatus.addEventListener("click", () => {
+                this.mostrarConfirmacaoSituacao(usuario);
+            });
+        }
+
+        areaAcao.append(rotuloAcao, botaoStatus);
+
+        this.elementos.modalConteudo.appendChild(areaAcao);
+
+        this.abrirModal(this.elementos.modal);
+    },
+
+    // =====================================
+    // CONFIRMAÇÃO VISUAL DE ATIVAÇÃO
+    // OU DESATIVAÇÃO
+    // =====================================
+
+    mostrarConfirmacaoSituacao(usuario) {
+
+        const novoStatus = usuario.situacao !== "Ativo";
+
+        const areaConfirmacao = document.createElement("div");
+        areaConfirmacao.className = "detail-item";
+
+        const mensagem = document.createElement("p");
+
+        mensagem.textContent = novoStatus
+            ? `Tem certeza de que deseja ativar a conta de ${usuario.nome}?`
+            : `Tem certeza de que deseja desativar a conta de ${usuario.nome}?`;
+
+        // Botão cancelar.
+        const botaoCancelar = document.createElement("button");
+
+        botaoCancelar.type = "button";
+        botaoCancelar.className = "secondary-button";
+        botaoCancelar.textContent = "Cancelar";
+
+        botaoCancelar.addEventListener("click", () => {
+            this.abrirDetalhes(usuario);
         });
 
-        renderizarTabela(filtrados);
-    }
+        // Botão confirmar.
+        const botaoConfirmar = document.createElement("button");
 
-    // Renderiza a tabela.
-    function renderizarTabela(lista) {
+        botaoConfirmar.type = "button";
+        botaoConfirmar.className = "view-user-button";
+        botaoConfirmar.textContent = novoStatus
+            ? "Confirmar ativação"
+            : "Confirmar desativação";
 
-        elementos.tabela.replaceChildren();
-
-        lista.forEach(usuario => {
-            elementos.tabela.appendChild(criarLinha(usuario));
+        botaoConfirmar.addEventListener("click", () => {
+            this.alterarSituacao(usuario, novoStatus, botaoConfirmar);
         });
 
-        const possuiUsuarios = lista.length > 0;
-
-        elementos.vazio.classList.toggle(
-            "visible",
-            !possuiUsuarios
+        areaConfirmacao.append(
+            mensagem,
+            botaoCancelar,
+            botaoConfirmar
         );
 
-        elementos.contador.textContent = possuiUsuarios
-            ? `${lista.length} usuário(s) encontrado(s)`
-            : "Nenhum usuário encontrado";
+        this.elementos.modalConteudo.appendChild(areaConfirmacao);
+    },
 
-        elementos.rodape.textContent =
-            `${lista.length} usuário(s)`;
+    // =====================================
+    // ALTERAÇÃO DA SITUAÇÃO
+    // =====================================
 
-        atualizarIndicadores();
-    }
+    async alterarSituacao(usuario, novoStatus, botao) {
 
-    // Abre o formulário demonstrativo.
-    elementos.abrirNovo.addEventListener("click", () => {
+        try {
 
-        elementos.formulario.reset();
-        elementos.feedback.textContent = "";
+            botao.disabled = true;
+            botao.textContent = "Atualizando...";
 
-        abrirModal(elementos.novoModal);
-    });
+            await this.chamarFuncao({
+                acao: "alterar_status",
+                id_usuario: usuario.id_usuario,
+                ativo: novoStatus
+            });
 
-    // Fecha o formulário.
-    function fecharFormulario() {
+            await this.carregarUsuarios();
 
-        fecharModal(elementos.novoModal);
-        elementos.formulario.reset();
-        elementos.feedback.textContent = "";
-    }
+            const usuarioAtualizado = this.dados.find(
+                item => item.id_usuario === usuario.id_usuario
+            );
 
-    elementos.fecharNovo.addEventListener("click", fecharFormulario);
-    elementos.cancelarNovo.addEventListener("click", fecharFormulario);
+            if (usuarioAtualizado) {
 
-    // Impede um cadastro falso antes da integração.
-    elementos.formulario.addEventListener("submit", evento => {
+                this.abrirDetalhes(
+                    usuarioAtualizado,
+                    novoStatus
+                        ? "Conta ativada com sucesso!"
+                        : "Conta desativada com sucesso."
+                );
+
+            } else {
+
+                this.fecharModal(this.elementos.modal);
+            }
+
+        } catch (erro) {
+
+            console.error("Erro ao alterar situação:", erro);
+
+            this.abrirDetalhes(
+                usuario,
+                erro.message || "Não foi possível atualizar a conta.",
+                true
+            );
+        }
+    },
+
+    // =====================================
+    // CADASTRO DE USUÁRIO
+    // =====================================
+
+    async cadastrarUsuario(evento) {
 
         evento.preventDefault();
 
-        elementos.feedback.textContent =
-            "A criação de usuários será habilitada após a integração com o Supabase.";
+        const nome = this.elementos.nome.value.trim();
+        const email = this.elementos.email.value.trim().toLowerCase();
+        const perfil = this.elementos.perfil.value;
 
-    });
-
-    // Eventos dos filtros.
-    elementos.busca.addEventListener("input", filtrarUsuarios);
-
-    elementos.filtroPerfil.addEventListener(
-        "change",
-        filtrarUsuarios
-    );
-
-    elementos.filtroSituacao.addEventListener(
-        "change",
-        filtrarUsuarios
-    );
-
-    // Fechamento do modal de detalhes.
-    elementos.fecharModal.addEventListener("click", () => {
-        fecharModal(elementos.modal);
-    });
-
-    // Fecha ao clicar fora do conteúdo.
-    [elementos.modal, elementos.novoModal].forEach(modal => {
-
-        modal.addEventListener("click", evento => {
-
-            if (evento.target === modal) {
-                fecharModal(modal);
-            }
-
-        });
-
-    });
-
-    // Fecha com a tecla ESC.
-    document.addEventListener("keydown", evento => {
-
-        if (evento.key === "Escape") {
-            fecharModal(elementos.modal);
-            fecharModal(elementos.novoModal);
+        if (!nome || !email || !perfil) {
+            this.mostrarFeedback(
+                "Preencha todos os campos obrigatórios.",
+                true
+            );
+            return;
         }
 
-    });
+        const botao = this.elementos.formulario.querySelector(
+            'button[type="submit"]'
+        );
 
-    // Estado inicial.
-    renderizarTabela(usuarios);
+        try {
 
+            botao.disabled = true;
+            botao.textContent = "Cadastrando...";
+
+            this.mostrarFeedback(
+                "Criando a conta e vinculando o perfil..."
+            );
+
+            await this.chamarFuncao({
+                acao: "criar",
+                nome_completo: nome,
+                email,
+                perfil
+            });
+
+            this.mostrarFeedback(
+                "Usuário cadastrado com sucesso!"
+            );
+
+            this.elementos.formulario.reset();
+
+            await this.carregarUsuarios();
+
+            setTimeout(() => {
+                this.fecharFormulario();
+            }, 1200);
+
+        } catch (erro) {
+
+            console.error("Erro ao cadastrar usuário:", erro);
+
+            this.mostrarFeedback(
+                erro.message || "Não foi possível cadastrar o usuário.",
+                true
+            );
+
+        } finally {
+
+            botao.disabled = false;
+            botao.textContent = "Continuar";
+        }
+    },
+
+    mostrarFeedback(mensagem, erro = false) {
+
+        this.elementos.feedback.textContent = mensagem;
+
+        this.elementos.feedback.style.color = erro
+            ? "#D92D20"
+            : "var(--color-text-secondary)";
+    },
+
+    mostrarErro(mensagem) {
+
+        this.elementos.tabela.replaceChildren();
+
+        this.elementos.contador.textContent =
+            "Não foi possível carregar os usuários.";
+
+        this.elementos.rodape.textContent = mensagem;
+
+        this.elementos.vazio.classList.add("visible");
+
+        const texto = this.elementos.vazio.querySelector("p");
+
+        if (texto) {
+            texto.textContent = mensagem;
+        }
+    },
+
+    // =====================================
+    // CONTROLE DOS MODAIS
+    // =====================================
+
+    abrirModal(modal) {
+
+        modal.classList.add("open");
+        modal.setAttribute("aria-hidden", "false");
+    },
+
+    fecharModal(modal) {
+
+        modal.classList.remove("open");
+        modal.setAttribute("aria-hidden", "true");
+    },
+
+    abrirFormulario() {
+
+        this.elementos.formulario.reset();
+        this.mostrarFeedback("");
+
+        this.abrirModal(this.elementos.novoModal);
+    },
+
+    fecharFormulario() {
+
+        this.fecharModal(this.elementos.novoModal);
+        this.elementos.formulario.reset();
+        this.mostrarFeedback("");
+    },
+
+    // =====================================
+    // EVENTOS
+    // =====================================
+
+    configurarEventos() {
+
+        this.elementos.abrirNovo.addEventListener("click", () => {
+            this.abrirFormulario();
+        });
+
+        this.elementos.fecharNovo.addEventListener("click", () => {
+            this.fecharFormulario();
+        });
+
+        this.elementos.cancelarNovo.addEventListener("click", () => {
+            this.fecharFormulario();
+        });
+
+        this.elementos.formulario.addEventListener("submit", evento => {
+            this.cadastrarUsuario(evento);
+        });
+
+        this.elementos.busca.addEventListener("input", () => {
+            this.filtrarUsuarios();
+        });
+
+        this.elementos.filtroPerfil.addEventListener("change", () => {
+            this.filtrarUsuarios();
+        });
+
+        this.elementos.filtroSituacao.addEventListener("change", () => {
+            this.filtrarUsuarios();
+        });
+
+        this.elementos.fecharModal.addEventListener("click", () => {
+            this.fecharModal(this.elementos.modal);
+        });
+
+        [
+            this.elementos.modal,
+            this.elementos.novoModal
+        ].forEach(modal => {
+
+            modal.addEventListener("click", evento => {
+
+                if (evento.target === modal) {
+                    this.fecharModal(modal);
+                }
+            });
+        });
+
+        document.addEventListener("keydown", evento => {
+
+            if (evento.key === "Escape") {
+                this.fecharModal(this.elementos.modal);
+                this.fecharFormulario();
+            }
+        });
+    }
+};
+
+// =========================================
+// INICIALIZAÇÃO DA PÁGINA
+// =========================================
+
+document.addEventListener("DOMContentLoaded", () => {
+    Usuarios.iniciar();
 });
