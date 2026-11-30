@@ -170,13 +170,13 @@ emprestae-jovem-web/
 ### 1. Clonar o repositório
 
 ```bash
-git clone https://github.com/luis09u97/Empresta-Ae-web.git
+git clone https://github.com/Don-Kaon82/emprestae-jovem.git
 ```
 
 ### 2. Acessar a pasta
 
 ```bash
-cd Empresta-Ae-web
+cd emprestae-jovem
 ```
 
 ### 3. Abrir o projeto
