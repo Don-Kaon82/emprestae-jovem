@@ -8,7 +8,9 @@
     padding: 28px 32px 36px;
 }
 
-/* INTRODUÇÃO */
+/* =========================================
+   INTRODUÇÃO
+========================================= */
 
 .users-intro {
     display: flex;
@@ -31,7 +33,9 @@
     font-size: 13px;
 }
 
-/* BOTÕES */
+/* =========================================
+   BOTÕES
+========================================= */
 
 .users-content .primary-button,
 .new-user-form .primary-button {
@@ -69,7 +73,9 @@
     transform: none;
 }
 
-/* INDICADORES */
+/* =========================================
+   INDICADORES
+========================================= */
 
 .users-content .stats-grid {
     margin-top: 20px;
@@ -87,13 +93,17 @@
     font-weight: 750;
 }
 
-/* PAINEL */
+/* =========================================
+   PAINEL
+========================================= */
 
 .users-panel {
     overflow: hidden;
 }
 
-/* FILTROS */
+/* =========================================
+   FILTROS
+========================================= */
 
 .user-filters {
     display: flex;
@@ -159,7 +169,9 @@
     box-shadow: 0 0 0 3px rgba(8, 117, 209, 0.10);
 }
 
-/* TABELA */
+/* =========================================
+   TABELA
+========================================= */
 
 .users-panel .table-wrapper {
     position: relative;
@@ -263,7 +275,9 @@
     background: var(--color-brand-light);
 }
 
-/* ESTADO VAZIO */
+/* =========================================
+   ESTADO VAZIO
+========================================= */
 
 .users-empty {
     display: none;
@@ -302,7 +316,9 @@
     font-size: 12px;
 }
 
-/* RODAPÉ DA TABELA */
+/* =========================================
+   RODAPÉ DA TABELA
+========================================= */
 
 .users-panel .table-footer {
     padding: 15px 22px;
@@ -319,13 +335,10 @@
     position: fixed;
     inset: 0;
     z-index: 9999;
-
     display: none;
     align-items: center;
     justify-content: center;
-
     padding: 20px;
-
     background: rgba(8, 25, 45, 0.68);
     backdrop-filter: blur(4px);
     -webkit-backdrop-filter: blur(4px);
@@ -338,21 +351,14 @@
 .user-modal {
     position: relative;
     z-index: 10000;
-
     width: 100%;
     max-width: 520px;
     max-height: 85vh;
-
     overflow-y: auto;
-
     border: 1px solid #D8E1EA;
     border-radius: 15px;
-
-    /* Fundo opaco no tema claro */
     background-color: #FFFFFF;
-
     box-shadow: 0 24px 70px rgba(0, 0, 0, 0.30);
-
     opacity: 1;
 }
 
@@ -360,9 +366,7 @@
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
-
     padding: 24px;
-
     border-bottom: 1px solid #E5EAF0;
     background-color: #FFFFFF;
 }
@@ -374,15 +378,16 @@
 }
 
 .modal-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
     width: 34px;
     height: 34px;
-
     border: none;
     border-radius: 8px;
-
     background: #EAF3FC;
     color: #0875D1;
-
     font-size: 23px;
     cursor: pointer;
 }
@@ -390,11 +395,11 @@
 .modal-body {
     display: grid;
     gap: 17px;
-
     padding: 24px;
-
     background-color: #FFFFFF;
 }
+
+/* Detalhes do usuário */
 
 .detail-item {
     display: flex;
@@ -415,89 +420,216 @@
 }
 
 /* =========================================
-   FORMULÁRIO
+   MODAL DE CADASTRO DE USUÁRIOS
 ========================================= */
 
-.new-user-form {
-    display: grid;
-    gap: 18px;
-
-    padding: 24px;
-
-    background-color: #FFFFFF;
+#newUserModal {
+    padding: 16px;
+    align-items: center;
+    justify-content: center;
 }
 
-.form-field {
+/* Janela */
+
+#newUserModal .new-user-modal {
     display: flex;
     flex-direction: column;
-    gap: 8px;
-}
-
-.form-field label {
-    color: #172B43;
-    font-size: 12px;
-    font-weight: 650;
-}
-
-.form-field input,
-.form-field select {
-    width: 100%;
-    background-color: #FFFFFF;
-    color: #172B43;
-    border-color: #D5DEE8;
-}
-
-.form-notice {
-    padding: 13px;
-
-    border: 1px solid #D5E4F3;
-    border-radius: 9px;
-
-    background-color: #F1F7FD;
-}
-
-.form-notice strong {
-    color: #0875D1;
-    font-size: 12px;
-}
-
-.form-notice p {
-    margin-top: 5px;
-    color: #526579;
-    font-size: 11px;
-    line-height: 1.6;
-}
-
-.form-actions {
-    display: flex;
-    justify-content: flex-end;
-    gap: 10px;
-}
-
-.secondary-button {
-    min-height: 43px;
-    padding: 0 17px;
-
-    border: 1px solid #D5DEE8;
-    border-radius: 9px;
-
+    width: min(760px, calc(100vw - 40px));
+    max-width: 760px;
+    max-height: calc(100vh - 32px);
+    overflow: hidden;
+    border: 1px solid #D8E1EA;
+    border-radius: 17px;
     background: #FFFFFF;
-    color: #263B52;
-
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
+    box-shadow: 0 24px 70px rgba(8, 35, 60, 0.22);
+    animation: userModalAppear 0.25s ease;
 }
 
-.secondary-button:hover {
-    background: #F1F5F9;
+/* Cabeçalho */
+
+#newUserModal .modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    padding: 19px 30px 17px;
+    border-bottom: 1px solid #EDF1F5;
+    background: linear-gradient(135deg, #F8FCFF, #FFFFFF);
 }
 
-.form-feedback {
+#newUserModal .modal-header .eyebrow {
+    color: #12A9D0;
+    font-size: 9px;
+    font-weight: 750;
+    letter-spacing: 1.4px;
+}
+
+#newUserModal .modal-header h2 {
+    margin: 4px 0 0;
+    color: #172F49;
+    font-size: 22px;
+    font-weight: 750;
+    letter-spacing: -0.5px;
+}
+
+#newUserModal .modal-close {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: #F0F5F9;
+    color: #587087;
+    transition: 0.2s ease;
+}
+
+#newUserModal .modal-close:hover {
+    background: #E2F5FA;
+    color: #079FC6;
+}
+
+/* Formulário */
+
+#newUserModal .new-user-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: 21px 30px 22px;
+    overflow: visible;
+    background: #FFFFFF;
+}
+
+/* =========================================
+   ORGANIZAÇÃO DOS CAMPOS
+
+   Linha 1: Nome e E-mail
+   Linha 2: Perfil e Senha
+   Linha 3: Confirmação de senha (largura total)
+========================================= */
+
+#newUserModal .new-user-form-content {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 22px;
+    row-gap: 17px;
+    align-items: start;
+}
+
+/* Campo de confirmação ocupa as duas colunas */
+
+#newUserModal .new-user-form-content .form-field:last-child {
+    grid-column: 1 / -1;
+}
+
+/* Campos individuais */
+
+#newUserModal .form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+#newUserModal .form-field label {
+    color: #263D53;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+#newUserModal .form-field input,
+#newUserModal .form-field select {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    height: 43px;
+    min-height: 43px;
+    padding: 0 12px;
+    border: 1px solid #DCE5ED;
+    border-radius: 9px;
+    background: #FBFDFF;
+    color: #23384D;
+    font-size: 12px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#newUserModal .form-field input:hover,
+#newUserModal .form-field select:hover {
+    border-color: #B9DCE8;
+}
+
+#newUserModal .form-field input:focus,
+#newUserModal .form-field select:focus {
+    outline: none;
+    border-color: #12AFD5;
+    background: #FFFFFF;
+    box-shadow: 0 0 0 3px rgba(18, 175, 213, 0.12);
+}
+
+#newUserModal .form-field input::placeholder {
+    color: #A2AFBB;
+}
+
+#newUserModal .form-field small {
+    margin-top: -2px;
+    color: #8493A2;
+    font-size: 10px;
+    line-height: 1.4;
+}
+
+/* Feedback */
+
+#newUserModal .form-feedback {
     min-height: 18px;
+    margin: 12px 0 0;
     color: #526579;
     font-size: 12px;
     line-height: 1.5;
+}
+
+/* Botões */
+
+#newUserModal .form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 17px;
+    padding-top: 16px;
+    border-top: 1px solid #EDF1F5;
+}
+
+#newUserModal .form-actions button {
+    min-width: 120px;
+    min-height: 40px;
+    padding: 0 17px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 700;
+    transition: all 0.2s ease;
+}
+
+#newUserModal .secondary-button {
+    border: 1px solid #D5DEE8;
+    background: #FFFFFF;
+    color: #263B52;
+}
+
+#newUserModal .secondary-button:hover {
+    background: #F1F5F9;
+}
+
+/* =========================================
+   ANIMAÇÃO DO MODAL
+========================================= */
+
+@keyframes userModalAppear {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.985);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
 }
 
 /* =========================================
@@ -527,11 +659,11 @@
     color: #FFAAAA;
 }
 
-/* Modal escuro com fundo igualmente opaco */
+/* Modal de detalhes */
+
 [data-theme="dark"] .user-modal,
 [data-theme="dark"] .modal-header,
-[data-theme="dark"] .modal-body,
-[data-theme="dark"] .new-user-form {
+[data-theme="dark"] .modal-body {
     background-color: #10243A;
 }
 
@@ -545,8 +677,7 @@
 
 [data-theme="dark"] .modal-header h2,
 [data-theme="dark"] .detail-item strong,
-[data-theme="dark"] .detail-item p,
-[data-theme="dark"] .form-field label {
+[data-theme="dark"] .detail-item p {
     color: #F0F6FC;
 }
 
@@ -559,34 +690,67 @@
     color: #B9DBFF;
 }
 
-[data-theme="dark"] .form-field input,
-[data-theme="dark"] .form-field select {
-    background-color: #172F49;
-    border-color: #36536F;
-    color: #F0F6FC;
+/* Modal de cadastro */
+
+[data-theme="dark"] #newUserModal .new-user-modal,
+[data-theme="dark"] #newUserModal .new-user-form {
+    background: #10243A;
 }
 
-[data-theme="dark"] .form-notice {
-    background-color: #193B5B;
-    border-color: #36536F;
+[data-theme="dark"] #newUserModal .modal-header {
+    background: linear-gradient(135deg, #142D46, #10243A);
+    border-color: #294057;
 }
 
-[data-theme="dark"] .form-notice strong {
-    color: #9CCBFF;
+[data-theme="dark"] #newUserModal .modal-header h2 {
+    color: #F1F6FB;
 }
 
-[data-theme="dark"] .form-notice p,
-[data-theme="dark"] .form-feedback {
+[data-theme="dark"] #newUserModal .modal-close {
+    background: #203B55;
+    color: #D5E2EE;
+}
+
+[data-theme="dark"] #newUserModal .form-field label {
+    color: #E2EBF4;
+}
+
+[data-theme="dark"] #newUserModal .form-field input,
+[data-theme="dark"] #newUserModal .form-field select {
+    background: #172F49;
+    border-color: #304B65;
+    color: #F1F5F9;
+}
+
+[data-theme="dark"] #newUserModal .form-field input:focus,
+[data-theme="dark"] #newUserModal .form-field select:focus {
+    background: #1A3854;
+    border-color: #16B8DF;
+}
+
+[data-theme="dark"] #newUserModal .form-field input::placeholder {
+    color: #8DA2B8;
+}
+
+[data-theme="dark"] #newUserModal .form-field small {
+    color: #A6B8C9;
+}
+
+[data-theme="dark"] #newUserModal .form-feedback {
     color: #C0D0DF;
 }
 
-[data-theme="dark"] .secondary-button {
+[data-theme="dark"] #newUserModal .form-actions {
+    border-color: #294057;
+}
+
+[data-theme="dark"] #newUserModal .secondary-button {
     background: #193B5B;
     border-color: #36536F;
     color: #F0F6FC;
 }
 
-[data-theme="dark"] .secondary-button:hover {
+[data-theme="dark"] #newUserModal .secondary-button:hover {
     background: #244969;
 }
 
@@ -595,6 +759,7 @@
 ========================================= */
 
 @media (max-width: 1000px) {
+
     .user-filters {
         flex-wrap: wrap;
     }
@@ -608,7 +773,40 @@
     }
 }
 
+/* Telas com pouca altura */
+
+@media (max-height: 700px) and (min-width: 651px) {
+
+    #newUserModal .modal-header {
+        padding-top: 13px;
+        padding-bottom: 13px;
+    }
+
+    #newUserModal .new-user-form {
+        padding-top: 15px;
+        padding-bottom: 15px;
+    }
+
+    #newUserModal .new-user-form-content {
+        row-gap: 12px;
+    }
+
+    #newUserModal .form-field input,
+    #newUserModal .form-field select {
+        height: 39px;
+        min-height: 39px;
+    }
+
+    #newUserModal .form-actions {
+        margin-top: 12px;
+        padding-top: 12px;
+    }
+}
+
+/* Celulares */
+
 @media (max-width: 650px) {
+
     .users-content {
         padding: 20px 16px 28px;
     }
@@ -644,8 +842,66 @@
     }
 
     .modal-header,
-    .modal-body,
-    .new-user-form {
+    .modal-body {
         padding: 18px;
+    }
+
+    .form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .form-actions button {
+        width: 100%;
+    }
+
+    /* Modal de cadastro no celular */
+
+    #newUserModal {
+        padding: 12px;
+    }
+
+    #newUserModal .new-user-modal {
+        width: 100%;
+        max-width: none;
+        max-height: calc(100vh - 24px);
+        overflow-y: auto;
+        border-radius: 15px;
+    }
+
+    #newUserModal .modal-header {
+        padding: 18px 20px;
+    }
+
+    #newUserModal .modal-header h2 {
+        font-size: 21px;
+    }
+
+    #newUserModal .new-user-form {
+        padding: 19px 20px;
+    }
+
+    #newUserModal .new-user-form-content {
+        grid-template-columns: 1fr;
+        row-gap: 15px;
+    }
+
+    #newUserModal .new-user-form-content .form-field:last-child {
+        grid-column: auto;
+    }
+
+    #newUserModal .form-field input,
+    #newUserModal .form-field select {
+        height: 44px;
+        min-height: 44px;
+    }
+
+    #newUserModal .form-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+        margin-top: 17px;
+    }
+
+    #newUserModal .form-actions button {
+        width: 100%;
     }
 }
