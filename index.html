@@ -13,6 +13,9 @@
 
     <title>Entrar | Emprestaê Jovem</title>
 
+    <!-- Inicialização antecipada do tema -->
+    <script src="js/theme-init.js"></script>
+
     <!-- Ícone da página -->
     <link rel="icon" href="assets/icons/favicon.png">
 
@@ -20,9 +23,20 @@
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/login.css">
 
-    <!-- Scripts da página -->
+    <!-- Biblioteca oficial do Supabase -->
+    <script
+        src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"
+        defer
+    ></script>
+
+    <!-- Configuração do projeto -->
+    <script src="js/supabase-config.js" defer></script>
+
+    <!-- Autenticação -->
+    <script src="js/auth.js" defer></script>
+
+    <!-- Funcionalidades visuais -->
     <script src="js/theme.js" defer></script>
-    <script src="js/theme-init.js"></script>
 </head>
 
 <body data-page="login">
