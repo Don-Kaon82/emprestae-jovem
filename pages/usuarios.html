@@ -55,25 +55,29 @@
 
                 <nav class="sidebar-nav">
 
-                    <a href="dashboard.html" class="nav-link"
+                    <a href="dashboard.html"
+                       class="nav-link"
                        data-menu-page="dashboard">
                         <span class="nav-icon">▦</span>
                         Dashboard
                     </a>
 
-                    <a href="equipamentos.html" class="nav-link"
+                    <a href="equipamentos.html"
+                       class="nav-link"
                        data-menu-page="equipamentos">
                         <span class="nav-icon">▣</span>
                         Equipamentos
                     </a>
 
-                    <a href="emprestimos.html" class="nav-link"
+                    <a href="emprestimos.html"
+                       class="nav-link"
                        data-menu-page="emprestimos">
                         <span class="nav-icon">⇄</span>
                         Empréstimos
                     </a>
 
-                    <a href="defeitos.html" class="nav-link"
+                    <a href="defeitos.html"
+                       class="nav-link"
                        data-menu-page="defeitos">
                         <span class="nav-icon">⚙</span>
                         Defeitos
@@ -90,13 +94,15 @@
 
                 <nav class="sidebar-nav">
 
-                    <a href="usuarios.html" class="nav-link active"
+                    <a href="usuarios.html"
+                       class="nav-link active"
                        data-menu-page="usuarios">
                         <span class="nav-icon">♙</span>
                         Usuários
                     </a>
 
-                    <a href="auditoria.html" class="nav-link"
+                    <a href="auditoria.html"
+                       class="nav-link"
                        data-menu-page="auditoria">
                         <span class="nav-icon">▤</span>
                         Auditoria
@@ -266,7 +272,7 @@
 
                             <div>
                                 <h2>Usuários cadastrados</h2>
-                                <p id="userCount">Nenhum usuário encontrado</p>
+                                <p id="userCount">Carregando usuários...</p>
                             </div>
 
                         </div>
@@ -296,6 +302,7 @@
                                 <option value="Professor FGB">Professor FGB</option>
                                 <option value="Professor Técnico">Professor Técnico</option>
                                 <option value="PAEET">PAEET</option>
+                                <option value="Suporte Técnico">Suporte Técnico</option>
                             </select>
 
                             <select
@@ -365,20 +372,28 @@
 
     </div>
 
-    <!-- MODAL DE DETALHES -->
+    <!-- =====================================
+         MODAL DE DETALHES
+    ====================================== -->
+
     <div
         class="modal-overlay"
         id="userModal"
         aria-hidden="true"
     >
 
-        <div class="user-modal">
+        <div
+            class="user-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="userModalTitle"
+        >
 
             <div class="modal-header">
 
                 <div>
                     <span class="eyebrow">INFORMAÇÕES DO CADASTRO</span>
-                    <h2>Detalhes do usuário</h2>
+                    <h2 id="userModalTitle">Detalhes do usuário</h2>
                 </div>
 
                 <button
@@ -401,20 +416,29 @@
 
     </div>
 
-    <!-- MODAL DE CADASTRO -->
+    <!-- =====================================
+         MODAL DE CADASTRO
+    ====================================== -->
+
     <div
         class="modal-overlay"
         id="newUserModal"
         aria-hidden="true"
     >
 
-        <div class="user-modal">
+        <div
+            class="user-modal new-user-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="newUserModalTitle"
+        >
 
+            <!-- Cabeçalho -->
             <div class="modal-header">
 
                 <div>
                     <span class="eyebrow">GESTÃO DE ACESSOS</span>
-                    <h2>Novo usuário</h2>
+                    <h2 id="newUserModalTitle">Novo usuário</h2>
                 </div>
 
                 <button
@@ -428,60 +452,99 @@
 
             </div>
 
-            <form id="newUserForm" class="new-user-form">
+            <!-- Formulário -->
+            <form id="newUserForm" class="new-user-form" novalidate>
 
-                <div class="form-field">
+                <div class="new-user-form-content">
 
-                    <label for="newUserName">Nome completo</label>
+                    <!-- Nome -->
+                    <div class="form-field">
 
-                    <input
-                        type="text"
-                        id="newUserName"
-                        placeholder="Digite o nome completo"
-                        maxlength="150"
-                        required
-                    >
+                        <label for="newUserName">Nome completo</label>
+
+                        <input
+                            type="text"
+                            id="newUserName"
+                            placeholder="Digite o nome completo"
+                            maxlength="150"
+                            autocomplete="name"
+                        >
+
+                    </div>
+
+                    <!-- E-mail -->
+                    <div class="form-field">
+
+                        <label for="newUserEmail">E-mail institucional</label>
+
+                        <input
+                            type="text"
+                            id="newUserEmail"
+                            placeholder="exemplo@escola.com"
+                            autocomplete="email"
+                        >
+
+                    </div>
+
+                    <!-- Perfil -->
+                    <div class="form-field">
+
+                        <label for="newUserProfile">Perfil de acesso</label>
+
+                        <select id="newUserProfile">
+                            <option value="">Selecione um perfil</option>
+                            <option value="Gestão">Gestão</option>
+                            <option value="Professor FGB">Professor FGB</option>
+                            <option value="Professor Técnico">Professor Técnico</option>
+                            <option value="PAEET">PAEET</option>
+                            <option value="Suporte Técnico">Suporte Técnico</option>
+                        </select>
+
+                    </div>
+
+                    <!-- Senha -->
+                    <div class="form-field">
+
+                        <label for="newUserPassword">Senha inicial</label>
+
+                        <input
+                            type="password"
+                            id="newUserPassword"
+                            placeholder="Digite a senha inicial"
+                            autocomplete="new-password"
+                        >
+
+                        <small>
+                            Entre 6 e 72 caracteres.
+                        </small>
+
+                    </div>
+
+                    <!-- Confirmação da senha -->
+                    <div class="form-field">
+
+                        <label for="confirmUserPassword">Confirmar senha</label>
+
+                        <input
+                            type="password"
+                            id="confirmUserPassword"
+                            placeholder="Digite novamente a senha"
+                            autocomplete="new-password"
+                        >
+
+                    </div>
 
                 </div>
 
-                <div class="form-field">
+                <!-- Feedback -->
+                <p
+                    class="form-feedback"
+                    id="userFormFeedback"
+                    role="status"
+                    aria-live="polite"
+                ></p>
 
-                    <label for="newUserEmail">E-mail institucional</label>
-
-                    <input
-                        type="email"
-                        id="newUserEmail"
-                        placeholder="exemplo@escola.com"
-                        required
-                    >
-
-                </div>
-
-                <div class="form-field">
-
-                    <label for="newUserProfile">Perfil de acesso</label>
-
-                    <select id="newUserProfile" required>
-                        <option value="">Selecione um perfil</option>
-                        <option value="Gestão">Gestão</option>
-                        <option value="Professor FGB">Professor FGB</option>
-                        <option value="Professor Técnico">Professor Técnico</option>
-                        <option value="PAEET">PAEET</option>
-                    </select>
-
-                </div>
-
-                <div class="form-notice">
-
-                    <strong>Cadastro demonstrativo</strong>
-
-                    <p>
-                        O cadastro e a criação de credenciais serão
-                        disponibilizados após a integração com o Supabase.
-                    </p>
-
-                </div>
-
+                <!-- Ações -->
                 <div class="form-actions">
 
                     <button
@@ -496,12 +559,10 @@
                         type="submit"
                         class="primary-button"
                     >
-                        Continuar
+                        Cadastrar usuário
                     </button>
 
                 </div>
-
-                <p class="form-feedback" id="userFormFeedback"></p>
 
             </form>
 
@@ -510,4 +571,5 @@
     </div>
 
 </body>
+
 </html>

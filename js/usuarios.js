@@ -32,17 +32,28 @@ const Usuarios = {
         this.adicionarPerfisHTML();
 
         try {
+
             await this.carregarUsuarioLogado();
             await this.carregarUsuarios();
+
         } catch (erro) {
+
             console.error("Erro ao iniciar usuários:", erro);
-            this.mostrarErro(erro.message);
+
+            this.mostrarErro(
+                erro.message || "Não foi possível iniciar a página."
+            );
         }
     },
+
+    // =====================================
+    // MAPEAMENTO DOS ELEMENTOS
+    // =====================================
 
     mapearElementos() {
 
         this.elementos = {
+
             total: document.getElementById("totalUsers"),
             ativos: document.getElementById("activeUsers"),
             inativos: document.getElementById("inactiveUsers"),
@@ -70,6 +81,10 @@ const Usuarios = {
             nome: document.getElementById("newUserName"),
             email: document.getElementById("newUserEmail"),
             perfil: document.getElementById("newUserProfile"),
+
+            senha: document.getElementById("newUserPassword"),
+            confirmarSenha: document.getElementById("confirmUserPassword"),
+
             feedback: document.getElementById("userFormFeedback")
         };
     },
@@ -152,9 +167,12 @@ const Usuarios = {
                 );
 
                 if (!existe) {
+
                     const opcao = document.createElement("option");
+
                     opcao.value = nome;
                     opcao.textContent = nome;
+
                     select.appendChild(opcao);
                 }
             });
@@ -175,18 +193,25 @@ const Usuarios = {
         );
 
         if (error) {
+
             console.error("Erro na Edge Function:", error);
 
             let mensagem = error.message ||
                 "Falha na comunicação com o servidor.";
 
-            if (error.context && typeof error.context.json === "function") {
+            if (
+                error.context &&
+                typeof error.context.json === "function"
+            ) {
+
                 try {
+
                     const resposta = await error.context.json();
 
                     if (resposta.erro) {
                         mensagem = resposta.erro;
                     }
+
                 } catch {
                     // Mantém a mensagem original.
                 }
@@ -227,17 +252,25 @@ const Usuarios = {
 
             this.dados = (resposta.usuarios || []).map(usuario => {
 
-                const perfis = String(usuario.perfil || "Sem perfil")
-                    .split(",")
-                    .map(perfil => perfil.trim())
+                const perfisRecebidos = Array.isArray(usuario.perfil)
+                    ? usuario.perfil
+                    : String(usuario.perfil || "Sem perfil").split(",");
+
+                const perfis = perfisRecebidos
+                    .map(perfil => String(perfil).trim())
                     .filter(Boolean);
 
                 return {
                     ...usuario,
+
                     nome: usuario.nome || "Nome não informado",
+
                     email: usuario.email || "E-mail não disponível",
+
                     perfis,
+
                     perfil: perfis.join(", ") || "Sem perfil",
+
                     situacao: usuario.situacao === "Ativo"
                         ? "Ativo"
                         : "Inativo"
@@ -248,6 +281,7 @@ const Usuarios = {
             this.atualizarIndicadores();
 
         } finally {
+
             this.carregando = false;
         }
     },
@@ -269,6 +303,7 @@ const Usuarios = {
         const perfisUnicos = new Set();
 
         this.dados.forEach(usuario => {
+
             usuario.perfis.forEach(perfil => {
                 perfisUnicos.add(perfil);
             });
@@ -330,6 +365,7 @@ const Usuarios = {
         identificacao.className = "user-name-cell";
 
         const avatar = document.createElement("div");
+
         avatar.className = "user-avatar";
         avatar.textContent = this.gerarIniciais(usuario.nome);
 
@@ -354,7 +390,10 @@ const Usuarios = {
 
         // Data de cadastro.
         const colunaData = document.createElement("td");
-        colunaData.textContent = this.formatarData(usuario.dataCadastro);
+
+        colunaData.textContent = this.formatarData(
+            usuario.dataCadastro
+        );
 
         // Situação.
         const colunaSituacao = document.createElement("td");
@@ -438,6 +477,7 @@ const Usuarios = {
         this.elementos.tabela.replaceChildren();
 
         lista.forEach(usuario => {
+
             this.elementos.tabela.appendChild(
                 this.criarLinha(usuario)
             );
@@ -459,10 +499,10 @@ const Usuarios = {
     },
 
     // =====================================
-    // DETALHES DO USUÁRIO
+    // CONSTRUÇÃO DOS DETALHES
     // =====================================
 
-    abrirDetalhes(usuario, mensagem = "", erro = false) {
+    adicionarCamposDetalhes(usuario) {
 
         const campos = [
             ["Nome completo", usuario.nome],
@@ -471,8 +511,6 @@ const Usuarios = {
             ["Data de cadastro", this.formatarData(usuario.dataCadastro)],
             ["Situação", usuario.situacao]
         ];
-
-        this.elementos.modalConteudo.replaceChildren();
 
         campos.forEach(([titulo, valor]) => {
 
@@ -489,8 +527,19 @@ const Usuarios = {
 
             this.elementos.modalConteudo.appendChild(item);
         });
+    },
 
-        // Mensagem de retorno da operação.
+    // =====================================
+    // DETALHES DO USUÁRIO
+    // =====================================
+
+    abrirDetalhes(usuario, mensagem = "", erro = false) {
+
+        this.elementos.modalConteudo.replaceChildren();
+
+        this.adicionarCamposDetalhes(usuario);
+
+        // Mensagem de retorno.
         if (mensagem) {
 
             const feedback = document.createElement("p");
@@ -505,7 +554,7 @@ const Usuarios = {
             this.elementos.modalConteudo.appendChild(feedback);
         }
 
-        // Ação para ativar ou desativar a conta.
+        // Área de gerenciamento.
         const areaAcao = document.createElement("div");
         areaAcao.className = "detail-item";
 
@@ -527,6 +576,7 @@ const Usuarios = {
         if (ehProprioUsuario && usuario.situacao === "Ativo") {
 
             botaoStatus.disabled = true;
+
             botaoStatus.title =
                 "Você não pode desativar sua própria conta.";
 
@@ -545,13 +595,17 @@ const Usuarios = {
     },
 
     // =====================================
-    // CONFIRMAÇÃO VISUAL DE ATIVAÇÃO
-    // OU DESATIVAÇÃO
+    // CONFIRMAÇÃO DE ATIVAÇÃO OU DESATIVAÇÃO
     // =====================================
 
     mostrarConfirmacaoSituacao(usuario) {
 
         const novoStatus = usuario.situacao !== "Ativo";
+
+        // Limpa o conteúdo anterior para evitar duplicações.
+        this.elementos.modalConteudo.replaceChildren();
+
+        this.adicionarCamposDetalhes(usuario);
 
         const areaConfirmacao = document.createElement("div");
         areaConfirmacao.className = "detail-item";
@@ -562,7 +616,10 @@ const Usuarios = {
             ? `Tem certeza de que deseja ativar a conta de ${usuario.nome}?`
             : `Tem certeza de que deseja desativar a conta de ${usuario.nome}?`;
 
-        // Botão cancelar.
+        const acoes = document.createElement("div");
+        acoes.className = "form-actions";
+
+        // Cancelar.
         const botaoCancelar = document.createElement("button");
 
         botaoCancelar.type = "button";
@@ -573,23 +630,32 @@ const Usuarios = {
             this.abrirDetalhes(usuario);
         });
 
-        // Botão confirmar.
+        // Confirmar.
         const botaoConfirmar = document.createElement("button");
 
         botaoConfirmar.type = "button";
         botaoConfirmar.className = "view-user-button";
+
         botaoConfirmar.textContent = novoStatus
             ? "Confirmar ativação"
             : "Confirmar desativação";
 
         botaoConfirmar.addEventListener("click", () => {
-            this.alterarSituacao(usuario, novoStatus, botaoConfirmar);
+            this.alterarSituacao(
+                usuario,
+                novoStatus,
+                botaoConfirmar
+            );
         });
+
+        acoes.append(
+            botaoCancelar,
+            botaoConfirmar
+        );
 
         areaConfirmacao.append(
             mensagem,
-            botaoCancelar,
-            botaoConfirmar
+            acoes
         );
 
         this.elementos.modalConteudo.appendChild(areaConfirmacao);
@@ -645,6 +711,94 @@ const Usuarios = {
     },
 
     // =====================================
+    // VALIDAÇÃO DO E-MAIL
+    // =====================================
+
+    validarEmail(email) {
+
+        const formatoEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+        if (!formatoEmail.test(email) || email.includes("..")) {
+
+            throw new Error(
+                "Informe um endereço de e-mail válido."
+            );
+        }
+    },
+
+    // =====================================
+    // VALIDAÇÃO DA SENHA
+    // =====================================
+
+    validarSenha(senha, confirmarSenha) {
+
+        if (!senha.trim() || !confirmarSenha.trim()) {
+
+            throw new Error(
+                "Preencha os dois campos de senha."
+            );
+        }
+
+        if (senha.length < 6) {
+
+            throw new Error(
+                "A senha deve possuir pelo menos 6 caracteres."
+            );
+        }
+
+        if (senha.length > 72) {
+
+            throw new Error(
+                "A senha deve possuir no máximo 72 caracteres."
+            );
+        }
+
+        if (senha !== confirmarSenha) {
+
+            throw new Error(
+                "As senhas informadas não coincidem."
+            );
+        }
+    },
+
+    // =====================================
+    // VALIDAÇÃO DO CADASTRO
+    // =====================================
+
+    validarCadastro(nome, email, perfil, senha, confirmarSenha) {
+
+        // Verifica os campos obrigatórios.
+        if (!nome || !email || !perfil) {
+
+            throw new Error(
+                "Preencha todos os campos do formulário."
+            );
+        }
+
+        // Valida o nome.
+        if (nome.length < 3 || nome.length > 150) {
+
+            throw new Error(
+                "O nome deve possuir entre 3 e 150 caracteres."
+            );
+        }
+
+        // Valida o e-mail.
+        this.validarEmail(email);
+
+        // Verifica se o perfil é permitido.
+        if (!this.perfisDisponiveis.includes(perfil)) {
+
+            throw new Error(
+                "Selecione um perfil de acesso válido."
+            );
+        }
+
+        // Valida as senhas.
+        this.validarSenha(senha, confirmarSenha);
+    },
+
+    // =====================================
     // CADASTRO DE USUÁRIO
     // =====================================
 
@@ -653,14 +807,30 @@ const Usuarios = {
         evento.preventDefault();
 
         const nome = this.elementos.nome.value.trim();
-        const email = this.elementos.email.value.trim().toLowerCase();
+
+        const email = this.elementos.email.value
+            .trim()
+            .toLowerCase();
+
         const perfil = this.elementos.perfil.value;
 
-        if (!nome || !email || !perfil) {
-            this.mostrarFeedback(
-                "Preencha todos os campos obrigatórios.",
-                true
+        const senha = this.elementos.senha.value;
+        const confirmarSenha = this.elementos.confirmarSenha.value;
+
+        // Executa todas as validações antes de enviar.
+        try {
+
+            this.validarCadastro(
+                nome,
+                email,
+                perfil,
+                senha,
+                confirmarSenha
             );
+
+        } catch (erro) {
+
+            this.mostrarFeedback(erro.message, true);
             return;
         }
 
@@ -677,21 +847,26 @@ const Usuarios = {
                 "Criando a conta e vinculando o perfil..."
             );
 
+            // A Edge Function recebe exatamente estes campos.
             await this.chamarFuncao({
                 acao: "criar",
                 nome_completo: nome,
-                email,
-                perfil
+                email: email,
+                senha: senha,
+                perfil: perfil
             });
 
             this.mostrarFeedback(
                 "Usuário cadastrado com sucesso!"
             );
 
+            // Limpa os dados do formulário.
             this.elementos.formulario.reset();
 
+            // Atualiza a listagem.
             await this.carregarUsuarios();
 
+            // Fecha o modal após a confirmação.
             setTimeout(() => {
                 this.fecharFormulario();
             }, 1200);
@@ -708,9 +883,13 @@ const Usuarios = {
         } finally {
 
             botao.disabled = false;
-            botao.textContent = "Continuar";
+            botao.textContent = "Cadastrar usuário";
         }
     },
+
+    // =====================================
+    // MENSAGENS DO FORMULÁRIO
+    // =====================================
 
     mostrarFeedback(mensagem, erro = false) {
 
@@ -720,6 +899,10 @@ const Usuarios = {
             ? "#D92D20"
             : "var(--color-text-secondary)";
     },
+
+    // =====================================
+    // TRATAMENTO DE ERROS DA PÁGINA
+    // =====================================
 
     mostrarErro(mensagem) {
 
@@ -745,11 +928,15 @@ const Usuarios = {
 
     abrirModal(modal) {
 
+        if (!modal) return;
+
         modal.classList.add("open");
         modal.setAttribute("aria-hidden", "false");
     },
 
     fecharModal(modal) {
+
+        if (!modal) return;
 
         modal.classList.remove("open");
         modal.setAttribute("aria-hidden", "true");
@@ -758,6 +945,7 @@ const Usuarios = {
     abrirFormulario() {
 
         this.elementos.formulario.reset();
+
         this.mostrarFeedback("");
 
         this.abrirModal(this.elementos.novoModal);
@@ -766,7 +954,9 @@ const Usuarios = {
     fecharFormulario() {
 
         this.fecharModal(this.elementos.novoModal);
+
         this.elementos.formulario.reset();
+
         this.mostrarFeedback("");
     },
 
@@ -824,6 +1014,7 @@ const Usuarios = {
         document.addEventListener("keydown", evento => {
 
             if (evento.key === "Escape") {
+
                 this.fecharModal(this.elementos.modal);
                 this.fecharFormulario();
             }

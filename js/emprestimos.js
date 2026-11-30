@@ -1089,7 +1089,7 @@ const Emprestimos = {
         const total = this.dados.length;
 
         const ativos = this.dados.filter(
-            item => item.status === "Em andamento"
+            item => item.status === "Em Uso"
         ).length;
 
         const devolvidos = this.dados.filter(
@@ -1209,7 +1209,7 @@ const Emprestimos = {
 
             const status = devolvido
                 ? `<span class="loan-status returned">Devolvido</span>`
-                : `<span class="loan-status active">Em andamento</span>`;
+                : `<span class="loan-status active">Em Uso</span>`;
 
             const acao = devolvido
                 ? "—"
