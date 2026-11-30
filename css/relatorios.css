@@ -1,0 +1,765 @@
+
+/* =========================================
+   EMPRESTAÊ JOVEM
+   Página de relatórios
+========================================= */
+
+/* Variáveis */
+
+:root {
+    --navy: #10243d;
+    --navy-light: #193653;
+    --blue: #1976d2;
+    --cyan: #00c8e8;
+    --background: #f4f7fb;
+    --white: #ffffff;
+    --text: #26374a;
+    --muted: #7b8999;
+    --border: #e5ebf2;
+    --success: #16a36a;
+    --shadow: 0 4px 18px rgba(20, 45, 75, 0.06);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.app-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* =========================================
+   MENU LATERAL
+========================================= */
+
+.sidebar {
+    width: 255px;
+    min-width: 255px;
+    background: var(--navy);
+    color: var(--white);
+    display: flex;
+    flex-direction: column;
+    padding: 25px 17px 18px;
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 9px 35px;
+}
+
+.brand-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 12px;
+    background: var(--cyan);
+    color: var(--navy);
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+}
+
+.sidebar-brand h2 {
+    font-size: 19px;
+    line-height: 1.2;
+}
+
+.sidebar-brand span {
+    font-size: 12px;
+    color: #a9c4dd;
+}
+
+.sidebar-label {
+    display: block;
+    padding: 0 10px;
+    margin-bottom: 13px;
+    font-size: 10px;
+    letter-spacing: 1.2px;
+    color: #8ba5bd;
+    font-weight: 700;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 12px;
+    border-radius: 9px;
+    color: #c7d5e3;
+    text-decoration: none;
+    font-size: 13px;
+    transition: 0.2s;
+}
+
+.nav-link:hover {
+    background: var(--navy-light);
+    color: var(--white);
+}
+
+.nav-link.active {
+    background: rgba(0, 200, 232, 0.15);
+    color: var(--cyan);
+    font-weight: 700;
+}
+
+.nav-icon {
+    width: 20px;
+    text-align: center;
+    font-size: 19px;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    border-top: 1px solid rgba(255,255,255,0.12);
+    padding: 20px 5px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.user-avatar {
+    width: 37px;
+    height: 37px;
+    background: var(--cyan);
+    color: var(--navy);
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    font-weight: 800;
+}
+
+.sidebar-user {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    flex: 1;
+    min-width: 0;
+}
+
+.sidebar-user strong {
+    font-size: 12px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.sidebar-user span {
+    font-size: 11px;
+    color: #a9c4dd;
+}
+
+.logout-button {
+    border: 0;
+    background: transparent;
+    color: #c7d5e3;
+    font-size: 22px;
+}
+
+/* =========================================
+   CONTEÚDO
+========================================= */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.topbar {
+    min-height: 92px;
+    padding: 19px 35px;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.breadcrumb {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.topbar h1 {
+    font-size: 23px;
+    margin-top: 5px;
+    color: var(--navy);
+}
+
+.system-status {
+    font-size: 12px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--success);
+}
+
+.page-content {
+    padding: 30px 35px;
+    max-width: 1600px;
+    margin: auto;
+}
+
+.page-intro {
+    margin-bottom: 25px;
+}
+
+.page-intro h2 {
+    font-size: 20px;
+    color: var(--navy);
+    margin-bottom: 7px;
+}
+
+.page-intro p {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* =========================================
+   CATEGORIAS
+========================================= */
+
+.report-categories {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.category-card {
+    min-height: 125px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 17px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    gap: 7px;
+    transition: 0.2s;
+}
+
+.category-card:hover {
+    border-color: var(--cyan);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+}
+
+.category-card.active {
+    border: 2px solid var(--cyan);
+    background: #f2fcff;
+}
+
+.category-icon {
+    color: var(--blue);
+    font-size: 22px;
+}
+
+.category-title {
+    color: var(--navy);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.category-description {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+/* =========================================
+   FILTROS
+========================================= */
+
+.filter-panel,
+.preview-panel {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    box-shadow: var(--shadow);
+}
+
+.filter-panel {
+    padding: 23px;
+    margin-bottom: 22px;
+}
+
+.section-heading,
+.preview-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.section-heading h3,
+.preview-header h3 {
+    font-size: 16px;
+    color: var(--navy);
+    margin-bottom: 5px;
+}
+
+.section-heading p,
+.preview-header p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.filter-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 2fr 1.2fr;
+    gap: 15px;
+    margin-top: 23px;
+}
+
+.filter-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.filter-field label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.filter-field input,
+.filter-field select {
+    width: 100%;
+    height: 42px;
+    padding: 0 12px;
+    background: #fbfcfe;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    color: var(--text);
+    outline: none;
+    font-size: 12px;
+}
+
+.filter-field input:focus,
+.filter-field select:focus {
+    border-color: var(--blue);
+}
+
+.filter-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 18px;
+}
+
+.btn-primary,
+.btn-secondary {
+    padding: 11px 19px;
+    border-radius: 7px;
+    border: 0;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.btn-primary {
+    background: var(--blue);
+    color: var(--white);
+}
+
+.btn-primary:hover {
+    background: #125eaa;
+}
+
+.btn-secondary {
+    background: #edf3f9;
+    color: var(--navy);
+}
+
+/* =========================================
+   INDICADORES
+========================================= */
+
+.report-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.summary-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 19px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.summary-label {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.summary-card strong {
+    color: var(--navy);
+    font-size: 23px;
+    overflow-wrap: anywhere;
+}
+
+.summary-detail {
+    font-size: 10px;
+    color: var(--muted);
+}
+
+/* =========================================
+   PRÉVIA E EXPORTAÇÃO
+========================================= */
+
+.preview-panel {
+    padding: 23px;
+}
+
+.preview-header {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.export-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.export-button {
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: var(--white);
+    color: var(--text);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.export-button:hover {
+    background: #f0f8ff;
+    border-color: var(--blue);
+}
+
+.export-button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.export-button span {
+    font-weight: 800;
+    margin-right: 4px;
+}
+
+.report-message {
+    background: #f1f7fc;
+    color: #45617d;
+    padding: 12px 14px;
+    border-radius: 7px;
+    font-size: 12px;
+    margin-bottom: 17px;
+}
+
+.report-message.error {
+    background: #fff1f1;
+    color: #b42318;
+}
+
+.report-message.success {
+    background: #effaf4;
+    color: #167347;
+}
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+#reportTable {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+#reportTable th {
+    background: #f4f7fb;
+    color: var(--navy);
+    font-size: 11px;
+    font-weight: 700;
+    text-align: left;
+    padding: 14px;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+}
+
+#reportTable td {
+    font-size: 12px;
+    padding: 13px 14px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+}
+
+#reportTable tbody tr:hover {
+    background: #f9fbfd;
+}
+
+.empty-state {
+    text-align: center;
+    color: var(--muted) !important;
+    padding: 35px !important;
+}
+
+.table-footer {
+    padding-top: 15px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.page-footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 10px;
+    padding: 35px 0 5px;
+}
+
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .filter-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .report-categories {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 750px) {
+
+    .sidebar {
+        width: 75px;
+        min-width: 75px;
+        padding: 20px 9px;
+    }
+
+    .sidebar-brand {
+        justify-content: center;
+        padding: 0 0 30px;
+    }
+
+    .sidebar-brand > div:last-child,
+    .sidebar-label,
+    .nav-link span:last-child,
+    .sidebar-user,
+    .logout-button {
+        display: none;
+    }
+
+    .nav-link {
+        justify-content: center;
+        padding: 14px 5px;
+    }
+
+    .nav-icon {
+        font-size: 21px;
+    }
+
+    .sidebar-footer {
+        justify-content: center;
+    }
+
+    .topbar {
+        padding: 18px;
+    }
+
+    .page-content {
+        padding: 22px 15px;
+    }
+
+    .report-categories {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .report-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .preview-header {
+        flex-direction: column;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .filter-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .report-categories {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .export-actions {
+        width: 100%;
+    }
+
+    .export-button {
+        flex: 1;
+    }
+
+}
+
+/* =========================================
+   TEMA ESCURO
+========================================= */
+
+body.dark-theme {
+    --background: #101b2a;
+    --white: #19283a;
+    --text: #e1eaf3;
+    --muted: #9aadc1;
+    --border: #2a3d53;
+    --navy: #e8f2fc;
+    --navy-light: #243950;
+    --blue: #268ce7;
+    --shadow: none;
+}
+
+body.dark-theme .topbar,
+body.dark-theme .filter-field input,
+body.dark-theme .filter-field select,
+body.dark-theme .export-button {
+    background: #19283a;
+}
+
+body.dark-theme .category-card.active {
+    background: #183348;
+}
+
+body.dark-theme .report-message {
+    background: #20364b;
+    color: #c5d9eb;
+}
+
+body.dark-theme #reportTable th {
+    background: #22364c;
+}
+
+body.dark-theme .btn-secondary {
+    background: #263c52;
+    color: #e1eaf3;
+}
+
+/* =========================================
+   IMPRESSÃO
+========================================= */
+
+@media print {
+
+    body {
+        background: #ffffff;
+        color: #222222;
+    }
+
+    .sidebar,
+    .topbar,
+    .page-intro,
+    .report-categories,
+    .filter-panel,
+    .export-actions,
+    .report-summary,
+    .page-footer,
+    .table-footer {
+        display: none !important;
+    }
+
+    .app-container,
+    .main-content,
+    .page-content {
+        display: block;
+        width: 100%;
+        padding: 0;
+        margin: 0;
+    }
+
+    .preview-panel {
+        border: 0;
+        box-shadow: none;
+        padding: 0;
+    }
+
+    .preview-header {
+        display: block;
+        margin-bottom: 20px;
+    }
+
+    .preview-header::after {
+        content: "Emprestaê Jovem - Relatório de Gestão";
+        display: block;
+        margin-top: 8px;
+        color: #555555;
+        font-size: 11px;
+    }
+
+    .report-message {
+        background: #ffffff;
+        color: #333333;
+        padding: 5px 0;
+    }
+
+    #reportTable {
+        min-width: 0;
+    }
+
+    #reportTable th,
+    #reportTable td {
+        color: #222222;
+        border: 1px solid #dddddd;
+        font-size: 10px;
+    }
+
+}

@@ -1,0 +1,350 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Relatórios | Emprestaê Jovem</title>
+
+    <link rel="stylesheet" href="../css/relatorios.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- Menu lateral -->
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">
+                <div class="brand-icon">EJ</div>
+
+                <div>
+                    <h2>Emprestaê</h2>
+                    <span>Jovem</span>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <span class="sidebar-label">MENU PRINCIPAL</span>
+
+                <nav class="sidebar-nav">
+
+                    <a href="dashboard.html" class="nav-link">
+                        <span class="nav-icon">⌂</span>
+                        <span>Dashboard</span>
+                    </a>
+
+                    <a href="equipamentos.html" class="nav-link">
+                        <span class="nav-icon">▣</span>
+                        <span>Equipamentos</span>
+                    </a>
+
+                    <a href="emprestimos.html" class="nav-link">
+                        <span class="nav-icon">⇄</span>
+                        <span>Empréstimos</span>
+                    </a>
+
+                    <a href="defeitos.html" class="nav-link">
+                        <span class="nav-icon">⚙</span>
+                        <span>Defeitos</span>
+                    </a>
+
+                    <a href="usuarios.html" class="nav-link">
+                        <span class="nav-icon">♙</span>
+                        <span>Usuários</span>
+                    </a>
+
+                    <a href="auditoria.html" class="nav-link">
+                        <span class="nav-icon">▤</span>
+                        <span>Auditoria</span>
+                    </a>
+
+                    <a href="relatorios.html" class="nav-link active">
+                        <span class="nav-icon">▥</span>
+                        <span>Relatórios</span>
+                    </a>
+
+                </nav>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="user-avatar">G</div>
+
+                <div class="sidebar-user">
+                    <strong id="sidebarUserName">Gestão Escolar</strong>
+                    <span>Gestão</span>
+                </div>
+
+                <button id="btnLogout" class="logout-button" title="Sair">
+                    ↪
+                </button>
+            </div>
+
+        </aside>
+
+        <!-- Conteúdo principal -->
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <div>
+                    <span class="breadcrumb">Gestão / Relatórios</span>
+                    <h1>Relatórios</h1>
+                </div>
+
+                <div class="topbar-actions">
+                    <span class="system-status">
+                        <span class="status-dot"></span>
+                        Sistema conectado
+                    </span>
+                </div>
+
+            </header>
+
+            <section class="page-content">
+
+                <div class="page-intro">
+                    <div>
+                        <h2>Central de relatórios</h2>
+
+                        <p>
+                            Consulte, organize e exporte informações
+                            do Emprestaê Jovem.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Categorias -->
+                <section class="report-categories">
+
+                    <button class="category-card active" data-report="geral">
+                        <span class="category-icon">▥</span>
+                        <span class="category-title">Relatório geral</span>
+                        <span class="category-description">
+                            Visão consolidada do sistema
+                        </span>
+                    </button>
+
+                    <button class="category-card" data-report="equipamentos">
+                        <span class="category-icon">▣</span>
+                        <span class="category-title">Equipamentos</span>
+                        <span class="category-description">
+                            Inventário e disponibilidade
+                        </span>
+                    </button>
+
+                    <button class="category-card" data-report="emprestimos">
+                        <span class="category-icon">⇄</span>
+                        <span class="category-title">Empréstimos</span>
+                        <span class="category-description">
+                            Retiradas e devoluções
+                        </span>
+                    </button>
+
+                    <button class="category-card" data-report="defeitos">
+                        <span class="category-icon">⚙</span>
+                        <span class="category-title">Defeitos</span>
+                        <span class="category-description">
+                            Ocorrências e manutenção
+                        </span>
+                    </button>
+
+                    <button class="category-card" data-report="usuarios">
+                        <span class="category-icon">♙</span>
+                        <span class="category-title">Usuários</span>
+                        <span class="category-description">
+                            Contas e perfis cadastrados
+                        </span>
+                    </button>
+
+                    <button class="category-card" data-report="auditoria">
+                        <span class="category-icon">▤</span>
+                        <span class="category-title">Auditoria</span>
+                        <span class="category-description">
+                            Histórico de operações
+                        </span>
+                    </button>
+
+                </section>
+
+                <!-- Filtros -->
+                <section class="filter-panel">
+
+                    <div class="section-heading">
+                        <div>
+                            <h3>Filtros do relatório</h3>
+                            <p>Defina os critérios da consulta.</p>
+                        </div>
+
+                        <button id="btnClearFilters" class="btn-secondary">
+                            Limpar filtros
+                        </button>
+                    </div>
+
+                    <div class="filter-grid">
+
+                        <div class="filter-field">
+                            <label for="filterStartDate">Data inicial</label>
+                            <input type="date" id="filterStartDate">
+                        </div>
+
+                        <div class="filter-field">
+                            <label for="filterEndDate">Data final</label>
+                            <input type="date" id="filterEndDate">
+                        </div>
+
+                        <div class="filter-field search-field">
+                            <label for="filterSearch">Pesquisar</label>
+                            <input
+                                type="search"
+                                id="filterSearch"
+                                placeholder="Pesquisar informações..."
+                            >
+                        </div>
+
+                        <div class="filter-field">
+                            <label for="filterStatus">Status</label>
+                            <select id="filterStatus">
+                                <option value="">Todos os status</option>
+                                <option value="Disponível">Disponível</option>
+                                <option value="Em uso">Em uso</option>
+                                <option value="Manutenção">Manutenção</option>
+                                <option value="Em andamento">Em andamento</option>
+                                <option value="Devolvido">Devolvido</option>
+                                <option value="Registrado">Registrado</option>
+                                <option value="Em manutenção">Em manutenção</option>
+                                <option value="Consertado">Consertado</option>
+                                <option value="Sem conserto">Sem conserto</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="filter-actions">
+                        <button id="btnGenerateReport" class="btn-primary">
+                            Gerar relatório
+                        </button>
+                    </div>
+
+                </section>
+
+                <!-- Indicadores -->
+                <section class="report-summary">
+
+                    <div class="summary-card">
+                        <span class="summary-label">Registros encontrados</span>
+                        <strong id="totalRecords">0</strong>
+                        <span class="summary-detail">Na consulta atual</span>
+                    </div>
+
+                    <div class="summary-card">
+                        <span class="summary-label">Categoria</span>
+                        <strong id="currentCategory">Geral</strong>
+                        <span class="summary-detail">Tipo de relatório</span>
+                    </div>
+
+                    <div class="summary-card">
+                        <span class="summary-label">Gerado em</span>
+                        <strong id="generatedDate">—</strong>
+                        <span class="summary-detail">Data da consulta</span>
+                    </div>
+
+                </section>
+
+                <!-- Tabela -->
+                <section class="preview-panel">
+
+                    <div class="preview-header">
+
+                        <div>
+                            <h3 id="previewTitle">Prévia do relatório geral</h3>
+
+                            <p id="previewDescription">
+                                Informações consolidadas do sistema.
+                            </p>
+                        </div>
+
+                        <div class="export-actions">
+
+                            <button id="btnPrint" class="export-button">
+                                <span>▤</span> Imprimir / PDF
+                            </button>
+
+                            <button id="btnWord" class="export-button">
+                                <span>W</span> Word
+                            </button>
+
+                            <button id="btnExcel" class="export-button">
+                                <span>X</span> Excel
+                            </button>
+
+                            <button id="btnCSV" class="export-button">
+                                <span>↓</span> CSV
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <div id="reportMessage" class="report-message">
+                        Selecione uma categoria e gere um relatório.
+                    </div>
+
+                    <div class="table-container">
+
+                        <table id="reportTable">
+
+                            <thead>
+                                <tr id="reportTableHead">
+                                    <th>Informação</th>
+                                    <th>Valor</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="reportTableBody">
+                                <tr>
+                                    <td colspan="2" class="empty-state">
+                                        Nenhum relatório gerado.
+                                    </td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <div class="table-footer">
+                        <span id="tableFooter">
+                            Aguardando consulta.
+                        </span>
+                    </div>
+
+                </section>
+
+                <footer class="page-footer">
+                    © 2026 Emprestaê Jovem. Todos os direitos reservados.
+                </footer>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- Bibliotecas -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+    <!-- Configuração e autenticação do projeto -->
+    <script src="../js/supabase-config.js"></script>
+    <script src="../js/auth.js"></script>
+
+    <!-- Página de relatórios -->
+    <script src="../js/relatorios.js"></script>
+
+</body>
+
+</html>
