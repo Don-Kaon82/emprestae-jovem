@@ -9,13 +9,8 @@
     <title>Auditoria | Emprestaê Jovem</title>
 
     <link rel="icon" href="../assets/icons/favicon.png">
-    <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/dashboard.css">
     <link rel="stylesheet" href="../css/auditoria.css">
-
-    <!-- =========================================
-        SCRIPTS - EMPRESTAÊ JOVEM
-    ========================================= -->
 
     <!-- Inicialização antecipada do tema -->
     <script src="../js/theme-init.js"></script>
@@ -35,274 +30,380 @@
     <!-- Controle visual do tema -->
     <script src="../js/theme.js" defer></script>
 
-    <!-- Funcionalidades específicas da Auditoria -->
+    <!-- Funcionalidades específicas da página -->
     <script src="../js/auditoria.js" defer></script>
-    
 </head>
 
-<body>
+<body data-page="auditoria">
 
-    <aside class="sidebar">
+    <div class="dashboard-container">
 
-        <div class="brand">
-            <div class="brand-logo">EJ</div>
+        <!-- MENU LATERAL -->
+        <aside class="sidebar">
 
-            <div class="brand-name">
-                <strong>Emprestaê</strong>
-                <span>Jovem</span>
-            </div>
-        </div>
+            <a href="dashboard.html" class="brand">
+                <span class="brand-logo">EJ</span>
+                <span class="brand-name">
+                    Emprestaê <strong>Jovem</strong>
+                </span>
+            </a>
 
-        <nav class="sidebar-nav">
-
+            <!-- Menu principal -->
             <div class="menu-group">
-                <span class="menu-title">PRINCIPAL</span>
 
-                <a href="dashboard.html" class="nav-link">
-                    <span class="nav-icon">▦</span>
-                    <span>Dashboard</span>
-                </a>
+                <span class="menu-title">MENU PRINCIPAL</span>
+
+                <nav class="sidebar-nav">
+
+                    <a href="dashboard.html" class="nav-link"
+                       data-menu-page="dashboard">
+                        <span class="nav-icon">▦</span>
+                        Dashboard
+                    </a>
+
+                    <a href="equipamentos.html" class="nav-link"
+                       data-menu-page="equipamentos">
+                        <span class="nav-icon">▣</span>
+                        Equipamentos
+                    </a>
+
+                    <a href="emprestimos.html" class="nav-link"
+                       data-menu-page="emprestimos">
+                        <span class="nav-icon">⇄</span>
+                        Empréstimos
+                    </a>
+
+                    <a href="defeitos.html" class="nav-link"
+                       data-menu-page="defeitos">
+                        <span class="nav-icon">⚙</span>
+                        Defeitos
+                    </a>
+
+                </nav>
+
             </div>
 
-            <div class="menu-group">
-                <span class="menu-title">GERENCIAMENTO</span>
+            <!-- Menu administrativo -->
+            <div class="menu-group" data-menu-role="Gestão">
 
-                <a href="equipamentos.html" class="nav-link">
-                    <span class="nav-icon">▣</span>
-                    <span>Equipamentos</span>
-                </a>
+                <span class="menu-title">ADMINISTRAÇÃO</span>
 
-                <a href="emprestimos.html" class="nav-link">
-                    <span class="nav-icon">⇄</span>
-                    <span>Empréstimos</span>
-                </a>
+                <nav class="sidebar-nav">
 
-                <a href="defeitos.html" class="nav-link">
-                    <span class="nav-icon">⚠</span>
-                    <span>Defeitos</span>
-                </a>
+                    <a href="usuarios.html" class="nav-link"
+                       data-menu-page="usuarios">
+                        <span class="nav-icon">♙</span>
+                        Usuários
+                    </a>
 
-                <a href="usuarios.html" class="nav-link">
-                    <span class="nav-icon">♙</span>
-                    <span>Usuários</span>
-                </a>
+                    <a href="auditoria.html" class="nav-link active"
+                       data-menu-page="auditoria">
+                        <span class="nav-icon">▤</span>
+                        Auditoria
+                    </a>
 
-                <a href="auditoria.html" class="nav-link active">
-                    <span class="nav-icon">▤</span>
-                    <span>Auditoria</span>
-                </a>
+                </nav>
+
             </div>
 
-        </nav>
+            <!-- Informações do usuário e logout -->
+            <div class="sidebar-bottom">
 
-        <div class="sidebar-bottom">
-            <div class="sidebar-user">
-                <div class="avatar">GE</div>
+                <div class="sidebar-user">
 
-                <div class="user-info">
-                    <strong id="userName">Gestão Escolar</strong>
-                    <span id="userRole">Gestão</span>
+                    <div class="avatar">E</div>
+
+                    <div class="user-info">
+                        <strong id="userName">Gestão Escolar</strong>
+                        <span id="userRole">Gestão</span>
+                    </div>
+
                 </div>
-            </div>
 
-            <button class="logout-button" type="button">
-                <span>↪</span>
-                Sair
-            </button>
-        </div>
-
-    </aside>
-
-    <main class="main-content">
-
-        <header class="topbar">
-
-            <div>
-                <span class="eyebrow">GERENCIAMENTO</span>
-                <h1>Auditoria</h1>
-            </div>
-
-            <div class="topbar-actions">
-
-                <button class="theme-toggle" id="themeToggle" type="button"
-                    aria-label="Alternar tema">
-                    <span id="themeIcon">☾</span>
+                <button
+                    class="logout-button"
+                    id="logoutButton"
+                    type="button"
+                >
+                    ↪ Sair da conta
                 </button>
 
-                <div class="header-user">
-                    <strong id="headerUserName">Gestão Escolar</strong>
-                    <span id="headerUserRole">Gestão</span>
-                </div>
-
             </div>
 
-        </header>
+        </aside>
 
-        <section class="audit-content">
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="main-content">
 
-            <div class="page-intro">
+            <!-- Cabeçalho -->
+            <header class="topbar">
+
                 <div>
-                    <h2>Registro de atividades</h2>
-                    <p>
-                        Consulte as ações realizadas no sistema e acompanhe
-                        o histórico de alterações.
-                    </p>
-                </div>
-            </div>
-
-            <!-- Indicadores -->
-            <section class="stats-grid">
-
-                <article class="stat-card">
-                    <div class="stat-header">
-                        <span class="stat-label">Total de eventos</span>
-                        <span class="stat-icon blue">▤</span>
-                    </div>
-
-                    <strong class="stat-value" id="totalEvents">0</strong>
-                    <span class="stat-description">Registros encontrados</span>
-                </article>
-
-                <article class="stat-card">
-                    <div class="stat-header">
-                        <span class="stat-label">Inserções</span>
-                        <span class="stat-icon green">＋</span>
-                    </div>
-
-                    <strong class="stat-value" id="insertEvents">0</strong>
-                    <span class="stat-description">Registros adicionados</span>
-                </article>
-
-                <article class="stat-card">
-                    <div class="stat-header">
-                        <span class="stat-label">Atualizações</span>
-                        <span class="stat-icon orange">↻</span>
-                    </div>
-
-                    <strong class="stat-value" id="updateEvents">0</strong>
-                    <span class="stat-description">Registros modificados</span>
-                </article>
-
-                <article class="stat-card">
-                    <div class="stat-header">
-                        <span class="stat-label">Exclusões</span>
-                        <span class="stat-icon red">−</span>
-                    </div>
-
-                    <strong class="stat-value" id="deleteEvents">0</strong>
-                    <span class="stat-description">Registros removidos</span>
-                </article>
-
-            </section>
-
-            <!-- Filtros -->
-            <section class="audit-panel">
-
-                <div class="audit-panel-heading">
-                    <div>
-                        <h3>Histórico de atividades</h3>
-                        <p>Pesquise e filtre os registros de auditoria.</p>
-                    </div>
+                    <span class="eyebrow">GERENCIAMENTO</span>
+                    <h1>Auditoria</h1>
                 </div>
 
-                <div class="audit-filters">
+                <div class="topbar-actions">
 
-                    <div class="filter-field search-field">
-                        <label for="auditSearch">Pesquisar</label>
-
-                        <input
-                            type="search"
-                            id="auditSearch"
-                            placeholder="Usuário, tabela ou ação..."
-                        >
-                    </div>
-
-                    <div class="filter-field">
-                        <label for="operationFilter">Operação</label>
-
-                        <select id="operationFilter">
-                            <option value="">Todas as operações</option>
-                            <option value="INSERT">Inserção</option>
-                            <option value="UPDATE">Atualização</option>
-                            <option value="DELETE">Exclusão</option>
-                        </select>
-                    </div>
-
-                    <div class="filter-field">
-                        <label for="startDate">Data inicial</label>
-                        <input type="date" id="startDate">
-                    </div>
-
-                    <div class="filter-field">
-                        <label for="endDate">Data final</label>
-                        <input type="date" id="endDate">
-                    </div>
-
-                    <button class="clear-filters" id="clearFilters" type="button">
-                        Limpar filtros
+                    <button
+                        class="theme-toggle"
+                        id="themeToggle"
+                        type="button"
+                        aria-label="Alternar tema"
+                    >
+                        <span id="themeIcon">☾</span>
                     </button>
 
+                    <div class="header-user">
+
+                        <div class="avatar">E</div>
+
+                        <div class="user-info">
+                            <strong id="headerUserName">Gestão Escolar</strong>
+                            <span id="headerUserRole">Gestão</span>
+                        </div>
+
+                    </div>
+
                 </div>
 
-                <!-- Tabela -->
-                <div class="table-wrapper">
+            </header>
 
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Usuário</th>
-                                <th>Operação</th>
-                                <th>Tabela</th>
-                                <th>Data e horário</th>
-                                <th>Detalhes</th>
-                            </tr>
-                        </thead>
+            <!-- CONTEÚDO DA AUDITORIA -->
+            <section class="audit-content">
 
-                        <tbody id="auditTableBody"></tbody>
-                    </table>
+                <!-- Apresentação -->
+                <div class="page-intro">
 
-                    <div class="audit-empty" id="auditEmpty">
-                        <div class="empty-icon">▤</div>
-
-                        <strong>Nenhum registro encontrado</strong>
+                    <div>
+                        <h2>Registro de atividades</h2>
 
                         <p>
-                            Os eventos de auditoria aparecerão aqui
-                            quando a integração com o Supabase for realizada.
+                            Consulte as ações realizadas no sistema e acompanhe
+                            o histórico de alterações.
                         </p>
                     </div>
 
                 </div>
 
-                <div class="table-footer">
-                    <span id="auditCount">0 registros encontrados</span>
-                </div>
+                <!-- Indicadores -->
+                <section class="stats-grid">
+
+                    <article class="stat-card">
+
+                        <div class="stat-header">
+                            <span class="stat-label">Total de eventos</span>
+                            <span class="stat-icon blue">▤</span>
+                        </div>
+
+                        <strong class="stat-value" id="totalEvents">0</strong>
+                        <span class="stat-description">
+                            Registros encontrados
+                        </span>
+
+                    </article>
+
+                    <article class="stat-card">
+
+                        <div class="stat-header">
+                            <span class="stat-label">Inserções</span>
+                            <span class="stat-icon green">＋</span>
+                        </div>
+
+                        <strong class="stat-value" id="insertEvents">0</strong>
+                        <span class="stat-description">
+                            Registros adicionados
+                        </span>
+
+                    </article>
+
+                    <article class="stat-card">
+
+                        <div class="stat-header">
+                            <span class="stat-label">Atualizações</span>
+                            <span class="stat-icon orange">↻</span>
+                        </div>
+
+                        <strong class="stat-value" id="updateEvents">0</strong>
+                        <span class="stat-description">
+                            Registros modificados
+                        </span>
+
+                    </article>
+
+                    <article class="stat-card">
+
+                        <div class="stat-header">
+                            <span class="stat-label">Exclusões</span>
+                            <span class="stat-icon red">−</span>
+                        </div>
+
+                        <strong class="stat-value" id="deleteEvents">0</strong>
+                        <span class="stat-description">
+                            Registros removidos
+                        </span>
+
+                    </article>
+
+                </section>
+
+                <!-- Histórico e filtros -->
+                <section class="audit-panel">
+
+                    <div class="audit-panel-heading">
+
+                        <div>
+                            <h3>Histórico de atividades</h3>
+
+                            <p>
+                                Pesquise e filtre os registros de auditoria.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <!-- Filtros -->
+                    <div class="audit-filters">
+
+                        <div class="filter-field search-field">
+
+                            <label for="auditSearch">Pesquisar</label>
+
+                            <input
+                                type="search"
+                                id="auditSearch"
+                                placeholder="Usuário, tabela ou ação..."
+                            >
+
+                        </div>
+
+                        <div class="filter-field">
+
+                            <label for="operationFilter">Operação</label>
+
+                            <select id="operationFilter">
+                                <option value="">Todas as operações</option>
+                                <option value="INSERT">Inserção</option>
+                                <option value="UPDATE">Atualização</option>
+                                <option value="DELETE">Exclusão</option>
+                            </select>
+
+                        </div>
+
+                        <div class="filter-field">
+
+                            <label for="startDate">Data inicial</label>
+
+                            <input
+                                type="date"
+                                id="startDate"
+                            >
+
+                        </div>
+
+                        <div class="filter-field">
+
+                            <label for="endDate">Data final</label>
+
+                            <input
+                                type="date"
+                                id="endDate"
+                            >
+
+                        </div>
+
+                        <button
+                            class="clear-filters"
+                            id="clearFilters"
+                            type="button"
+                        >
+                            Limpar filtros
+                        </button>
+
+                    </div>
+
+                    <!-- Tabela -->
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>Usuário</th>
+                                    <th>Operação</th>
+                                    <th>Tabela</th>
+                                    <th>Data e horário</th>
+                                    <th>Detalhes</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="auditTableBody">
+                                <!-- Preenchido pelo JavaScript -->
+                            </tbody>
+
+                        </table>
+
+                        <div class="audit-empty" id="auditEmpty">
+
+                            <div class="empty-icon">▤</div>
+
+                            <strong>Nenhum registro encontrado</strong>
+
+                            <p>
+                                Os eventos de auditoria aparecerão aqui
+                                quando a integração com o Supabase for realizada.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Rodapé da tabela -->
+                    <div class="table-footer">
+                        <span id="auditCount">0 registros encontrados</span>
+                    </div>
+
+                </section>
+
+                <!-- Rodapé -->
+                <footer class="dashboard-footer">
+                    © 2026 Emprestaê Jovem. Todos os direitos reservados.
+                </footer>
 
             </section>
 
-            <footer class="dashboard-footer">
-                © 2026 Emprestaê Jovem. Todos os direitos reservados.
-            </footer>
+        </main>
 
-        </section>
+    </div>
 
-    </main>
+    <!-- MODAL DE DETALHES -->
+    <div
+        class="modal-overlay"
+        id="auditModal"
+        aria-hidden="true"
+    >
 
-    <!-- Modal de detalhes -->
-    <div class="modal-overlay" id="auditModal">
-
-        <div class="modal-content" id="auditModalContent">
+        <div
+            class="modal-content"
+            id="auditModalContent"
+        >
 
             <div class="modal-header">
+
                 <div>
                     <span class="modal-eyebrow">AUDITORIA</span>
                     <h2>Detalhes do evento</h2>
                 </div>
 
-                <button class="modal-close" id="closeAuditModal"
-                    type="button" aria-label="Fechar">
+                <button
+                    class="modal-close"
+                    id="closeAuditModal"
+                    type="button"
+                    aria-label="Fechar"
+                >
                     ×
                 </button>
+
             </div>
 
             <div id="auditDetails"></div>
@@ -310,9 +411,6 @@
         </div>
 
     </div>
-
-    <script src="../js/theme.js"></script>
-    <script src="../js/auditoria.js"></script>
 
 </body>
 </html>

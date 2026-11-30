@@ -4,6 +4,10 @@
    Página de gerenciamento de defeitos
 ========================================= */
 
+/* =========================================
+   ESTRUTURA DA PÁGINA
+========================================= */
+
 .defects-content {
     padding: 28px 32px 36px;
 }
@@ -28,7 +32,9 @@
     font-size: 13px;
 }
 
-/* INDICADORES */
+/* =========================================
+   INDICADORES
+========================================= */
 
 .defects-content .stats-grid {
     margin-top: 20px;
@@ -46,17 +52,54 @@
     font-weight: 750;
 }
 
-/* PAINEL */
+/* =========================================
+   PAINEL DE OCORRÊNCIAS
+========================================= */
 
 .defects-panel {
     overflow: hidden;
 }
 
 .defects-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
     padding-bottom: 20px;
 }
 
-/* FILTROS */
+/* =========================================
+   BOTÃO DE REGISTRO
+========================================= */
+
+.defect-register-button {
+    border: none;
+    border-radius: 9px;
+    padding: 11px 18px;
+
+    background: #087fce;
+    color: #ffffff;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: background .2s ease;
+}
+
+.defect-register-button:hover {
+    background: #0669ad;
+}
+
+.defect-register-button:disabled,
+.defect-register-button[hidden] {
+    display: none !important;
+}
+
+/* =========================================
+   FILTROS
+========================================= */
 
 .defect-filters {
     display: flex;
@@ -73,8 +116,10 @@
     min-width: 180px;
     height: 43px;
     padding: 0 13px;
+
     border: 1px solid var(--color-border);
     border-radius: 9px;
+
     background: var(--color-surface);
 }
 
@@ -87,8 +132,10 @@
     width: 100%;
     border: none;
     outline: none;
+
     background: transparent;
     color: var(--color-text);
+
     font-size: 13px;
 }
 
@@ -100,11 +147,14 @@
     min-width: 160px;
     height: 43px;
     padding: 0 12px;
+
     border: 1px solid var(--color-border);
     border-radius: 9px;
     outline: none;
+
     background: var(--color-surface);
     color: var(--color-text);
+
     font-size: 13px;
     cursor: pointer;
 }
@@ -115,11 +165,14 @@
     box-shadow: 0 0 0 3px rgba(8, 117, 209, 0.10);
 }
 
-/* TABELA */
+/* =========================================
+   TABELA
+========================================= */
 
 .defects-panel .table-wrapper {
     position: relative;
     min-height: 210px;
+    overflow-x: auto;
 }
 
 .defects-panel table {
@@ -134,7 +187,9 @@
 
 .defects-panel th {
     padding: 15px 17px;
+
     color: var(--color-brand-dark);
+
     font-size: 11px;
     font-weight: 700;
     text-align: left;
@@ -142,32 +197,53 @@
 
 .defects-panel td {
     padding: 16px 17px;
+
     border-bottom: 1px solid var(--color-border);
+
     color: var(--color-text);
     font-size: 12px;
+}
+
+.defects-panel tbody tr {
+    transition: background .2s ease;
 }
 
 .defects-panel tbody tr:hover {
     background: rgba(8, 117, 209, 0.035);
 }
 
+/* =========================================
+   TIPO DE DEFEITO
+========================================= */
+
 .defect-type {
     display: inline-flex;
     align-items: center;
+
     padding: 6px 10px;
+
     border-radius: 7px;
+
     background: var(--color-brand-light);
     color: var(--color-brand-dark);
+
     font-size: 11px;
     font-weight: 650;
 }
+
+/* =========================================
+   SITUAÇÃO DA OCORRÊNCIA
+========================================= */
 
 .defect-status {
     display: inline-flex;
     align-items: center;
     gap: 6px;
+
     padding: 6px 10px;
+
     border-radius: 20px;
+
     font-size: 11px;
     font-weight: 650;
 }
@@ -182,16 +258,49 @@
     color: #16834A;
 }
 
-.view-defect-button {
+/* =========================================
+   BOTÕES DE AÇÃO DA TABELA
+========================================= */
+
+.defect-table-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.view-defect-button,
+.resolve-defect-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 34px;
     padding: 7px 12px;
-    border: 1px solid var(--color-border);
+
     border-radius: 7px;
-    background: var(--color-surface);
-    color: var(--color-primary);
+
     font-size: 11px;
     font-weight: 650;
+
     cursor: pointer;
-    transition: background 0.2s ease, border-color 0.2s ease;
+
+    transition:
+        background .2s ease,
+        border-color .2s ease,
+        opacity .2s ease;
+}
+
+/* Botão detalhes */
+
+.view-defect-button {
+    flex-shrink: 0;
+
+    border: 1px solid var(--color-border);
+
+    background: var(--color-surface);
+    color: var(--color-primary);
 }
 
 .view-defect-button:hover {
@@ -199,16 +308,43 @@
     background: var(--color-brand-light);
 }
 
-/* ESTADO VAZIO */
+/* Botão resolver */
+
+.resolve-defect-button {
+    flex-shrink: 0;
+
+    border: 1px solid #16834a;
+
+    background: #16834a;
+    color: #ffffff;
+}
+
+.resolve-defect-button:hover {
+    border-color: #116b3c;
+    background: #116b3c;
+}
+
+.resolve-defect-button:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+/* =========================================
+   ESTADO VAZIO
+========================================= */
 
 .defects-empty {
     display: none;
+
     min-height: 210px;
+
     align-items: center;
     justify-content: center;
     flex-direction: column;
     gap: 9px;
+
     padding: 30px 15px;
+
     text-align: center;
 }
 
@@ -220,11 +356,15 @@
     display: flex;
     align-items: center;
     justify-content: center;
+
     width: 42px;
     height: 42px;
+
     border-radius: 50%;
+
     background: #DCF7E8;
     color: #16834A;
+
     font-size: 21px;
 }
 
@@ -238,73 +378,110 @@
     font-size: 12px;
 }
 
-/* RODAPÉ DA TABELA */
+/* =========================================
+   RODAPÉ DA TABELA
+========================================= */
 
 .defects-panel .table-footer {
     padding: 15px 22px;
+
     border-top: 1px solid var(--color-border);
+
     color: var(--color-text-secondary);
     font-size: 11px;
 }
 
-/* MODAL */
+/* =========================================
+   MODAL DE DETALHES
+========================================= */
 
 .modal-overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 1000;
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 2000 !important;
+
     display: none;
     align-items: center;
     justify-content: center;
+
     padding: 20px;
-    background: rgba(8, 25, 45, 0.55);
-    backdrop-filter: blur(3px);
+
+    background: rgba(5, 15, 30, 0.78) !important;
+
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
 }
 
 .modal-overlay.open {
-    display: flex;
+    display: flex !important;
 }
 
 .defect-modal {
+    position: relative;
+
     width: 100%;
-    max-width: 520px;
+    max-width: 540px;
     max-height: 85vh;
+
     overflow-y: auto;
-    border: 1px solid var(--color-border);
-    border-radius: 15px;
-    background: var(--color-surface);
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+
+    border: 1px solid #dce3eb;
+    border-radius: 16px;
+
+    background-color: #ffffff !important;
+    color: #172033;
+
+    opacity: 1 !important;
+
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
 }
 
 .modal-header {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
+    gap: 15px;
+
     padding: 24px;
-    border-bottom: 1px solid var(--color-border);
+
+    border-bottom: 1px solid #e2e8f0;
+    background: #ffffff;
 }
 
 .modal-header h2 {
     margin-top: 8px;
-    color: var(--color-text);
+
+    color: #172033;
     font-size: 19px;
 }
 
 .modal-close {
-    width: 34px;
-    height: 34px;
+    flex-shrink: 0;
+
+    width: 36px;
+    height: 36px;
+
     border: none;
     border-radius: 8px;
-    background: var(--color-brand-light);
-    color: var(--color-primary);
+
+    background: #eaf3fc;
+    color: #0875d1;
+
     font-size: 23px;
     cursor: pointer;
+}
+
+.modal-close:hover {
+    background: #d8eafb;
 }
 
 .modal-body {
     display: grid;
     gap: 17px;
+
     padding: 24px;
+
+    background: #ffffff;
 }
 
 .detail-item {
@@ -314,18 +491,246 @@
 }
 
 .detail-item span {
-    color: var(--color-text-secondary);
+    color: #64748b;
     font-size: 11px;
 }
 
 .detail-item strong,
 .detail-item p {
-    color: var(--color-text);
+    margin: 0;
+
+    color: #172033;
+
     font-size: 13px;
+    font-weight: 600;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   MODAL DE REGISTRO
+========================================= */
+
+.defect-register-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 2100;
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(5, 15, 30, .78);
+
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+}
+
+.defect-register-modal.active {
+    display: flex;
+}
+
+.defect-register-card {
+    width: min(100%, 540px);
+    max-height: 90vh;
+
+    overflow-y: auto;
+
+    padding: 25px;
+
+    border-radius: 15px;
+
+    background: #ffffff;
+    color: #172033;
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, .3);
+}
+
+.defect-register-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    margin-bottom: 22px;
+}
+
+.defect-register-header h2 {
+    margin: 0;
+    font-size: 21px;
+}
+
+.defect-register-close {
+    border: none;
+
+    background: transparent;
+    color: inherit;
+
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.defect-register-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+
+    margin-bottom: 17px;
+}
+
+.defect-register-group label {
+    font-size: 14px;
     font-weight: 600;
 }
 
-/* TEMA ESCURO */
+.defect-register-group input,
+.defect-register-group select,
+.defect-register-group textarea {
+    width: 100%;
+    box-sizing: border-box;
+
+    padding: 12px;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+
+    background: #ffffff;
+    color: #172033;
+
+    font: inherit;
+}
+
+.defect-register-group input:focus,
+.defect-register-group select:focus,
+.defect-register-group textarea:focus {
+    outline: none;
+    border-color: #087fce;
+    box-shadow: 0 0 0 3px rgba(8, 127, 206, .10);
+}
+
+.defect-register-group textarea {
+    min-height: 105px;
+    resize: vertical;
+}
+
+.defect-equipment-feedback,
+.defect-form-message {
+    display: block;
+
+    margin-top: 8px;
+
+    font-size: 13px;
+    line-height: 1.5;
+
+    white-space: pre-line;
+}
+
+.defect-equipment-feedback.success,
+.defect-form-message.success {
+    color: #16834a;
+}
+
+.defect-equipment-feedback.error,
+.defect-form-message.error {
+    color: #d33b3b;
+}
+
+.defect-equipment-feedback.info,
+.defect-form-message.info {
+    color: #087fce;
+}
+
+/* Botões do formulário */
+
+.defect-register-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+
+    margin-top: 20px;
+}
+
+.defect-register-actions button {
+    padding: 11px 17px;
+
+    border-radius: 8px;
+
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.defect-cancel-button {
+    border: 1px solid #cbd5e1;
+
+    background: #ffffff;
+    color: #172033;
+}
+
+.defect-save-button {
+    border: none;
+
+    background: #087fce;
+    color: #ffffff;
+}
+
+.defect-save-button:hover {
+    background: #0669ad;
+}
+
+.defect-save-button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+/* =========================================
+   NOTIFICAÇÕES
+========================================= */
+
+.defect-notification {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 3000;
+
+    max-width: 360px;
+
+    padding: 14px 20px;
+
+    border-radius: 10px;
+
+    background: #16834a;
+    color: #ffffff;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, .2);
+
+    animation: defectNotificationIn .2s ease;
+}
+
+.defect-notification.error {
+    background: #c0392b;
+}
+
+@keyframes defectNotificationIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   TEMA ESCURO
+========================================= */
 
 [data-theme="dark"] .defects-panel thead {
     background: #193B5B;
@@ -355,9 +760,65 @@
     color: #91E6B4;
 }
 
-/* RESPONSIVIDADE */
+/* Modal de detalhes */
+
+[data-theme="dark"] .defect-modal {
+    background-color: #142337 !important;
+    border-color: #30445c;
+    color: #f1f5f9;
+}
+
+[data-theme="dark"] .modal-header {
+    background: #142337;
+    border-bottom-color: #30445c;
+}
+
+[data-theme="dark"] .modal-header h2,
+[data-theme="dark"] .detail-item strong,
+[data-theme="dark"] .detail-item p {
+    color: #f1f5f9;
+}
+
+[data-theme="dark"] .detail-item span {
+    color: #a9bbd0;
+}
+
+[data-theme="dark"] .modal-body {
+    background: #142337;
+}
+
+[data-theme="dark"] .modal-close {
+    background: #243c57;
+    color: #b9dbff;
+}
+
+/* Modal de registro */
+
+[data-theme="dark"] .defect-register-card {
+    background: #142337;
+    color: #f1f5f9;
+}
+
+[data-theme="dark"] .defect-register-group input,
+[data-theme="dark"] .defect-register-group select,
+[data-theme="dark"] .defect-register-group textarea {
+    background: #1c3048;
+    color: #f1f5f9;
+    border-color: #405873;
+}
+
+[data-theme="dark"] .defect-cancel-button {
+    background: #243c57;
+    color: #f1f5f9;
+    border-color: #405873;
+}
+
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
 
 @media (max-width: 1000px) {
+
     .defect-filters {
         flex-wrap: wrap;
     }
@@ -372,6 +833,7 @@
 }
 
 @media (max-width: 650px) {
+
     .defects-content {
         padding: 20px 16px 28px;
     }
@@ -393,8 +855,39 @@
         padding: 13px 12px;
     }
 
+    .defect-table-actions {
+        gap: 6px;
+    }
+
+    .resolve-defect-button,
+    .view-defect-button {
+        padding: 7px 9px;
+        font-size: 10px;
+    }
+
+    .modal-overlay,
+    .defect-register-modal {
+        padding: 12px;
+    }
+
+    .defect-modal {
+        max-height: 90vh;
+    }
+
     .modal-header,
     .modal-body {
         padding: 18px;
+    }
+
+    .defect-register-card {
+        padding: 19px;
+    }
+
+    .defect-register-actions {
+        flex-direction: column-reverse;
+    }
+
+    .defect-register-actions button {
+        width: 100%;
     }
 }

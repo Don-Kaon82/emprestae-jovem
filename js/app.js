@@ -1,92 +1,206 @@
 
 /* =========================================
    EMPRESTAÊ JOVEM
-   Funções gerais e proteção de páginas
+   Funções gerais, autenticação e permissões
+========================================= */
+
+const Permissoes = {
+
+    paginas: {
+        "Gestão": [
+            "dashboard",
+            "equipamentos",
+            "emprestimos",
+            "defeitos",
+            "usuarios",
+            "auditoria"
+        ],
+
+        "Professor FGB": [
+            "dashboard",
+            "equipamentos",
+            "emprestimos",
+            "defeitos"
+        ],
+
+        "Professor Técnico": [
+            "dashboard",
+            "equipamentos",
+            "emprestimos",
+            "defeitos"
+        ],
+
+        "PAEET": [
+            "dashboard",
+            "equipamentos",
+            "emprestimos",
+            "defeitos"
+        ]
+    },
+
+    podeAcessar(perfis, pagina) {
+        return Array.isArray(perfis) &&
+            perfis.some((perfil) =>
+                (this.paginas[perfil] || []).includes(pagina)
+            );
+    }
+
+};
+
+
+/* =========================================
+   INICIALIZAÇÃO DA APLICAÇÃO
 ========================================= */
 
 document.addEventListener("DOMContentLoaded", async () => {
 
-    // Identifica a página atual.
-    const paginaAtual = document.body.dataset.page;
+    const corpo = document.body;
+    const paginaAtual = corpo.dataset.page;
 
-    // Atualiza o ano nos rodapés.
+    // Atualiza o ano do rodapé.
     document.querySelectorAll("[data-current-year]")
         .forEach((elemento) => {
             elemento.textContent = new Date().getFullYear();
         });
 
-    // Login não necessita de proteção de sessão.
+    // Página de login não precisa dessa verificação.
     if (paginaAtual === "login") {
         return;
     }
 
-    // Protege as páginas internas.
+    // Mantém a página oculta até concluir a autorização.
+    corpo.classList.remove("app-autorizada");
+
+    /* =====================================
+       VERIFICAÇÃO DA SESSÃO
+    ===================================== */
+
+    let sessao;
+
     try {
 
-        const sessao = await Auth.verificarSessao();
+        sessao = await Auth.verificarSessao();
 
-        if (!sessao) {
-            window.location.href = "../index.html";
+        if (!sessao || !sessao.perfil) {
+            window.location.replace("../index.html");
             return;
         }
 
-        // Atualiza informações do usuário na interface.
-        const nome = sessao.perfil.nome_completo;
-        const perfis = sessao.perfil.perfis.join(", ");
-
-        const identificacoes = {
-            userName: nome,
-            userRole: perfis,
-            headerUserName: nome,
-            headerUserRole: perfis
-        };
-
-        Object.entries(identificacoes).forEach(([id, valor]) => {
-
-            const elemento = document.getElementById(id);
-
-            if (elemento) {
-                elemento.textContent = valor;
-            }
-
-        });
-
     } catch (erro) {
 
-        console.error("Falha na validação da sessão:", erro);
-
-        window.location.href = "../index.html";
+        console.error("Erro ao verificar sessão:", erro);
+        window.location.replace("../index.html");
         return;
 
     }
 
-    // Configura o logout.
-    const botoesSair = document.querySelectorAll(
-        "#logoutButton, .logout-button"
-    );
+    const perfilUsuario = sessao.perfil;
 
-    botoesSair.forEach((botao) => {
+    const nome = perfilUsuario.nome_completo || "Usuário";
+    const perfis = Array.isArray(perfilUsuario.perfis)
+        ? perfilUsuario.perfis
+        : [];
 
-        botao.addEventListener("click", async () => {
+    // Sem perfil válido, não libera a aplicação.
+    if (perfis.length === 0) {
+        window.location.replace("../index.html");
+        return;
+    }
 
-            botao.disabled = true;
+    /* =====================================
+       CONTROLE DE ACESSO À PÁGINA
+    ===================================== */
 
-            try {
+    if (!Permissoes.podeAcessar(perfis, paginaAtual)) {
 
-                await Auth.logout();
+        // Não exibe alerta: redireciona sem mostrar o conteúdo.
+        window.location.replace("dashboard.html");
+        return;
 
-            } catch (erro) {
+    }
 
-                console.error("Erro ao sair:", erro);
+    /* =====================================
+       IDENTIFICAÇÃO DO USUÁRIO
+    ===================================== */
 
-                botao.disabled = false;
+    const identificacoes = {
+        userName: nome,
+        userRole: perfis.join(", "),
+        headerUserName: nome,
+        headerUserRole: perfis.join(", ")
+    };
 
-                alert("Não foi possível encerrar a sessão.");
+    Object.entries(identificacoes).forEach(([id, valor]) => {
 
-            }
+        const elemento = document.getElementById(id);
+
+        if (elemento) {
+            elemento.textContent = valor;
+        }
+
+    });
+
+    /* =====================================
+       CONTROLE DOS MENUS
+    ===================================== */
+
+    document.querySelectorAll("[data-menu-role]")
+        .forEach((grupo) => {
+
+            const perfilNecessario = grupo.dataset.menuRole;
+            const permitido = perfis.includes(perfilNecessario);
+
+            grupo.style.display = permitido ? "" : "none";
 
         });
 
-    });
+    /* =====================================
+       ITEM ATIVO DA NAVEGAÇÃO
+    ===================================== */
+
+    document.querySelectorAll("[data-menu-page]")
+        .forEach((link) => {
+
+            link.classList.toggle(
+                "active",
+                link.dataset.menuPage === paginaAtual
+            );
+
+        });
+
+    /* =====================================
+       LOGOUT
+    ===================================== */
+
+    document.querySelectorAll("#logoutButton, .logout-button")
+        .forEach((botao) => {
+
+            botao.addEventListener("click", async () => {
+
+                botao.disabled = true;
+
+                try {
+
+                    await Auth.logout();
+
+                } catch (erro) {
+
+                    console.error("Erro ao sair:", erro);
+
+                    botao.disabled = false;
+
+                    alert("Não foi possível encerrar a sessão.");
+
+                }
+
+            });
+
+        });
+
+    /* =====================================
+       LIBERA A PÁGINA AUTORIZADA
+    ===================================== */
+
+    corpo.classList.add("app-autorizada");
 
 });

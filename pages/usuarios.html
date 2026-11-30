@@ -12,10 +12,6 @@
     <link rel="stylesheet" href="../css/dashboard.css">
     <link rel="stylesheet" href="../css/usuarios.css">
 
-    <!-- =========================================
-        SCRIPTS - EMPRESTAÊ JOVEM
-    ========================================= -->
-
     <!-- Inicialização antecipada do tema -->
     <script src="../js/theme-init.js"></script>
 
@@ -34,77 +30,102 @@
     <!-- Controle visual do tema -->
     <script src="../js/theme.js" defer></script>
 
-    <!-- Funcionalidades específicas do Usuários -->
+    <!-- Funcionalidades específicas da página -->
     <script src="../js/usuarios.js" defer></script>
 </head>
 
-<body>
+<body data-page="usuarios">
 
-    <div class="dashboard-layout">
+    <div class="dashboard-container">
 
         <!-- MENU LATERAL -->
         <aside class="sidebar">
 
-            <div class="brand">
-                <div class="brand-logo">EJ</div>
+            <a href="dashboard.html" class="brand">
+                <span class="brand-logo">EJ</span>
+                <span class="brand-name">
+                    Emprestaê <strong>Jovem</strong>
+                </span>
+            </a>
 
-                <div class="brand-name">
-                    <strong>Emprestaê</strong>
-                    <span>Jovem</span>
-                </div>
-            </div>
-
+            <!-- Menu principal -->
             <div class="menu-group">
+
                 <span class="menu-title">MENU PRINCIPAL</span>
 
                 <nav class="sidebar-nav">
 
-                    <a href="dashboard.html" class="nav-link">
+                    <a href="dashboard.html" class="nav-link"
+                       data-menu-page="dashboard">
                         <span class="nav-icon">▦</span>
-                        <span>Dashboard</span>
+                        Dashboard
                     </a>
 
-                    <a href="equipamentos.html" class="nav-link">
+                    <a href="equipamentos.html" class="nav-link"
+                       data-menu-page="equipamentos">
                         <span class="nav-icon">▣</span>
-                        <span>Equipamentos</span>
+                        Equipamentos
                     </a>
 
-                    <a href="emprestimos.html" class="nav-link">
+                    <a href="emprestimos.html" class="nav-link"
+                       data-menu-page="emprestimos">
                         <span class="nav-icon">⇄</span>
-                        <span>Empréstimos</span>
+                        Empréstimos
                     </a>
 
-                    <a href="defeitos.html" class="nav-link">
-                        <span class="nav-icon">⚠</span>
-                        <span>Defeitos</span>
-                    </a>
-
-                    <a href="usuarios.html" class="nav-link active">
-                        <span class="nav-icon">♙</span>
-                        <span>Usuários</span>
-                    </a>
-
-                    <a href="auditoria.html" class="nav-link">
-                        <span class="nav-icon">▤</span>
-                        <span>Auditoria</span>
+                    <a href="defeitos.html" class="nav-link"
+                       data-menu-page="defeitos">
+                        <span class="nav-icon">⚙</span>
+                        Defeitos
                     </a>
 
                 </nav>
+
             </div>
 
+            <!-- Menu administrativo -->
+            <div class="menu-group" data-menu-role="Gestão">
+
+                <span class="menu-title">ADMINISTRAÇÃO</span>
+
+                <nav class="sidebar-nav">
+
+                    <a href="usuarios.html" class="nav-link active"
+                       data-menu-page="usuarios">
+                        <span class="nav-icon">♙</span>
+                        Usuários
+                    </a>
+
+                    <a href="auditoria.html" class="nav-link"
+                       data-menu-page="auditoria">
+                        <span class="nav-icon">▤</span>
+                        Auditoria
+                    </a>
+
+                </nav>
+
+            </div>
+
+            <!-- Informações do usuário e logout -->
             <div class="sidebar-bottom">
 
                 <div class="sidebar-user">
-                    <div class="avatar">GE</div>
+
+                    <div class="avatar">E</div>
 
                     <div class="user-info">
                         <strong id="userName">Gestão Escolar</strong>
                         <span id="userRole">Gestão</span>
                     </div>
+
                 </div>
 
-                <button class="logout-button" type="button">
-                    Sair da conta
+                <button
+                    class="logout-button"
+                    id="logoutButton"
+                    type="button"
+                >
+                    ↪ Sair da conta
                 </button>
 
             </div>
@@ -114,6 +135,7 @@
         <!-- CONTEÚDO PRINCIPAL -->
         <main class="main-content">
 
+            <!-- Cabeçalho -->
             <header class="topbar">
 
                 <div>
@@ -127,28 +149,30 @@
                         class="theme-toggle"
                         id="themeToggle"
                         type="button"
-                        aria-label="Alternar tema">
-
-                        <span id="themeIcon">🌙</span>
-
+                        aria-label="Alternar tema"
+                    >
+                        <span id="themeIcon">☾</span>
                     </button>
 
                     <div class="header-user">
-                        <div class="avatar">GE</div>
+
+                        <div class="avatar">E</div>
 
                         <div class="user-info">
                             <strong id="headerUserName">Gestão Escolar</strong>
                             <span id="headerUserRole">Gestão</span>
                         </div>
+
                     </div>
 
                 </div>
 
             </header>
 
+            <!-- CONTEÚDO DOS USUÁRIOS -->
             <section class="users-content">
 
-                <!-- INTRODUÇÃO -->
+                <!-- Introdução -->
                 <div class="users-intro">
 
                     <div>
@@ -163,93 +187,110 @@
                     <button
                         type="button"
                         class="primary-button"
-                        id="newUserButton">
-
+                        id="newUserButton"
+                    >
                         <span>+</span>
                         Novo usuário
-
                     </button>
 
                 </div>
 
-                <!-- INDICADORES -->
+                <!-- Indicadores -->
                 <section class="section">
 
                     <div class="section-heading">
+
                         <div>
                             <h2>Visão geral</h2>
                             <p>Resumo dos usuários cadastrados.</p>
                         </div>
+
                     </div>
 
                     <div class="stats-grid">
 
                         <article class="stat-card">
+
                             <div class="stat-header">
                                 <div class="stat-icon blue">♙</div>
                             </div>
 
                             <span class="stat-label">Total de usuários</span>
                             <strong class="stat-value" id="totalUsers">0</strong>
+
                         </article>
 
                         <article class="stat-card">
+
                             <div class="stat-header">
                                 <div class="stat-icon green">✓</div>
                             </div>
 
                             <span class="stat-label">Usuários ativos</span>
                             <strong class="stat-value" id="activeUsers">0</strong>
+
                         </article>
 
                         <article class="stat-card">
+
                             <div class="stat-header">
                                 <div class="stat-icon orange">◷</div>
                             </div>
 
                             <span class="stat-label">Usuários inativos</span>
                             <strong class="stat-value" id="inactiveUsers">0</strong>
+
                         </article>
 
                         <article class="stat-card">
+
                             <div class="stat-header">
                                 <div class="stat-icon red">▤</div>
                             </div>
 
                             <span class="stat-label">Perfis cadastrados</span>
                             <strong class="stat-value" id="registeredProfiles">0</strong>
+
                         </article>
 
                     </div>
 
                 </section>
 
-                <!-- LISTAGEM -->
+                <!-- Listagem -->
                 <section class="section">
 
                     <div class="panel users-panel">
 
                         <div class="panel-heading">
+
                             <div>
                                 <h2>Usuários cadastrados</h2>
                                 <p id="userCount">Nenhum usuário encontrado</p>
                             </div>
+
                         </div>
 
-                        <!-- FILTROS -->
+                        <!-- Filtros -->
                         <div class="user-filters">
 
                             <div class="search-box">
+
                                 <span>⌕</span>
 
                                 <input
                                     type="search"
                                     id="userSearch"
                                     placeholder="Buscar por nome ou e-mail..."
-                                    aria-label="Buscar usuários">
+                                    aria-label="Buscar usuários"
+                                >
+
                             </div>
 
-                            <select id="profileFilter" aria-label="Filtrar por perfil">
+                            <select
+                                id="profileFilter"
+                                aria-label="Filtrar por perfil"
+                            >
                                 <option value="">Todos os perfis</option>
                                 <option value="Gestão">Gestão</option>
                                 <option value="Professor FGB">Professor FGB</option>
@@ -257,7 +298,10 @@
                                 <option value="PAEET">PAEET</option>
                             </select>
 
-                            <select id="userStatusFilter" aria-label="Filtrar por situação">
+                            <select
+                                id="userStatusFilter"
+                                aria-label="Filtrar por situação"
+                            >
                                 <option value="">Todas as situações</option>
                                 <option value="Ativo">Ativo</option>
                                 <option value="Inativo">Inativo</option>
@@ -265,7 +309,7 @@
 
                         </div>
 
-                        <!-- TABELA -->
+                        <!-- Tabela -->
                         <div class="table-wrapper">
 
                             <table>
@@ -301,6 +345,7 @@
 
                         </div>
 
+                        <!-- Rodapé da tabela -->
                         <div class="table-footer">
                             <span id="tableFooterText">0 usuários</span>
                         </div>
@@ -311,6 +356,7 @@
 
             </section>
 
+            <!-- Rodapé -->
             <footer class="dashboard-footer">
                 © 2026 Emprestaê Jovem. Todos os direitos reservados.
             </footer>
@@ -320,7 +366,11 @@
     </div>
 
     <!-- MODAL DE DETALHES -->
-    <div class="modal-overlay" id="userModal" aria-hidden="true">
+    <div
+        class="modal-overlay"
+        id="userModal"
+        aria-hidden="true"
+    >
 
         <div class="user-modal">
 
@@ -335,20 +385,28 @@
                     type="button"
                     class="modal-close"
                     id="closeUserModal"
-                    aria-label="Fechar">
+                    aria-label="Fechar"
+                >
                     ×
                 </button>
 
             </div>
 
-            <div class="modal-body" id="userModalContent"></div>
+            <div
+                class="modal-body"
+                id="userModalContent"
+            ></div>
 
         </div>
 
     </div>
 
     <!-- MODAL DE CADASTRO -->
-    <div class="modal-overlay" id="newUserModal" aria-hidden="true">
+    <div
+        class="modal-overlay"
+        id="newUserModal"
+        aria-hidden="true"
+    >
 
         <div class="user-modal">
 
@@ -363,7 +421,8 @@
                     type="button"
                     class="modal-close"
                     id="closeNewUserModal"
-                    aria-label="Fechar">
+                    aria-label="Fechar"
+                >
                     ×
                 </button>
 
@@ -372,6 +431,7 @@
             <form id="newUserForm" class="new-user-form">
 
                 <div class="form-field">
+
                     <label for="newUserName">Nome completo</label>
 
                     <input
@@ -379,20 +439,26 @@
                         id="newUserName"
                         placeholder="Digite o nome completo"
                         maxlength="150"
-                        required>
+                        required
+                    >
+
                 </div>
 
                 <div class="form-field">
+
                     <label for="newUserEmail">E-mail institucional</label>
 
                     <input
                         type="email"
                         id="newUserEmail"
                         placeholder="exemplo@escola.com"
-                        required>
+                        required
+                    >
+
                 </div>
 
                 <div class="form-field">
+
                     <label for="newUserProfile">Perfil de acesso</label>
 
                     <select id="newUserProfile" required>
@@ -402,15 +468,18 @@
                         <option value="Professor Técnico">Professor Técnico</option>
                         <option value="PAEET">PAEET</option>
                     </select>
+
                 </div>
 
                 <div class="form-notice">
+
                     <strong>Cadastro demonstrativo</strong>
 
                     <p>
                         O cadastro e a criação de credenciais serão
                         disponibilizados após a integração com o Supabase.
                     </p>
+
                 </div>
 
                 <div class="form-actions">
@@ -418,13 +487,15 @@
                     <button
                         type="button"
                         class="secondary-button"
-                        id="cancelNewUser">
+                        id="cancelNewUser"
+                    >
                         Cancelar
                     </button>
 
                     <button
                         type="submit"
-                        class="primary-button">
+                        class="primary-button"
+                    >
                         Continuar
                     </button>
 
@@ -437,9 +508,6 @@
         </div>
 
     </div>
-
-    <script src="../js/theme.js"></script>
-    <script src="../js/usuarios.js"></script>
 
 </body>
 </html>

@@ -12,10 +12,6 @@
     <link rel="stylesheet" href="../css/dashboard.css">
     <link rel="stylesheet" href="../css/defeitos.css">
 
-    <!-- =========================================
-        SCRIPTS - EMPRESTAÊ JOVEM
-    ========================================= -->
-
     <!-- Inicialização antecipada do tema -->
     <script src="../js/theme-init.js"></script>
 
@@ -34,77 +30,102 @@
     <!-- Controle visual do tema -->
     <script src="../js/theme.js" defer></script>
 
-    <!-- Funcionalidades específicas do Defeitos -->
+    <!-- Funcionalidades específicas da página -->
     <script src="../js/defeitos.js" defer></script>
 </head>
 
-<body>
+<body data-page="defeitos">
 
-    <div class="dashboard-layout">
+    <div class="dashboard-container">
 
         <!-- MENU LATERAL -->
         <aside class="sidebar">
 
-            <div class="brand">
-                <div class="brand-logo">EJ</div>
+            <a href="dashboard.html" class="brand">
+                <span class="brand-logo">EJ</span>
+                <span class="brand-name">
+                    Emprestaê <strong>Jovem</strong>
+                </span>
+            </a>
 
-                <div class="brand-name">
-                    <strong>Emprestaê</strong>
-                    <span>Jovem</span>
-                </div>
-            </div>
-
+            <!-- Menu principal -->
             <div class="menu-group">
+
                 <span class="menu-title">MENU PRINCIPAL</span>
 
                 <nav class="sidebar-nav">
 
-                    <a href="dashboard.html" class="nav-link">
+                    <a href="dashboard.html" class="nav-link"
+                       data-menu-page="dashboard">
                         <span class="nav-icon">▦</span>
-                        <span>Dashboard</span>
+                        Dashboard
                     </a>
 
-                    <a href="equipamentos.html" class="nav-link">
+                    <a href="equipamentos.html" class="nav-link"
+                       data-menu-page="equipamentos">
                         <span class="nav-icon">▣</span>
-                        <span>Equipamentos</span>
+                        Equipamentos
                     </a>
 
-                    <a href="emprestimos.html" class="nav-link">
+                    <a href="emprestimos.html" class="nav-link"
+                       data-menu-page="emprestimos">
                         <span class="nav-icon">⇄</span>
-                        <span>Empréstimos</span>
+                        Empréstimos
                     </a>
 
-                    <a href="defeitos.html" class="nav-link active">
-                        <span class="nav-icon">⚠</span>
-                        <span>Defeitos</span>
-                    </a>
-
-                    <a href="usuarios.html" class="nav-link">
-                        <span class="nav-icon">♙</span>
-                        <span>Usuários</span>
-                    </a>
-
-                    <a href="auditoria.html" class="nav-link">
-                        <span class="nav-icon">▤</span>
-                        <span>Auditoria</span>
+                    <a href="defeitos.html" class="nav-link active"
+                       data-menu-page="defeitos">
+                        <span class="nav-icon">⚙</span>
+                        Defeitos
                     </a>
 
                 </nav>
+
             </div>
 
+            <!-- Menu administrativo -->
+            <div class="menu-group" data-menu-role="Gestão">
+
+                <span class="menu-title">ADMINISTRAÇÃO</span>
+
+                <nav class="sidebar-nav">
+
+                    <a href="usuarios.html" class="nav-link"
+                       data-menu-page="usuarios">
+                        <span class="nav-icon">♙</span>
+                        Usuários
+                    </a>
+
+                    <a href="auditoria.html" class="nav-link"
+                       data-menu-page="auditoria">
+                        <span class="nav-icon">▤</span>
+                        Auditoria
+                    </a>
+
+                </nav>
+
+            </div>
+
+            <!-- Informações do usuário e logout -->
             <div class="sidebar-bottom">
 
                 <div class="sidebar-user">
-                    <div class="avatar">GE</div>
+
+                    <div class="avatar">E</div>
 
                     <div class="user-info">
                         <strong id="userName">Gestão Escolar</strong>
                         <span id="userRole">Gestão</span>
                     </div>
+
                 </div>
 
-                <button class="logout-button" type="button">
-                    Sair da conta
+                <button
+                    class="logout-button"
+                    id="logoutButton"
+                    type="button"
+                >
+                    ↪ Sair da conta
                 </button>
 
             </div>
@@ -114,6 +135,7 @@
         <!-- CONTEÚDO PRINCIPAL -->
         <main class="main-content">
 
+            <!-- Cabeçalho -->
             <header class="topbar">
 
                 <div>
@@ -127,28 +149,30 @@
                         class="theme-toggle"
                         id="themeToggle"
                         type="button"
-                        aria-label="Alternar tema">
-
-                        <span id="themeIcon">🌙</span>
-
+                        aria-label="Alternar tema"
+                    >
+                        <span id="themeIcon">☾</span>
                     </button>
 
                     <div class="header-user">
-                        <div class="avatar">GE</div>
+
+                        <div class="avatar">E</div>
 
                         <div class="user-info">
                             <strong id="headerUserName">Gestão Escolar</strong>
                             <span id="headerUserRole">Gestão</span>
                         </div>
+
                     </div>
 
                 </div>
 
             </header>
 
+            <!-- CONTEÚDO DOS DEFEITOS -->
             <section class="defects-content">
 
-                <!-- APRESENTAÇÃO -->
+                <!-- Apresentação -->
                 <div class="page-intro">
 
                     <div>
@@ -162,59 +186,69 @@
 
                 </div>
 
-                <!-- INDICADORES -->
+                <!-- Indicadores -->
                 <section class="section">
 
                     <div class="section-heading">
+
                         <div>
                             <h2>Visão geral</h2>
                             <p>Resumo das ocorrências registradas.</p>
                         </div>
+
                     </div>
 
                     <div class="stats-grid">
 
                         <article class="stat-card">
+
                             <div class="stat-header">
                                 <div class="stat-icon blue">▤</div>
                             </div>
 
                             <span class="stat-label">Total de ocorrências</span>
                             <strong class="stat-value" id="totalDefects">0</strong>
+
                         </article>
 
                         <article class="stat-card">
+
                             <div class="stat-header">
                                 <div class="stat-icon orange">◷</div>
                             </div>
 
                             <span class="stat-label">Pendentes</span>
                             <strong class="stat-value" id="pendingDefects">0</strong>
+
                         </article>
 
                         <article class="stat-card">
+
                             <div class="stat-header">
                                 <div class="stat-icon red">⚠</div>
                             </div>
 
                             <span class="stat-label">Equipamentos afetados</span>
                             <strong class="stat-value" id="affectedEquipment">0</strong>
+
                         </article>
 
                         <article class="stat-card">
+
                             <div class="stat-header">
                                 <div class="stat-icon green">✓</div>
                             </div>
 
                             <span class="stat-label">Resolvidos</span>
                             <strong class="stat-value" id="resolvedDefects">0</strong>
+
                         </article>
 
                     </div>
 
                 </section>
 
-                <!-- LISTAGEM -->
+                <!-- Listagem de ocorrências -->
                 <section class="section">
 
                     <div class="panel defects-panel">
@@ -223,25 +257,33 @@
 
                             <div>
                                 <h2>Ocorrências registradas</h2>
-                                <p id="defectCount">Nenhuma ocorrência encontrada</p>
+                                <p id="defectCount">
+                                    Nenhuma ocorrência encontrada
+                                </p>
                             </div>
 
                         </div>
 
-                        <!-- FILTROS -->
+                        <!-- Filtros -->
                         <div class="defect-filters">
 
                             <div class="search-box">
+
                                 <span>⌕</span>
 
                                 <input
                                     type="search"
                                     id="defectSearch"
                                     placeholder="Buscar professor ou equipamento..."
-                                    aria-label="Buscar defeitos">
+                                    aria-label="Buscar defeitos"
+                                >
+
                             </div>
 
-                            <select id="defectTypeFilter" aria-label="Filtrar por tipo">
+                            <select
+                                id="defectTypeFilter"
+                                aria-label="Filtrar por tipo"
+                            >
                                 <option value="">Todos os tipos</option>
                                 <option value="Erro de memória">Erro de memória</option>
                                 <option value="Tela quebrada">Tela quebrada</option>
@@ -251,7 +293,10 @@
                                 <option value="Outros">Outros</option>
                             </select>
 
-                            <select id="defectStatusFilter" aria-label="Filtrar por situação">
+                            <select
+                                id="defectStatusFilter"
+                                aria-label="Filtrar por situação"
+                            >
                                 <option value="">Todas as situações</option>
                                 <option value="Pendente">Pendente</option>
                                 <option value="Resolvido">Resolvido</option>
@@ -259,7 +304,7 @@
 
                         </div>
 
-                        <!-- TABELA -->
+                        <!-- Tabela -->
                         <div class="table-wrapper">
 
                             <table>
@@ -277,21 +322,26 @@
                                 </thead>
 
                                 <tbody id="defectTableBody">
-
                                     <!-- Preenchido pelo JavaScript -->
-
                                 </tbody>
 
                             </table>
 
                             <div class="defects-empty" id="defectsEmpty">
+
                                 <span class="empty-icon">✓</span>
+
                                 <strong>Nenhuma ocorrência encontrada</strong>
-                                <p>Os registros de defeitos aparecerão aqui.</p>
+
+                                <p>
+                                    Os registros de defeitos aparecerão aqui.
+                                </p>
+
                             </div>
 
                         </div>
 
+                        <!-- Rodapé da tabela -->
                         <div class="table-footer">
                             <span id="tableFooterText">0 ocorrências</span>
                         </div>
@@ -302,6 +352,7 @@
 
             </section>
 
+            <!-- Rodapé -->
             <footer class="dashboard-footer">
                 © 2026 Emprestaê Jovem. Todos os direitos reservados.
             </footer>
@@ -311,11 +362,16 @@
     </div>
 
     <!-- MODAL DE DETALHES -->
-    <div class="modal-overlay" id="defectModal" aria-hidden="true">
+    <div
+        class="modal-overlay"
+        id="defectModal"
+        aria-hidden="true"
+    >
 
         <div class="defect-modal">
 
             <div class="modal-header">
+
                 <div>
                     <span class="eyebrow">DETALHES DA OCORRÊNCIA</span>
                     <h2>Informações do defeito</h2>
@@ -325,19 +381,21 @@
                     type="button"
                     class="modal-close"
                     id="closeDefectModal"
-                    aria-label="Fechar">
+                    aria-label="Fechar"
+                >
                     ×
                 </button>
+
             </div>
 
-            <div class="modal-body" id="defectModalContent"></div>
+            <div
+                class="modal-body"
+                id="defectModalContent"
+            ></div>
 
         </div>
 
     </div>
-
-    <script src="../js/theme.js"></script>
-    <script src="../js/defeitos.js"></script>
 
 </body>
 </html>

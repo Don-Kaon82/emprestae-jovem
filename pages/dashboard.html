@@ -11,10 +11,6 @@
     <link rel="icon" href="../assets/icons/favicon.png">
     <link rel="stylesheet" href="../css/dashboard.css">
 
-    <!-- =========================================
-        SCRIPTS - EMPRESTAÊ JOVEM
-    ========================================= -->
-
     <!-- Inicialização antecipada do tema -->
     <script src="../js/theme-init.js"></script>
 
@@ -27,13 +23,13 @@
     <!-- Autenticação -->
     <script src="../js/auth.js" defer></script>
 
-    <!-- Proteção de páginas e funções gerais -->
+    <!-- Funções gerais e permissões -->
     <script src="../js/app.js" defer></script>
 
     <!-- Controle visual do tema -->
     <script src="../js/theme.js" defer></script>
 
-    <!-- Funcionalidades específicas do Dashboard -->
+    <!-- Funcionalidades do Dashboard -->
     <script src="../js/dashboard.js" defer></script>
 </head>
 
@@ -53,27 +49,37 @@
                 </span>
             </a>
 
+            <!-- MENU PRINCIPAL -->
             <div class="menu-group">
+
                 <span class="menu-title">MENU PRINCIPAL</span>
 
                 <nav class="sidebar-nav">
 
-                    <a href="dashboard.html" class="nav-link active">
+                    <a href="dashboard.html"
+                       class="nav-link active"
+                       data-menu-page="dashboard">
                         <span class="nav-icon">▦</span>
                         Dashboard
                     </a>
 
-                    <a href="equipamentos.html" class="nav-link">
+                    <a href="equipamentos.html"
+                       class="nav-link"
+                       data-menu-page="equipamentos">
                         <span class="nav-icon">▣</span>
                         Equipamentos
                     </a>
 
-                    <a href="emprestimos.html" class="nav-link">
+                    <a href="emprestimos.html"
+                       class="nav-link"
+                       data-menu-page="emprestimos">
                         <span class="nav-icon">⇄</span>
                         Empréstimos
                     </a>
 
-                    <a href="defeitos.html" class="nav-link">
+                    <a href="defeitos.html"
+                       class="nav-link"
+                       data-menu-page="defeitos">
                         <span class="nav-icon">⚙</span>
                         Defeitos
                     </a>
@@ -81,17 +87,23 @@
                 </nav>
             </div>
 
-            <div class="menu-group">
+            <!-- ADMINISTRAÇÃO: SOMENTE GESTÃO -->
+            <div class="menu-group" data-menu-role="Gestão">
+
                 <span class="menu-title">ADMINISTRAÇÃO</span>
 
                 <nav class="sidebar-nav">
 
-                    <a href="usuarios.html" class="nav-link">
+                    <a href="usuarios.html"
+                       class="nav-link"
+                       data-menu-page="usuarios">
                         <span class="nav-icon">♙</span>
                         Usuários
                     </a>
 
-                    <a href="auditoria.html" class="nav-link">
+                    <a href="auditoria.html"
+                       class="nav-link"
+                       data-menu-page="auditoria">
                         <span class="nav-icon">▤</span>
                         Auditoria
                     </a>
@@ -99,15 +111,18 @@
                 </nav>
             </div>
 
+            <!-- USUÁRIO E LOGOUT -->
             <div class="sidebar-bottom">
 
                 <div class="sidebar-user">
-                    <div class="avatar">G</div>
+
+                    <div class="avatar">E</div>
 
                     <div class="user-info">
-                        <strong id="userName">Gestão Escolar</strong>
-                        <span id="userRole">Gestão</span>
+                        <strong id="userName">Carregando...</strong>
+                        <span id="userRole">Verificando perfil...</span>
                     </div>
+
                 </div>
 
                 <button class="logout-button" id="logoutButton">
@@ -135,18 +150,21 @@
                         class="theme-toggle"
                         id="themeToggle"
                         aria-label="Ativar tema escuro"
-                        title="Alterar tema"
-                    >
+                        title="Alterar tema">
+
                         <span id="themeIcon">☾</span>
+
                     </button>
 
                     <div class="header-user">
-                        <div class="avatar">G</div>
+
+                        <div class="avatar">E</div>
 
                         <div class="user-info">
-                            <strong id="headerUserName">Gestão Escolar</strong>
-                            <span id="headerUserRole">Gestão</span>
+                            <strong id="headerUserName">Carregando...</strong>
+                            <span id="headerUserRole">Verificando perfil...</span>
                         </div>
+
                     </div>
 
                 </div>
@@ -160,16 +178,20 @@
                 <section class="welcome-card">
 
                     <div>
-                        <span class="welcome-label">PAINEL ADMINISTRATIVO</span>
+
+                        <span class="welcome-label">
+                            PAINEL ADMINISTRATIVO
+                        </span>
 
                         <h2>
-                            Olá, <span id="welcomeName">Gestão</span>!
+                            Olá, <span id="welcomeName">Usuário</span>!
                         </h2>
 
                         <p>
                             Acompanhe os equipamentos e as movimentações
                             da sua escola em um só lugar.
                         </p>
+
                     </div>
 
                     <div class="welcome-decoration">EJ</div>
@@ -180,15 +202,18 @@
                 <section class="section">
 
                     <div class="section-heading">
+
                         <div>
                             <h3>Resumo dos equipamentos</h3>
                             <p>Visão geral do inventário escolar.</p>
                         </div>
+
                     </div>
 
                     <div class="stats-grid">
 
                         <article class="stat-card">
+
                             <div class="stat-header">
                                 <span class="stat-icon blue">▣</span>
                                 <span class="stat-label">TOTAL</span>
@@ -196,9 +221,11 @@
 
                             <strong id="totalEquipamentos">--</strong>
                             <p>Equipamentos cadastrados</p>
+
                         </article>
 
                         <article class="stat-card">
+
                             <div class="stat-header">
                                 <span class="stat-icon green">✓</span>
                                 <span class="stat-label">DISPONÍVEIS</span>
@@ -206,9 +233,11 @@
 
                             <strong id="equipamentosDisponiveis">--</strong>
                             <p>Prontos para empréstimo</p>
+
                         </article>
 
                         <article class="stat-card">
+
                             <div class="stat-header">
                                 <span class="stat-icon orange">⇄</span>
                                 <span class="stat-label">EM USO</span>
@@ -216,9 +245,11 @@
 
                             <strong id="equipamentosEmUso">--</strong>
                             <p>Atualmente emprestados</p>
+
                         </article>
 
                         <article class="stat-card">
+
                             <div class="stat-header">
                                 <span class="stat-icon red">⚙</span>
                                 <span class="stat-label">MANUTENÇÃO</span>
@@ -226,6 +257,7 @@
 
                             <strong id="equipamentosManutencao">--</strong>
                             <p>Precisam de atenção técnica</p>
+
                         </article>
 
                     </div>
@@ -238,17 +270,20 @@
                     <article class="panel">
 
                         <div class="panel-heading">
+
                             <div>
                                 <h3>Empréstimos recentes</h3>
                                 <p>Últimos registros do sistema.</p>
                             </div>
 
                             <a href="emprestimos.html">Ver todos →</a>
+
                         </div>
 
                         <div class="table-wrapper">
 
                             <table>
+
                                 <thead>
                                     <tr>
                                         <th>PROFESSOR</th>
@@ -258,13 +293,16 @@
                                 </thead>
 
                                 <tbody id="recentLoans">
+
                                     <tr>
                                         <td colspan="3" class="empty-cell">
                                             Os empréstimos aparecerão aqui
                                             após a integração com o banco.
                                         </td>
                                     </tr>
+
                                 </tbody>
+
                             </table>
 
                         </div>
@@ -274,15 +312,18 @@
                     <article class="panel">
 
                         <div class="panel-heading">
+
                             <div>
                                 <h3>Atividades recentes</h3>
                                 <p>Movimentações do sistema.</p>
                             </div>
 
                             <a href="auditoria.html">Ver auditoria →</a>
+
                         </div>
 
                         <div class="activity-empty" id="recentActivities">
+
                             <span>▤</span>
 
                             <strong>Nenhuma atividade carregada</strong>
@@ -291,6 +332,7 @@
                                 Os registros aparecerão aqui após a
                                 integração com o banco.
                             </p>
+
                         </div>
 
                     </article>

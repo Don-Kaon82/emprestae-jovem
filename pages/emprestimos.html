@@ -12,107 +12,98 @@
     <link rel="stylesheet" href="../css/dashboard.css">
     <link rel="stylesheet" href="../css/emprestimos.css">
 
-    <!-- =========================================
-        SCRIPTS - EMPRESTAÊ JOVEM
-    ========================================= -->
-
-    <!-- Inicialização antecipada do tema -->
     <script src="../js/theme-init.js"></script>
 
-    <!-- Biblioteca Supabase -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
-
-    <!-- Configuração do Supabase -->
     <script src="../js/supabase-config.js" defer></script>
-
-    <!-- Autenticação -->
     <script src="../js/auth.js" defer></script>
-
-    <!-- Proteção de páginas e funções gerais -->
     <script src="../js/app.js" defer></script>
-
-    <!-- Controle visual do tema -->
     <script src="../js/theme.js" defer></script>
-
-    <!-- Funcionalidades específicas do Empréstimos -->
     <script src="../js/emprestimos.js" defer></script>
 </head>
 
 <body data-page="emprestimos">
 
-    <div class="dashboard-layout">
+    <div class="dashboard-container">
 
         <!-- MENU LATERAL -->
         <aside class="sidebar">
 
             <a href="dashboard.html" class="brand">
-                <div class="brand-logo">EJ</div>
+                <span class="brand-logo">EJ</span>
 
-                <div class="brand-name">
-                    <strong>Emprestaê</strong>
-                    <span>Jovem</span>
-                </div>
+                <span class="brand-name">
+                    Emprestaê
+                    <strong>Jovem</strong>
+                </span>
             </a>
 
-            <nav class="sidebar-nav">
+            <div class="menu-group">
 
-                <div class="menu-group">
-                    <span class="menu-title">PRINCIPAL</span>
+                <span class="menu-title">MENU PRINCIPAL</span>
 
-                    <a href="dashboard.html" class="nav-link">
-                        <span class="nav-icon">⌂</span>
-                        <span>Dashboard</span>
+                <nav class="sidebar-nav">
+
+                    <a href="dashboard.html" class="nav-link" data-menu-page="dashboard">
+                        <span class="nav-icon">▦</span>
+                        Dashboard
                     </a>
-                </div>
 
-                <div class="menu-group">
-                    <span class="menu-title">GERENCIAMENTO</span>
-
-                    <a href="equipamentos.html" class="nav-link">
+                    <a href="equipamentos.html" class="nav-link" data-menu-page="equipamentos">
                         <span class="nav-icon">▣</span>
-                        <span>Equipamentos</span>
+                        Equipamentos
                     </a>
 
-                    <a href="emprestimos.html" class="nav-link active">
+                    <a href="emprestimos.html" class="nav-link active" data-menu-page="emprestimos">
                         <span class="nav-icon">⇄</span>
-                        <span>Empréstimos</span>
+                        Empréstimos
                     </a>
 
-                    <a href="defeitos.html" class="nav-link">
+                    <a href="defeitos.html" class="nav-link" data-menu-page="defeitos">
                         <span class="nav-icon">⚙</span>
-                        <span>Defeitos</span>
+                        Defeitos
                     </a>
-                </div>
 
-                <div class="menu-group">
-                    <span class="menu-title">ADMINISTRAÇÃO</span>
+                </nav>
 
-                    <a href="usuarios.html" class="nav-link">
+            </div>
+
+            <div class="menu-group" data-menu-role="Gestão">
+
+                <span class="menu-title">ADMINISTRAÇÃO</span>
+
+                <nav class="sidebar-nav">
+
+                    <a href="usuarios.html" class="nav-link" data-menu-page="usuarios">
                         <span class="nav-icon">♙</span>
-                        <span>Usuários</span>
+                        Usuários
                     </a>
 
-                    <a href="auditoria.html" class="nav-link">
+                    <a href="auditoria.html" class="nav-link" data-menu-page="auditoria">
                         <span class="nav-icon">▤</span>
-                        <span>Auditoria</span>
+                        Auditoria
                     </a>
-                </div>
 
-            </nav>
+                </nav>
 
+            </div>
+
+            <!-- USUÁRIO E LOGOUT -->
             <div class="sidebar-bottom">
 
                 <div class="sidebar-user">
-                    <div class="avatar">GE</div>
+
+                    <div class="avatar">E</div>
 
                     <div class="user-info">
-                        <strong id="userName">Gestão Escolar</strong>
-                        <span id="userRole">Gestão</span>
+                        <strong id="userName">Carregando...</strong>
+                        <span id="userRole">Carregando...</span>
                     </div>
+
                 </div>
 
-                <button class="logout-button" type="button">
-                    Sair da conta
+                <button class="logout-button" id="logoutButton" type="button">
+                    ↪ Sair da conta
                 </button>
 
             </div>
@@ -131,22 +122,20 @@
 
                 <div class="topbar-actions">
 
-                    <button
-                        class="theme-toggle"
-                        id="themeToggle"
-                        type="button"
-                        aria-label="Alternar tema"
-                    >
+                    <button class="theme-toggle" id="themeToggle" type="button"
+                        aria-label="Alternar tema" title="Alterar tema">
                         <span id="themeIcon">☾</span>
                     </button>
 
                     <div class="header-user">
-                        <div class="avatar">GE</div>
+
+                        <div class="avatar">E</div>
 
                         <div class="user-info">
-                            <strong id="headerUserName">Gestão Escolar</strong>
-                            <span id="headerUserRole">Gestão</span>
+                            <strong id="headerUserName">Carregando...</strong>
+                            <span id="headerUserRole">Carregando...</span>
                         </div>
+
                     </div>
 
                 </div>
@@ -169,7 +158,7 @@
                         </p>
                     </div>
 
-                    <button class="primary-button" id="newLoanButton">
+                    <button class="primary-button" id="newLoanButton" type="button">
                         <span>＋</span>
                         Novo empréstimo
                     </button>
@@ -181,7 +170,6 @@
 
                     <article class="loan-stat-card">
                         <div class="loan-stat-icon blue">⇄</div>
-
                         <div>
                             <span>Total de empréstimos</span>
                             <strong id="totalLoans">0</strong>
@@ -190,7 +178,6 @@
 
                     <article class="loan-stat-card">
                         <div class="loan-stat-icon orange">◷</div>
-
                         <div>
                             <span>Em andamento</span>
                             <strong id="activeLoans">0</strong>
@@ -199,7 +186,6 @@
 
                     <article class="loan-stat-card">
                         <div class="loan-stat-icon green">✓</div>
-
                         <div>
                             <span>Devolvidos</span>
                             <strong id="returnedLoans">0</strong>
@@ -208,22 +194,17 @@
 
                 </section>
 
-                <!-- LISTAGEM -->
+                <!-- HISTÓRICO -->
                 <section class="loans-panel">
 
                     <div class="loans-panel-heading">
 
                         <div>
                             <h3>Histórico de empréstimos</h3>
-
-                            <p>
-                                Consulte os registros de empréstimos realizados.
-                            </p>
+                            <p>Consulte os registros de empréstimos realizados.</p>
                         </div>
 
-                        <span class="loan-count" id="loanCount">
-                            0 registros
-                        </span>
+                        <span class="loan-count" id="loanCount">0 registros</span>
 
                     </div>
 
@@ -257,7 +238,7 @@
                                 <tr>
                                     <th>PROFESSOR</th>
                                     <th>EQUIPAMENTO</th>
-                                    <th>ETIQUETA</th>
+                                    <th>NÚMERO DA ETIQUETA</th>
                                     <th>DATA DO EMPRÉSTIMO</th>
                                     <th>DATA DA DEVOLUÇÃO</th>
                                     <th>SITUAÇÃO</th>
@@ -266,13 +247,11 @@
                             </thead>
 
                             <tbody id="loanTableBody">
-
                                 <tr>
                                     <td colspan="7" class="loan-empty">
                                         Nenhum empréstimo cadastrado para exibir.
                                     </td>
                                 </tr>
-
                             </tbody>
 
                         </table>
@@ -280,9 +259,7 @@
                     </div>
 
                     <div class="loan-table-footer">
-                        <span id="loanFooterText">
-                            Exibindo 0 empréstimos
-                        </span>
+                        <span id="loanFooterText">Exibindo 0 empréstimos</span>
                     </div>
 
                 </section>
@@ -297,8 +274,130 @@
 
     </div>
 
-    <script src="../js/theme.js"></script>
-    <script src="../js/emprestimos.js"></script>
+    <!-- =========================================
+         MODAL: NOVO EMPRÉSTIMO
+    ========================================== -->
+    <div class="loan-modal-overlay" id="loanModal" aria-hidden="true">
+
+        <div class="loan-modal" role="dialog" aria-modal="true"
+            aria-labelledby="loanModalTitle">
+
+            <!-- CABEÇALHO DO MODAL -->
+            <div class="loan-modal-header">
+
+                <div>
+                    <span class="welcome-label">REGISTRO DE EQUIPAMENTO</span>
+                    <h2 id="loanModalTitle">Novo empréstimo</h2>
+                    <p>Preencha os dados para registrar o empréstimo.</p>
+                </div>
+
+                <button type="button" class="loan-modal-close"
+                    id="closeLoanModal" aria-label="Fechar janela">
+                    ×
+                </button>
+
+            </div>
+
+            <!-- FORMULÁRIO -->
+            <form id="loanForm">
+
+                <div class="loan-modal-body">
+
+                    <!-- RESPONSÁVEL -->
+                    <div class="form-group" id="loanResponsibleGroup">
+
+                        <label for="loanResponsible">
+                            Professor responsável
+                        </label>
+
+                        <!--
+                            Gestão seleciona o usuário.
+                            O JavaScript deve preencher as opções.
+                        -->
+                        <select id="loanResponsible" name="id_professor">
+                            <option value="">Carregando usuários...</option>
+                        </select>
+
+                        <small>
+                            Selecione o usuário que ficará responsável pelo equipamento.
+                        </small>
+
+                    </div>
+
+                    <!-- IDENTIFICAÇÃO DO PROFESSOR -->
+                    <div id="loanResponsibleInfo" class="loan-responsible-info"
+                        hidden>
+                    </div>
+
+                    <!-- NÚMERO DA ETIQUETA -->
+                    <div class="form-group">
+
+                        <label for="loanEquipmentTag">
+                            Número da etiqueta
+                        </label>
+
+                        <input
+                            type="text"
+                            id="loanEquipmentTag"
+                            name="numero_etiqueta"
+                            placeholder="Exemplo: 1001"
+                            maxlength="4"
+                            inputmode="numeric"
+                            autocomplete="off"
+                            required
+                        >
+
+                        <small>
+                            Digite o número da etiqueta do notebook ou tablet.
+                        </small>
+
+                        <div id="loanEquipmentFeedback"
+                            class="loan-equipment-feedback"
+                            aria-live="polite">
+                        </div>
+
+                    </div>
+
+                    <!-- OBSERVAÇÃO -->
+                    <div class="form-group">
+
+                        <label for="loanObservation">
+                            Observação
+                            <span class="optional-label">(opcional)</span>
+                        </label>
+
+                        <textarea
+                            id="loanObservation"
+                            name="observacao"
+                            rows="3"
+                            maxlength="500"
+                            placeholder="Adicione alguma informação, se necessário..."
+                        ></textarea>
+
+                    </div>
+
+                </div>
+
+                <!-- AÇÕES -->
+                <div class="loan-modal-footer">
+
+                    <button type="button" class="secondary-button"
+                        id="cancelLoanButton">
+                        Cancelar
+                    </button>
+
+                    <button type="submit" class="primary-button"
+                        id="confirmLoanButton">
+                        Registrar empréstimo
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
 
 </body>
 </html>

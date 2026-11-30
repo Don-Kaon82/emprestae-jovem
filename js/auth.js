@@ -6,6 +6,10 @@
 
 const Auth = {
 
+    // Guarda o perfil durante a navegação entre páginas.
+    perfilCache: null,
+    usuarioCache: null,
+
     // Realiza o login.
     async login(email, senha) {
 
@@ -24,11 +28,15 @@ const Auth = {
         }
 
         try {
+
             const perfil = await this.buscarPerfil(data.user.id);
 
             if (!perfil.ativo) {
                 throw new Error("Esta conta está desativada.");
             }
+
+            this.perfilCache = perfil;
+            this.usuarioCache = data.user;
 
             return {
                 usuario: data.user,
@@ -36,7 +44,11 @@ const Auth = {
             };
 
         } catch (erro) {
+
             await supabaseClient.auth.signOut();
+
+            this.limparCache();
+
             throw erro;
         }
     },
@@ -83,39 +95,75 @@ const Auth = {
         };
     },
 
-    // Verifica se existe uma sessão ativa.
+    // Verifica a sessão e reutiliza o perfil já consultado
+    // durante a navegação nesta aba.
     async verificarSessao() {
 
         const { data, error } = await supabaseClient.auth
             .getSession();
 
         if (error) {
+            this.limparCache();
             throw error;
         }
 
         if (!data.session) {
+            this.limparCache();
             return null;
         }
 
+        const usuario = data.session.user;
+
+        // Reutiliza o perfil se pertencer ao mesmo usuário.
+        if (
+            this.perfilCache &&
+            this.usuarioCache?.id === usuario.id
+        ) {
+
+            return {
+                usuario: usuario,
+                perfil: this.perfilCache
+            };
+
+        }
+
         try {
-            const perfil = await this.buscarPerfil(
-                data.session.user.id
-            );
+
+            const perfil = await this.buscarPerfil(usuario.id);
 
             if (!perfil.ativo) {
+
                 await supabaseClient.auth.signOut();
+
+                this.limparCache();
+
                 return null;
             }
 
+            this.perfilCache = perfil;
+            this.usuarioCache = usuario;
+
             return {
-                usuario: data.session.user,
+                usuario: usuario,
                 perfil: perfil
             };
 
         } catch (erro) {
+
+            console.error("Erro ao verificar perfil:", erro);
+
             await supabaseClient.auth.signOut();
+
+            this.limparCache();
+
             return null;
         }
+    },
+
+    // Limpa os dados temporários.
+    limparCache() {
+        this.perfilCache = null;
+        this.usuarioCache = null;
     },
 
     // Encerra a sessão.
@@ -127,9 +175,12 @@ const Auth = {
             throw error;
         }
 
+        this.limparCache();
+
         window.location.href = "../index.html";
     }
 };
+
 
 /* =========================================
    INTEGRAÇÃO COM O FORMULÁRIO DE LOGIN
@@ -141,6 +192,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const campoEmail = document.getElementById("email");
     const campoSenha = document.getElementById("password");
     const feedback = document.getElementById("loginFeedback");
+
     const botaoEntrar = formulario?.querySelector(
         ".login-button"
     );
@@ -149,7 +201,6 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
     }
 
-    // Usa captura para impedir o envio temporário antigo do theme.js.
     formulario.addEventListener("submit", async (evento) => {
 
         evento.preventDefault();
@@ -167,7 +218,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         try {
 
-            const resultado = await Auth.login(
+            await Auth.login(
                 campoEmail.value,
                 campoSenha.value
             );
@@ -176,7 +227,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 feedback.textContent = "Login realizado com sucesso!";
             }
 
-            // Redireciona para o painel principal.
             window.location.href = "pages/dashboard.html";
 
         } catch (erro) {
