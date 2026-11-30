@@ -1,0 +1,281 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Empréstimos | Emprestaê Jovem</title>
+
+    <link rel="icon" href="../assets/icons/favicon.png">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/emprestimos.css">
+
+    <script src="js/theme-init.js"></script>
+</head>
+
+<body data-page="emprestimos">
+
+    <div class="dashboard-layout">
+
+        <!-- MENU LATERAL -->
+        <aside class="sidebar">
+
+            <a href="dashboard.html" class="brand">
+                <div class="brand-logo">EJ</div>
+
+                <div class="brand-name">
+                    <strong>Emprestaê</strong>
+                    <span>Jovem</span>
+                </div>
+            </a>
+
+            <nav class="sidebar-nav">
+
+                <div class="menu-group">
+                    <span class="menu-title">PRINCIPAL</span>
+
+                    <a href="dashboard.html" class="nav-link">
+                        <span class="nav-icon">⌂</span>
+                        <span>Dashboard</span>
+                    </a>
+                </div>
+
+                <div class="menu-group">
+                    <span class="menu-title">GERENCIAMENTO</span>
+
+                    <a href="equipamentos.html" class="nav-link">
+                        <span class="nav-icon">▣</span>
+                        <span>Equipamentos</span>
+                    </a>
+
+                    <a href="emprestimos.html" class="nav-link active">
+                        <span class="nav-icon">⇄</span>
+                        <span>Empréstimos</span>
+                    </a>
+
+                    <a href="defeitos.html" class="nav-link">
+                        <span class="nav-icon">⚙</span>
+                        <span>Defeitos</span>
+                    </a>
+                </div>
+
+                <div class="menu-group">
+                    <span class="menu-title">ADMINISTRAÇÃO</span>
+
+                    <a href="usuarios.html" class="nav-link">
+                        <span class="nav-icon">♙</span>
+                        <span>Usuários</span>
+                    </a>
+
+                    <a href="auditoria.html" class="nav-link">
+                        <span class="nav-icon">▤</span>
+                        <span>Auditoria</span>
+                    </a>
+                </div>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <div class="sidebar-user">
+                    <div class="avatar">GE</div>
+
+                    <div class="user-info">
+                        <strong id="userName">Gestão Escolar</strong>
+                        <span id="userRole">Gestão</span>
+                    </div>
+                </div>
+
+                <button class="logout-button" type="button">
+                    Sair da conta
+                </button>
+
+            </div>
+
+        </aside>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <div>
+                    <span class="eyebrow">GERENCIAMENTO</span>
+                    <h1>Empréstimos</h1>
+                </div>
+
+                <div class="topbar-actions">
+
+                    <button
+                        class="theme-toggle"
+                        id="themeToggle"
+                        type="button"
+                        aria-label="Alternar tema"
+                    >
+                        <span id="themeIcon">☾</span>
+                    </button>
+
+                    <div class="header-user">
+                        <div class="avatar">GE</div>
+
+                        <div class="user-info">
+                            <strong id="headerUserName">Gestão Escolar</strong>
+                            <span id="headerUserRole">Gestão</span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </header>
+
+            <section class="loans-content">
+
+                <!-- CABEÇALHO -->
+                <div class="page-heading">
+
+                    <div>
+                        <span class="welcome-label">CONTROLE DE EMPRÉSTIMOS</span>
+
+                        <h2>Gerenciar empréstimos</h2>
+
+                        <p>
+                            Acompanhe os empréstimos e as devoluções
+                            dos equipamentos da escola.
+                        </p>
+                    </div>
+
+                    <button class="primary-button" id="newLoanButton">
+                        <span>＋</span>
+                        Novo empréstimo
+                    </button>
+
+                </div>
+
+                <!-- INDICADORES -->
+                <section class="loan-stats">
+
+                    <article class="loan-stat-card">
+                        <div class="loan-stat-icon blue">⇄</div>
+
+                        <div>
+                            <span>Total de empréstimos</span>
+                            <strong id="totalLoans">0</strong>
+                        </div>
+                    </article>
+
+                    <article class="loan-stat-card">
+                        <div class="loan-stat-icon orange">◷</div>
+
+                        <div>
+                            <span>Em andamento</span>
+                            <strong id="activeLoans">0</strong>
+                        </div>
+                    </article>
+
+                    <article class="loan-stat-card">
+                        <div class="loan-stat-icon green">✓</div>
+
+                        <div>
+                            <span>Devolvidos</span>
+                            <strong id="returnedLoans">0</strong>
+                        </div>
+                    </article>
+
+                </section>
+
+                <!-- LISTAGEM -->
+                <section class="loans-panel">
+
+                    <div class="loans-panel-heading">
+
+                        <div>
+                            <h3>Histórico de empréstimos</h3>
+
+                            <p>
+                                Consulte os registros de empréstimos realizados.
+                            </p>
+                        </div>
+
+                        <span class="loan-count" id="loanCount">
+                            0 registros
+                        </span>
+
+                    </div>
+
+                    <!-- PESQUISA E FILTROS -->
+                    <div class="loan-filters">
+
+                        <div class="loan-search">
+                            <span>⌕</span>
+
+                            <input
+                                type="search"
+                                id="loanSearch"
+                                placeholder="Buscar por professor ou equipamento..."
+                            >
+                        </div>
+
+                        <select id="loanStatusFilter" aria-label="Filtrar por situação">
+                            <option value="">Todas as situações</option>
+                            <option value="Em andamento">Em andamento</option>
+                            <option value="Devolvido">Devolvido</option>
+                        </select>
+
+                    </div>
+
+                    <!-- TABELA -->
+                    <div class="loan-table-wrapper">
+
+                        <table class="loan-table">
+
+                            <thead>
+                                <tr>
+                                    <th>PROFESSOR</th>
+                                    <th>EQUIPAMENTO</th>
+                                    <th>ETIQUETA</th>
+                                    <th>DATA DO EMPRÉSTIMO</th>
+                                    <th>DATA DA DEVOLUÇÃO</th>
+                                    <th>SITUAÇÃO</th>
+                                    <th>AÇÕES</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="loanTableBody">
+
+                                <tr>
+                                    <td colspan="7" class="loan-empty">
+                                        Nenhum empréstimo cadastrado para exibir.
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <div class="loan-table-footer">
+                        <span id="loanFooterText">
+                            Exibindo 0 empréstimos
+                        </span>
+                    </div>
+
+                </section>
+
+                <footer class="dashboard-footer">
+                    © 2026 Emprestaê Jovem. Todos os direitos reservados.
+                </footer>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="../js/theme.js"></script>
+    <script src="../js/emprestimos.js"></script>
+
+</body>
+</html>

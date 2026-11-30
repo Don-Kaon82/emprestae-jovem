@@ -88,3 +88,16 @@ a {
 input {
     font: inherit;
 }
+
+
+/* =========================================
+   PREVENÇÃO DE FLASH NA TROCA DE TEMA
+========================================= */
+
+/* Evita animações durante a renderização inicial. */
+html:not(.theme-ready) *,
+html:not(.theme-ready) *::before,
+html:not(.theme-ready) *::after {
+    transition: none !important;
+    animation: none !important;
+}
